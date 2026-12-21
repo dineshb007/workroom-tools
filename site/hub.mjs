@@ -92,7 +92,7 @@ function detail(t,group,i,s){
  <p id="notification" role="status" tabindex="-1"></p></form>
  <section class="out" aria-label="Result">
  <div id="before-run"><small>Try it first</small><h2>${h(t.prompt)}</h2><button data-example class="outline">Run example →</button><p>${tone}</p></div>
- <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
+ <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl>${t.id==='booklet-page-pairs'?'<div id="sheet-map"></div>':''}<div class="actions">
  <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
  <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
  <div class="kit-line">${dl('../../downloads/'+t.id+'.zip','Get the agent skill')}<a href="../../skills/${s}">How to install</a>${fieldbook(t,"../../")}<a href="${repo}/blob/main/library/${group.slug}.mjs">Source code ↗</a></div>
@@ -104,11 +104,13 @@ export function expand({root,page,suffix:s,web}){
  const put=(name,content)=>write(root+'/'+name,content);
  mkdirSync(root+'/library',{recursive:true});
  put('directory.js',read('library/directory.js'));
+ put('library/booklet.css',read('library/booklet.css'));
  let css=read('site/hub.css');
  for(const group of groups){
   css+=`.group-${group.slug}{--tint:color-mix(in srgb,${group.color} 24%,white)}`;
-  put('library/'+group.slug+'.js',"'use strict';\n(()=>{\n"+wrapped(group)+read('library/interface.js')+'\n})();\n');
-  group.list.forEach((t,i)=>page(t.path.slice(0,-1),t.title,t.summary,detail(t,group,i,s),t,{scripts:['library/'+group.slug+'.js']}));
+  const visual=group.slug==='design'?read('library/booklet.js'):'';
+  put('library/'+group.slug+'.js',"'use strict';\n(()=>{\n"+wrapped(group)+visual+read('library/interface.js')+'\n})();\n');
+  group.list.forEach((t,i)=>page(t.path.slice(0,-1),t.title,t.summary,detail(t,group,i,s),t,{scripts:['library/'+group.slug+'.js'],css:t.id==='booklet-page-pairs'?'library/booklet.css':null}));
  }
  put('hub.css',css);
  page('skills',skillTotal+' free agent skills for Claude and Codex','Download individual skills, tested examples and editable templates for your project.',skillsPage(s),null,{scripts:['directory.js'],type:'CollectionPage'});

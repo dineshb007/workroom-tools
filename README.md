@@ -11,6 +11,7 @@
 | What are you trying to do? | Try this |
 | --- | --- |
 | My subtitles start one second early. By the end it’s three. | [Correct gradual drift with two lines](https://dineshb007.github.io/workroom-tools/subtitle-sync/) |
+| I have 14 booklet pages. Where do the blanks go? | [Turn the pages and save a numbered fold test](https://dineshb007.github.io/workroom-tools/library/booklet-page-pairs/) |
 | I’m new to AI. How does a sentence become tokens? | [Play through five steps](https://dineshb007.github.io/workroom-tools/learn/) |
 | My local AI gave a valid reply. Did it choose the right team? | [Run the same 12 requests in two orders](https://dineshb007.github.io/workroom-tools/local-lab/) |
 | Which CSV line is broken after a quoted line break? | [Find the line and data row](https://dineshb007.github.io/workroom-tools/csv-locator/) |
@@ -19,6 +20,14 @@
 [Research notes and sources](https://dineshb007.github.io/workroom-tools/research/) · [Cloud templates](https://dineshb007.github.io/workroom-tools/downloads/templates.zip) · [Download checksums](https://dineshb007.github.io/workroom-tools/downloads/SHA256SUMS.txt)
 
 ![Workroom with a searchable tool directory and links to experiments and skills](docs/workroom.png)
+
+## Check a booklet before you print
+
+In the [booklet planner](https://dineshb007.github.io/workroom-tools/library/booklet-page-pairs/), run the 14-page example. Choose the arrows under the orange covers to turn the pages. The two blanks go just before page 14, so the back cover stays on the outside. For a book that opens from the other side, select **Right** and get the result again.
+
+Download the A4 or US Letter test PDF. It contains page numbers and fold lines only. Print the first two sides on a single sheet. The layout already pairs the pages, so leave [Acrobat’s Booklet setting](https://helpx.adobe.com/acrobat/desktop/print-documents/booklets-posters-banners/print-booklets.html) off. Check both arrows are upright before printing the rest. This is a two-page-per-side folding test for one nested booklet.
+
+Run `node tests/booklet.cjs` after packaging with Chrome and Playwright Core. It checks both spine directions, both blank positions and PDF downloads, including a 200-page example.
 
 ## Try it in a minute
 

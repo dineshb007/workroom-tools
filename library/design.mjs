@@ -11,6 +11,17 @@ function artworkLines(value, max) {
   return entries;
 }
 
+function bookletSheets({pages,binding,padding}) {
+  const count = Math.ceil(pages / 4);
+  const slots = Array.from({length:pages}, (_,i) => String(i+1));
+  slots.splice(padding === 'Before back cover' ? pages-1 : pages, 0, ...Array(4*count-pages).fill('blank'));
+  const face = (a,b) => binding === 'Left' ? [slots[a],slots[b]] : [slots[b],slots[a]];
+  return Array.from({length:count}, (_,i) => {
+    const low = 2*i, high = 4*count-1-low;
+    return [face(high,low),face(low+1,high-1)];
+  });
+}
+
 export default [
   {
     id: 'booklet-page-pairs',
@@ -29,16 +40,13 @@ export default [
     ],
     limit: 'For one nested saddle-stitched booklet. Check the printer’s duplex flip setting and avoid a second booklet rearrangement.',
     example: ['Blank pages to add', '2'],
-    run({pages,binding,padding}) {
-      const total = Math.ceil(pages / 4) * 4;
-      const slots = Array.from({length:pages}, (_,i) => String(i+1));
-      slots.splice(padding === 'Before back cover' ? pages-1 : pages, 0, ...Array(total-pages).fill('blank'));
-      const pair = (a,b) => (binding === 'Left' ? [slots[a],slots[b]] : [slots[b],slots[a]]).join(' | ');
+    run(input) {
+      const sheets = bookletSheets(input), total = sheets.length * 4;
       return {
-        'Sheets per copy': total / 4, 'Blank pages to add': total - pages, 'Total page positions': total,
-        'Sheet order from outside in': series(total / 4, i => {
-          const low = 2 * i, high = total - 1 - low;
-          return 'Sheet ' + (i+1) + ' · front ' + pair(high,low) + ' · back ' + pair(low+1,high-1);
+        'Sheets per copy': sheets.length, 'Blank pages to add': total - input.pages, 'Total page positions': total,
+        'Sheet order from outside in': series(sheets.length, i => {
+          const [front,back] = sheets[i];
+          return 'Sheet ' + (i+1) + ' · front ' + front.join(' | ') + ' · back ' + back.join(' | ');
         })
       };
     }
