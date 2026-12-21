@@ -4,6 +4,8 @@
 
 [Open Workroom](https://dineshb007.github.io/workroom-tools/) · [Offline ZIP](https://dineshb007.github.io/workroom-tools/downloads/workroom-offline.zip) · [118 agent skills](https://dineshb007.github.io/workroom-tools/skills/) · [Share a problem](https://dineshb007.github.io/workroom-tools/problems/)
 
+[Read the 60-page Workroom Fieldbook](https://dineshb007.github.io/workroom-tools/workroom-fieldbook.pdf). Each of the 114 tools has three short steps, a worked example and a check before you use the answer. Print a page for your desk or scan its QR code to open the tool. The PDF is also in the offline ZIP.
+
 ## Start with one real question
 
 | What are you trying to do? | Try this |

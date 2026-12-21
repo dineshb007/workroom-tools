@@ -75,6 +75,7 @@ tools.forEach((t,i)=>page(t.id,'Free '+t.title,t.summary,toolPage(t,i,links[t.id
 const {detail,totals}=report();
 const table=(header,rows)=>`<div class="tablebox" tabindex="0" role="region" aria-label="Comparison results"><table><thead><tr>${header.map(h=>'<th>'+esc(h)+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(cell=>'<td>'+esc(cell)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
 write(root+'/field-report.pdf',read('docs/field-report.pdf'));
+if(full)write(root+'/workroom-fieldbook.pdf',read('docs/workroom-fieldbook.pdf'));
 write(root+'/fixtures.json',JSON.stringify(detail,null,2)+'\n');
 const article=`<article class="report"><span class="eyebrow">Technical note 01 &nbsp; / &nbsp; 21 Dec 2026</span>
 <h1>When valid JSON changes your data<span>.</span></h1>

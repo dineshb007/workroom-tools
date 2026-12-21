@@ -8,6 +8,9 @@ const shots=process.env.SCREENSHOTS;
 const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-test.json')));
 (async()=>{
  const {all,small,skillTotal}=await import('../library/catalogue.mjs');
+ const pageMap=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/fieldbook-pages.json')));
+ assert.equal(Object.keys(pageMap).length,114);
+ assert.deepEqual(fs.readFileSync(new URL('workroom-fieldbook.pdf',base)),fs.readFileSync(path.resolve(__dirname,'../docs/workroom-fieldbook.pdf')));
  const browser=await chromium.launch({channel:'chrome',headless:true});
  const errors=[],unwanted=[],failures=[];
  try{
@@ -101,6 +104,8 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
    }
    if(width!==390)for(const t of all){
     await go(t.path.slice(0,-1));
+    const link=await p.locator('a.fieldbook').getAttribute('href');
+    assert.equal(new URL(link,p.url()).href,new URL('workroom-fieldbook.pdf#page='+pageMap[t.id],base).href,t.id);
     if(!t.category){
      await p.click('#before [data-example]');assert(await p.isVisible('#headline'));
     }else{

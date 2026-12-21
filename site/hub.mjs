@@ -4,6 +4,12 @@ import {repo,home,groups,all,extras,primary,skillTotal,wrapped,read} from '../li
 import {board} from './problems.mjs';
 import {editorial} from './articles.mjs';
 export {all};
+const pages=JSON.parse(read('docs/fieldbook-pages.json'));
+function fieldbook(t,base){
+ const n=pages[t.id];
+ if(!Number.isInteger(n))return '';
+ return `<a class="fieldbook" href="${base}workroom-fieldbook.pdf#page=${n}">Worked example · PDF p. ${n}</a>`;
+}
 export const title='Workroom — '+all.length+' free tools, AI guides and agent skills';
 export const description='Check a booking, fix a CSV, test local AI or prepare a video. Free browser tools with worked examples, downloadable skills and open source code by Dinesh Babariya.';
 const dl=(link,label,cls='outline')=>`<a class="${cls}" download href="${link}">${h(label)} ↓</a>`;
@@ -40,7 +46,7 @@ export function landing(s){
  const offline=s?'':dl('downloads/workroom-offline.zip','Get offline copy');
  return `<section class="hero main-hero"><div><span class="eyebrow">Creative Dinesh &nbsp; / &nbsp; Dubai</span>
  <h1>Workroom<span>.</span></h1><p>${all.length} free tools for real jobs. Find a broken row, plan a shoot or check a booking. Your files stay in your browser.</p>
- <div class="actions"><a class="solid" href="#directory">Find a tool ↓</a>${offline}<a href="${repo}">GitHub ↗</a></div></div>
+ <div class="actions"><a class="solid" href="#directory">Find a tool ↓</a>${offline}<a href="workroom-fieldbook.pdf">114 examples (PDF) ↗</a></div></div>
  <div class="deck" aria-hidden="true">${[1,2,0].map(i=>stamp(primary[i])).join('')}</div></section>
  <div class="portals"><a href="local-lab/${s}"><small>For developers</small><strong>Test a local AI model ↗</strong></a>
  <a href="learn/${s}"><small>Interactive guide</small><strong>How does AI work? ↗</strong></a>
@@ -59,7 +65,7 @@ function skillsPage(s){
 }
 export function extendTool(html,t,base,s){
  const isCsv=['csv-locator','headerless-csv'].includes(t.id);
- return html.replace('<section class="notes">',`<div class="kit-line">${dl(base+'downloads/'+t.id+'.zip','Get the agent skill')}<a href="${base}skills/${s}">How to install</a>${isCsv?`<a href="${base}csv-notes/${s}">The original CSV reports →</a>`:''}</div><section class="notes">`)
+ return html.replace('<section class="notes">',`<div class="kit-line">${dl(base+'downloads/'+t.id+'.zip','Get the agent skill')}<a href="${base}skills/${s}">How to install</a>${fieldbook(t,base)}${isCsv?`<a href="${base}csv-notes/${s}">The original CSV reports →</a>`:''}</div><section class="notes">`)
  .replace('https://creativedinesh.com/#contact',base+'problems/'+s+'?type=project#share');
 }
 function field([name,label,type,value,low,high]){
@@ -89,7 +95,7 @@ function detail(t,group,i,s){
  <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
  <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
  <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
- <div class="kit-line">${dl('../../downloads/'+t.id+'.zip','Get the agent skill')}<a href="../../skills/${s}">How to install</a><a href="${repo}/blob/main/library/${group.slug}.mjs">Source code ↗</a></div>
+ <div class="kit-line">${dl('../../downloads/'+t.id+'.zip','Get the agent skill')}<a href="../../skills/${s}">How to install</a>${fieldbook(t,"../../")}<a href="${repo}/blob/main/library/${group.slug}.mjs">Source code ↗</a></div>
  <section class="notes"><div><h2>How to use it</h2><ol>${t.steps.map(step=>`<li>${h(step)}</li>`).join('')}</ol></div>
  <div><h2>Check your example</h2><p>${h(t.example[0])} &nbsp;·&nbsp; <strong class="sample-check">${h(t.example[1])}</strong></p><p>${h(t.limit)}</p></div></section>
  <div class="next"><a href="../${related.id}/${s}">Also try ${h(related.title)} →</a><a href="../../problems/${s}?type=project#share">Need this in your workflow? ↗</a></div>`;
