@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Free Duplicate SKU finder | Creative Dinesh</title><meta name="description" content="Check a product CSV for missing SKUs, extra spaces and collisions before importing your catalogue.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/sku-audit/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/sku-audit/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Free Duplicate SKU finder"><meta property="og:description" content="Check a product CSV for missing SKUs, extra spaces and collisions before importing your catalogue."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Duplicate SKU finder","url":"https://dineshb007.github.io/workroom-tools/sku-audit/","description":"Check a product CSV for missing SKUs, extra spaces and collisions before importing your catalogue.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../workroom.js"></script></head>
+<body class="page-barcode"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header><a href="https://creativedinesh.com/" class="brand"><b>CD</b><span>creative<br>dinesh.</span></a>
+<nav aria-label="Main"><a href="../#directory">← All tools</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a class="solid" href="https://creativedinesh.com/">Let’s talk ↗</a></nav></header>
+<main id="main"><noscript>Enable JavaScript to process data locally. No files will be uploaded.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-barcode"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M4 8V32 M10 8V25 M15 8V32 M21 8V25 M24 8V25 M30 8V32 M36 8V32 M21 32H24"/></svg></span><div><span class="eyebrow">Commerce &nbsp;/&nbsp; Tool 03</span><h1>Duplicate SKU finder<span>.</span></h1><p>Check a product CSV for missing SKUs, extra spaces and collisions before importing your catalogue.</p></div></section>
+  <div class="workbench">
+  <form id="inputs" data-tool="sku-audit" autocomplete="off" spellcheck="false">
+  <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+  
+  <div class="fields"><div class="field wide"><label>Catalogue CSV<textarea id="csv" name="csv" required placeholder="Name,Variant SKU
+Classic,001A
+Mini,001a" spellcheck="false" rows="5"></textarea></label>
+    <label class="file">Choose .csv<input type="file" aria-label="Choose file for Catalogue CSV" data-for="csv" accept=".csv"></label></div><div class="field wide"><label>SKU header (optional)<input type="text" name="column"  placeholder="Auto-detect SKU or Variant SKU"  maxlength="4096"></label>
+    </div></div>
+  
+  <div class="submit"><button class="solid">Check SKUs →</button><small>UTF-8 · 2 MiB per file</small></div>
+  <p id="status" role="status" tabindex="-1"></p></form>
+  <section class="out" aria-label="Result">
+  <div id="before"><span class="eyebrow">Try it first</span><h2>Catch a case mismatch, an empty value and an extra space while preserving leading zeros.</h2><button data-example class="outline">Run example →</button>
+  <p>No uploads or accounts. Refreshing this page clears the workspace.</p></div>
+  <div id="after" hidden><span class="eyebrow">Result</span><h2 id="headline" tabindex="-1"></h2><p id="note"></p>
+  <div id="table" tabindex="0" role="region" aria-label="Result table"></div>
+  <textarea id="result" rows="9" readonly aria-label="Output text" spellcheck="false"></textarea><pre id="sheet"></pre>
+  <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
+  <section class="notes"><div><h2>How to use it</h2><p>Use a UTF-8, comma-delimited export with a header row. Enter a custom SKU header for other formats. The report lists original line numbers, even when a quoted product name spans two lines.</p></div>
+  <div><h2>What to check</h2><p>The comparison ignores letter case and outside spaces. Related variants and image-only rows may be intentional. Review collisions before editing. When opening a CSV in a spreadsheet, import SKU values as text so leading zeros survive.</p></div></section>
+  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/dropshipping/comments/1t5ebma/anyone_regularly_fixing_supplier_csvs_before/">r/dropshipping 1 ↗</a> <a rel="noreferrer" href="https://community.shopify.com/t/como-identificar-y-corregir-sku-duplicados/49148">Shopify Community 2 ↗</a>
+  
+  </div>
+  <div class="next"><a href="../utm-builder/">Also try Bulk UTM builder →</a>
+  <a href="https://creativedinesh.com/">Need a catalogue import workflow? Talk to Dinesh ↗</a></div></main>
+<footer><span>Workroom by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span><a href="../json-study/">Technical note</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/CONTRIBUTING.md">Report a problem ↗</a></footer>
+</div></body></html>

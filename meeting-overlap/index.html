@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Free Meeting time finder | Creative Dinesh</title><meta name="description" content="Find meeting slots that fit local hours across Dubai, London, New York, Toronto or any supported time zone.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/meeting-overlap/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/meeting-overlap/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Free Meeting time finder"><meta property="og:description" content="Find meeting slots that fit local hours across Dubai, London, New York, Toronto or any supported time zone."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Meeting time finder","url":"https://dineshb007.github.io/workroom-tools/meeting-overlap/","description":"Find meeting slots that fit local hours across Dubai, London, New York, Toronto or any supported time zone.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../workroom.js"></script></head>
+<body class="page-clock"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header><a href="https://creativedinesh.com/" class="brand"><b>CD</b><span>creative<br>dinesh.</span></a>
+<nav aria-label="Main"><a href="../#directory">← All tools</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a class="solid" href="https://creativedinesh.com/">Let’s talk ↗</a></nav></header>
+<main id="main"><noscript>Enable JavaScript to process data locally. No files will be uploaded.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-clock"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="20" cy="20" r="16"/><path d="M20 10V21L27 25 M4 20H7 M33 20H36 M20 33V36"/></svg></span><div><span class="eyebrow">Teams &nbsp;/&nbsp; Tool 07</span><h1>Meeting time finder<span>.</span></h1><p>Find meeting slots that fit local hours across Dubai, London, New York, Toronto or any supported time zone.</p></div></section>
+  <div class="workbench">
+  <form id="inputs" data-tool="meeting-overlap" autocomplete="off" spellcheck="false">
+  <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+  
+  <div class="fields"><div class="field"><label>Date in first city<input type="date" name="date" required placeholder=""  maxlength="4096"></label>
+    </div><div class="field"><label>Length (minutes)<input type="number" name="duration" required placeholder="30"  step="any" min="0"></label>
+    </div><div class="wide rows" id="people"><div class="repeat"></div><template>
+    <fieldset class="entry"><legend>Location</legend><div class="entry-fields"><div class="field"><label>Time zone<input type="text" name="zone" required placeholder="Asia/Dubai" list="zones" maxlength="4096"></label>
+    </div><div class="field"><label>Start<input type="time" name="start" required placeholder=""  maxlength="4096"></label>
+    </div><div class="field"><label>End<input type="time" name="end" required placeholder=""  maxlength="4096"></label>
+    </div></div>
+    <button class="remove" type="button">Remove</button></fieldset></template><button class="add" type="button">+ Add location</button></div></div>
+  <datalist id="zones"></datalist>
+  <div class="submit"><button class="solid">Find times →</button><small>Local processing</small></div>
+  <p id="status" role="status" tabindex="-1"></p></form>
+  <section class="out" aria-label="Result">
+  <div id="before"><span class="eyebrow">Try it first</span><h2>Compare a 30-minute meeting across four cities in July. Try January to see the difference.</h2><button data-example class="outline">Run example →</button>
+  <p>No uploads or accounts. Refreshing this page clears the workspace.</p></div>
+  <div id="after" hidden><span class="eyebrow">Result</span><h2 id="headline" tabindex="-1"></h2><p id="note"></p>
+  <div id="table" tabindex="0" role="region" aria-label="Result table"></div>
+  <textarea id="result" rows="9" readonly aria-label="Output text" spellcheck="false"></textarea><pre id="sheet"></pre>
+  <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
+  <section class="notes"><div><h2>How to use it</h2><p>Pick a date in the first location. Add two to eight IANA city zones and their local windows. An end earlier than the start means an overnight shift. Times are in the 24-hour clock.</p></div>
+  <div><h2>What to check</h2><p>The tool checks every elapsed minute in each slot, with possible starts every 15 minutes in UTC. It uses your browser’s time zone data. Local days can differ. Weekends, holidays and calendar events are not checked.</p></div></section>
+  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/ExperiencedDevs/comments/1jaijcq">r/ExperiencedDevs 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/ExperiencedDevs/comments/wg91y8">r/ExperiencedDevs 2 ↗</a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" rel="noreferrer">Time zones in Intl.DateTimeFormat ↗</a>
+  </div>
+  <div class="next"><a href="../scope-change/">Also try Change request writer →</a>
+  <a href="https://creativedinesh.com/">Need a team scheduling tool? Talk to Dinesh ↗</a></div></main>
+<footer><span>Workroom by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span><a href="../json-study/">Technical note</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/CONTRIBUTING.md">Report a problem ↗</a></footer>
+</div></body></html>

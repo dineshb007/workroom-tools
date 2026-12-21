@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Free Booking overlap checker | Creative Dinesh</title><meta name="description" content="Compare two iCal exports for the same property. Spot overlapping nights and plan same-day turnovers.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/booking-overlap/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/booking-overlap/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Free Booking overlap checker"><meta property="og:description" content="Compare two iCal exports for the same property. Spot overlapping nights and plan same-day turnovers."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Booking overlap checker","url":"https://dineshb007.github.io/workroom-tools/booking-overlap/","description":"Compare two iCal exports for the same property. Spot overlapping nights and plan same-day turnovers.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../workroom.js"></script></head>
+<body class="page-calendar"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header><a href="https://creativedinesh.com/" class="brand"><b>CD</b><span>creative<br>dinesh.</span></a>
+<nav aria-label="Main"><a href="../#directory">← All tools</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a class="solid" href="https://creativedinesh.com/">Let’s talk ↗</a></nav></header>
+<main id="main"><noscript>Enable JavaScript to process data locally. No files will be uploaded.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-calendar"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><rect x="4" y="7" width="32" height="29" rx="4"/><path d="M4 16H36 M12 4V10 M28 4V10 M11 23H19 M18 29H28"/></svg></span><div><span class="eyebrow">Hospitality &nbsp;/&nbsp; Tool 01</span><h1>Booking overlap checker<span>.</span></h1><p>Compare two iCal exports for the same property. Spot overlapping nights and plan same-day turnovers.</p></div></section>
+  <div class="workbench">
+  <form id="inputs" data-tool="booking-overlap" autocomplete="off" spellcheck="false">
+  <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+  
+  <div class="fields"><div class="field wide"><label>Calendar A<textarea id="first" name="first" required placeholder="Paste a complete all-day iCalendar export." spellcheck="false" rows="5"></textarea></label>
+    <label class="file">Choose .ics<input type="file" aria-label="Choose file for Calendar A" data-for="first" accept=".ics"></label></div><div class="field wide"><label>Calendar B<textarea id="second" name="second" required placeholder="Use the same property and time period." spellcheck="false" rows="5"></textarea></label>
+    <label class="file">Choose .ics<input type="file" aria-label="Choose file for Calendar B" data-for="second" accept=".ics"></label></div></div>
+  
+  <div class="submit"><button class="solid">Compare calendars →</button><small>UTF-8 · 2 MiB per file</small></div>
+  <p id="status" role="status" tabindex="-1"></p></form>
+  <section class="out" aria-label="Result">
+  <div id="before"><span class="eyebrow">Try it first</span><h2>Two stays share a night. A third starts on checkout day.</h2><button data-example class="outline">Run example →</button>
+  <p>No uploads or accounts. Refreshing this page clears the workspace.</p></div>
+  <div id="after" hidden><span class="eyebrow">Result</span><h2 id="headline" tabindex="-1"></h2><p id="note"></p>
+  <div id="table" tabindex="0" role="region" aria-label="Result table"></div>
+  <textarea id="result" rows="9" readonly aria-label="Output text" spellcheck="false"></textarea><pre id="sheet"></pre>
+  <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
+  <section class="notes"><div><h2>How to use it</h2><p>Export one .ics file per booking channel. Use files, not private feed URLs. Match A1 or B2 to event order in that file, including skipped entries. Guest names never appear in the report.</p></div>
+  <div><h2>What to check</h2><p>Checkout is exclusive. A booking from the 4th to the 8th occupies four nights. An arrival on the 8th is a turnover. Matching dates can be a mirrored reservation. This snapshot cannot see new bookings, confirm a double booking or synchronise calendars. Only all-day events are supported.</p></div></section>
+  <div class="resources"><span>Further reading</span> <a href="../field-report.pdf">Field report (PDF) ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/AirBnBHosts/comments/1kvcbf9">r/AirBnBHosts 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/AirBnB/comments/1lruy7v">r/AirBnB 2 ↗</a>
+  <a href="https://www.rfc-editor.org/rfc/rfc5545#section-3.6.1" rel="noreferrer">iCalendar event dates ↗</a>
+  </div>
+  <div class="next"><a href="../shift-handover/">Also try Hotel shift handover →</a>
+  <a href="https://creativedinesh.com/">Need a booking operations dashboard? Talk to Dinesh ↗</a></div></main>
+<footer><span>Workroom by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span><a href="../json-study/">Technical note</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/CONTRIBUTING.md">Report a problem ↗</a></footer>
+</div></body></html>

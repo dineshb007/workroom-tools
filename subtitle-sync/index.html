@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Free SRT subtitle sync | Creative Dinesh</title><meta name="description" content="Correct a fixed delay or gradual subtitle drift with one or two lines of known timing. Download a new SRT.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/subtitle-sync/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/subtitle-sync/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Free SRT subtitle sync"><meta property="og:description" content="Correct a fixed delay or gradual subtitle drift with one or two lines of known timing. Download a new SRT."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free SRT subtitle sync","url":"https://dineshb007.github.io/workroom-tools/subtitle-sync/","description":"Correct a fixed delay or gradual subtitle drift with one or two lines of known timing. Download a new SRT.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../workroom.js"></script></head>
+<body class="page-subtitles"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header><a href="https://creativedinesh.com/" class="brand"><b>CD</b><span>creative<br>dinesh.</span></a>
+<nav aria-label="Main"><a href="../#directory">← All tools</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a class="solid" href="https://creativedinesh.com/">Let’s talk ↗</a></nav></header>
+<main id="main"><noscript>Enable JavaScript to process data locally. No files will be uploaded.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-subtitles"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><rect x="3" y="7" width="34" height="26" rx="4"/><path d="M9 26H14 M20 26H31 M9 20H22 M28 20H31"/></svg></span><div><span class="eyebrow">Creative &nbsp;/&nbsp; Tool 02</span><h1>SRT subtitle sync<span>.</span></h1><p>Correct a fixed delay or gradual subtitle drift with one or two lines of known timing. Download a new SRT.</p></div></section>
+  <div class="workbench">
+  <form id="inputs" data-tool="subtitle-sync" autocomplete="off" spellcheck="false">
+  <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+  
+  <div class="fields"><div class="field wide"><label>Subtitle file<textarea id="srt" name="srt" required placeholder="Paste UTF-8 SRT text or choose a file." spellcheck="false" rows="5"></textarea></label>
+    <label class="file">Choose .srt<input type="file" aria-label="Choose file for Subtitle file" data-for="srt" accept=".srt"></label></div><div class="field"><label>First subtitle time<input type="text" name="from1" required placeholder="00:00:10,000"  maxlength="4096"></label>
+    </div><div class="field"><label>First spoken time<input type="text" name="to1" required placeholder="00:00:11,000"  maxlength="4096"></label>
+    </div><div class="field"><label>Later subtitle (optional)<input type="text" name="from2"  placeholder="00:10:10,000"  maxlength="4096"></label>
+    </div><div class="field"><label>Later speech (optional)<input type="text" name="to2"  placeholder="00:10:13,000"  maxlength="4096"></label>
+    </div></div>
+  
+  <div class="submit"><button class="solid">Retime subtitles →</button><small>UTF-8 · 2 MiB per file</small></div>
+  <p id="status" role="status" tabindex="-1"></p></form>
+  <section class="out" aria-label="Result">
+  <div id="before"><span class="eyebrow">Try it first</span><h2>Move the first line by one second and the last by three. See the middle line adjust by two.</h2><button data-example class="outline">Run example →</button>
+  <p>No uploads or accounts. Refreshing this page clears the workspace.</p></div>
+  <div id="after" hidden><span class="eyebrow">Result</span><h2 id="headline" tabindex="-1"></h2><p id="note"></p>
+  <div id="table" tabindex="0" role="region" aria-label="Result table"></div>
+  <textarea id="result" rows="9" readonly aria-label="Output text" spellcheck="false"></textarea><pre id="sheet"></pre>
+  <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
+  <section class="notes"><div><h2>How to use it</h2><p>Pick a line near the start, then enter its subtitle time and when you hear it. For drift, repeat with a line near the end. Leave the later pair blank to move every cue by the same amount.</p></div>
+  <div><h2>What to check</h2><p>Two points give a linear correction, rounded to milliseconds. This cannot recover missing scenes, translate dialogue or fix a jump caused by a cut. A cue that would start before zero stops the export.</p></div></section>
+  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/youtubedl/comments/1segduw/subtitle_timestamps_drift_out_of_sync_on_long/">r/youtubedl 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/VLC/comments/1ym3vne/took_me_years_to_realise_my_subtitles_werent_late/">r/VLC 2 ↗</a>
+  
+  </div>
+  <div class="next"><a href="../print-size/">Also try Print size &amp; PPI →</a>
+  <a href="https://creativedinesh.com/">Need a media production workflow? Talk to Dinesh ↗</a></div></main>
+<footer><span>Workroom by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span><a href="../json-study/">Technical note</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/CONTRIBUTING.md">Report a problem ↗</a></footer>
+</div></body></html>

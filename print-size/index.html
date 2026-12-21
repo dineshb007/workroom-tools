@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Free Print size &amp; PPI | Creative Dinesh</title><meta name="description" content="Check whether an image has enough pixels for your print size, including bleed and cropping.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/print-size/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/print-size/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Free Print size &amp; PPI"><meta property="og:description" content="Check whether an image has enough pixels for your print size, including bleed and cropping."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Print size & PPI","url":"https://dineshb007.github.io/workroom-tools/print-size/","description":"Check whether an image has enough pixels for your print size, including bleed and cropping.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../workroom.js"></script></head>
+<body class="page-crop"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header><a href="https://creativedinesh.com/" class="brand"><b>CD</b><span>creative<br>dinesh.</span></a>
+<nav aria-label="Main"><a href="../#directory">← All tools</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a class="solid" href="https://creativedinesh.com/">Let’s talk ↗</a></nav></header>
+<main id="main"><noscript>Enable JavaScript to process data locally. No files will be uploaded.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-crop"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M10 3V30H37 M3 10H30V37 M4 36L7 33 M17 23L36 4 M26 4H36V14"/></svg></span><div><span class="eyebrow">Creative &nbsp;/&nbsp; Tool 08</span><h1>Print size &amp; PPI<span>.</span></h1><p>Check whether an image has enough pixels for your print size, including bleed and cropping.</p></div></section>
+  <div class="workbench">
+  <form id="inputs" data-tool="print-size" autocomplete="off" spellcheck="false">
+  <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+  
+  <div class="fields"><div class="field"><label>Image width (px)<input type="number" name="px" required placeholder="3000"  step="any" min="0"></label>
+    </div><div class="field"><label>Image height (px)<input type="number" name="py" required placeholder="2000"  step="any" min="0"></label>
+    </div><div class="field"><label>Trim width<input type="number" name="width" required placeholder="100"  step="any" min="0"></label>
+    </div><div class="field"><label>Trim height<input type="number" name="height" required placeholder="100"  step="any" min="0"></label>
+    </div><div class="field"><label>Trim and bleed units<select name="unit" required><option>mm</option><option>in</option></select></label>
+    </div><div class="field"><label>Bleed per edge<input type="number" name="bleed" required placeholder="3"  step="any" min="0"></label>
+    </div><div class="field"><label>Target PPI<input type="number" name="goal" required placeholder="300"  step="any" min="0"></label>
+    </div></div>
+  
+  <div class="submit"><button class="solid">Calculate print size →</button><small>Local processing</small></div>
+  <p id="status" role="status" tabindex="-1"></p></form>
+  <section class="out" aria-label="Result">
+  <div id="before"><span class="eyebrow">Try it first</span><h2>Check how a 3000 × 2000 photo fits a square label with 3 mm of bleed on every edge.</h2><button data-example class="outline">Run example →</button>
+  <p>No uploads or accounts. Refreshing this page clears the workspace.</p></div>
+  <div id="after" hidden><span class="eyebrow">Result</span><h2 id="headline" tabindex="-1"></h2><p id="note"></p>
+  <div id="table" tabindex="0" role="region" aria-label="Result table"></div>
+  <textarea id="result" rows="9" readonly aria-label="Output text" spellcheck="false"></textarea><pre id="sheet"></pre>
+  <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
+  <section class="notes"><div><h2>How to use it</h2><p>Use the actual raster dimensions and your printer’s requested resolution. Enter the finished size, then the bleed on one edge. The calculator adds that bleed twice to each axis.</p></div>
+  <div><h2>What to check</h2><p>The result assumes a centre crop that fills the sheet without stretching. Effective PPI is the lower of the two pixel-to-inch ratios. A higher resolution tag cannot add missing detail. Confirm colour, margins and sharpness on a proof.</p></div></section>
+  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/graphic_design/comments/1idoesg/dpi_ppi_and_megabytes_for_printing/">r/graphic_design 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/graphic_design/comments/1i8xqd9">r/graphic_design 2 ↗</a>
+  <a href="https://helpx.adobe.com/photoshop/using/image-size-resolution.html" rel="noreferrer">Adobe’s print resolution guide ↗</a>
+  </div>
+  <div class="next"><a href="../subtitle-sync/">Also try SRT subtitle sync →</a>
+  <a href="https://creativedinesh.com/">Need print and packaging design? Talk to Dinesh ↗</a></div></main>
+<footer><span>Workroom by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span><a href="../json-study/">Technical note</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/CONTRIBUTING.md">Report a problem ↗</a></footer>
+</div></body></html>

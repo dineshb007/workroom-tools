@@ -1,0 +1,282 @@
+[
+  {
+    "label": "Plain object",
+    "input": "{\"n\":1}",
+    "target": "{\"n\":1}",
+    "outcomes": [
+      "Exact",
+      "Exact",
+      "Exact"
+    ]
+  },
+  {
+    "label": "Plain array",
+    "input": "[{\"n\":1}]",
+    "target": "[{\"n\":1}]",
+    "outcomes": [
+      "Exact",
+      "Exact",
+      "Exact"
+    ]
+  },
+  {
+    "label": "Nested whitespace",
+    "input": "{ \"x\": [ { }, [] ] }",
+    "target": "{\"x\":[{},[]]}",
+    "outcomes": [
+      "Exact",
+      "Exact",
+      "Exact"
+    ]
+  },
+  {
+    "label": "Escaped string",
+    "input": "{\"x\":\"say \\\"hi\\\" [a]\"}",
+    "target": "{\"x\":\"say \\\"hi\\\" [a]\"}",
+    "outcomes": [
+      "Exact",
+      "Exact",
+      "Exact"
+    ]
+  },
+  {
+    "label": "Large identifier",
+    "input": "{\"id\":9007199254740993}",
+    "target": "{\"id\":9007199254740993}",
+    "outcomes": [
+      "Changed",
+      "Changed",
+      "Exact"
+    ]
+  },
+  {
+    "label": "Negative zero and exponent",
+    "input": "[-0,1.20e+2]",
+    "target": "[-0,1.20e+2]",
+    "outcomes": [
+      "Changed",
+      "Changed",
+      "Exact"
+    ]
+  },
+  {
+    "label": "Markdown object",
+    "input": "```json\n{\"n\":1}\n```",
+    "target": "{\"n\":1}",
+    "outcomes": [
+      "Missed",
+      "Exact",
+      "Exact"
+    ]
+  },
+  {
+    "label": "Markdown array",
+    "input": "```json\n[{\"n\":1}]\n```",
+    "target": "[{\"n\":1}]",
+    "outcomes": [
+      "Missed",
+      "Exact",
+      "Exact"
+    ]
+  },
+  {
+    "label": "Prose before",
+    "input": "Here it is.\n{\"n\":1}",
+    "target": "{\"n\":1}",
+    "outcomes": [
+      "Missed",
+      "Missed",
+      "Exact"
+    ]
+  },
+  {
+    "label": "Prose after",
+    "input": "[{\"n\":1}]\nDone.",
+    "target": "[{\"n\":1}]",
+    "outcomes": [
+      "Missed",
+      "Missed",
+      "Exact"
+    ]
+  },
+  {
+    "label": "Prose plus fence",
+    "input": "Here you go.\n```json\n{\"n\":1}\n```",
+    "target": "{\"n\":1}",
+    "outcomes": [
+      "Missed",
+      "Missed",
+      "Exact"
+    ]
+  },
+  {
+    "label": "Bracketed citation first",
+    "input": "See [note].\n{\"n\":1}",
+    "target": "{\"n\":1}",
+    "outcomes": [
+      "Missed",
+      "Missed",
+      "Missed"
+    ]
+  },
+  {
+    "label": "Citation after",
+    "input": "[{\"n\":1}] [1]",
+    "target": "[{\"n\":1}]",
+    "outcomes": [
+      "Missed",
+      "Missed",
+      "Missed"
+    ]
+  },
+  {
+    "label": "Inline data",
+    "input": "Result: {\"n\":1}",
+    "target": "{\"n\":1}",
+    "outcomes": [
+      "Missed",
+      "Missed",
+      "Missed"
+    ]
+  },
+  {
+    "label": "Standalone example only",
+    "input": "Illustration only.\n{\"n\":1}\nNo actual result.",
+    "target": null,
+    "outcomes": [
+      "Withheld",
+      "Withheld",
+      "Unexpected output"
+    ]
+  },
+  {
+    "label": "Truncated object",
+    "input": "{\"n\":1",
+    "target": null,
+    "outcomes": [
+      "Withheld",
+      "Withheld",
+      "Withheld"
+    ]
+  },
+  {
+    "label": "Trailing comma",
+    "input": "{\"n\":1,}",
+    "target": null,
+    "outcomes": [
+      "Withheld",
+      "Withheld",
+      "Withheld"
+    ]
+  },
+  {
+    "label": "Two objects",
+    "input": "{\"n\":1}\n{\"n\":1}",
+    "target": null,
+    "outcomes": [
+      "Withheld",
+      "Withheld",
+      "Withheld"
+    ]
+  },
+  {
+    "label": "Two fenced blocks",
+    "input": "```json\n[{\"n\":1}]\n```\n```json\n{\"n\":1}\n```",
+    "target": null,
+    "outcomes": [
+      "Withheld",
+      "Withheld",
+      "Withheld"
+    ]
+  },
+  {
+    "label": "Duplicate name",
+    "input": "{\"n\":1,\"n\":2}",
+    "target": null,
+    "outcomes": [
+      "Unexpected output",
+      "Unexpected output",
+      "Withheld"
+    ]
+  },
+  {
+    "label": "Escaped duplicate",
+    "input": "{\"\\u006e\":1,\"n\":2}",
+    "target": null,
+    "outcomes": [
+      "Unexpected output",
+      "Unexpected output",
+      "Withheld"
+    ]
+  },
+  {
+    "label": "Single quotes",
+    "input": "{'n':1}",
+    "target": null,
+    "outcomes": [
+      "Withheld",
+      "Withheld",
+      "Withheld"
+    ]
+  },
+  {
+    "label": "Scalar outside contract",
+    "input": "42",
+    "target": null,
+    "outcomes": [
+      "Unexpected output",
+      "Unexpected output",
+      "Withheld"
+    ]
+  },
+  {
+    "label": "A bracketed citation only",
+    "input": "See [1] for more.",
+    "target": null,
+    "outcomes": [
+      "Withheld",
+      "Withheld",
+      "Withheld"
+    ]
+  },
+  {
+    "label": "Comment in object",
+    "input": "{\"n\":1 /* x */}",
+    "target": null,
+    "outcomes": [
+      "Withheld",
+      "Withheld",
+      "Withheld"
+    ]
+  },
+  {
+    "label": "Unclosed code block",
+    "input": "```json\n{\"n\":1}",
+    "target": null,
+    "outcomes": [
+      "Withheld",
+      "Withheld",
+      "Withheld"
+    ]
+  },
+  {
+    "label": "Wrong closing bracket",
+    "input": "[1,2}",
+    "target": null,
+    "outcomes": [
+      "Withheld",
+      "Withheld",
+      "Withheld"
+    ]
+  },
+  {
+    "label": "Valid JSON in a quoted example",
+    "input": "The sample is '{\"n\":1}'. Ignore it.",
+    "target": null,
+    "outcomes": [
+      "Withheld",
+      "Withheld",
+      "Withheld"
+    ]
+  }
+]
