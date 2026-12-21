@@ -1,0 +1,42 @@
+{
+  "booking-overlap": [
+    "https://www.reddit.com/r/AirBnBHosts/comments/1kvcbf9",
+    "https://www.reddit.com/r/AirBnB/comments/1lruy7v"
+  ],
+  "subtitle-sync": [
+    "https://www.reddit.com/r/youtubedl/comments/1segduw/subtitle_timestamps_drift_out_of_sync_on_long/",
+    "https://www.reddit.com/r/VLC/comments/1ym3vne/took_me_years_to_realise_my_subtitles_werent_late/"
+  ],
+  "sku-audit": [
+    "https://www.reddit.com/r/dropshipping/comments/1t5ebma/anyone_regularly_fixing_supplier_csvs_before/",
+    "https://community.shopify.com/t/como-identificar-y-corregir-sku-duplicados/49148"
+  ],
+  "redirect-map": [
+    "https://www.reddit.com/r/TechSEO/comments/1i4g45z",
+    "https://www.reddit.com/r/TechSEO/comments/1c1ok0y"
+  ],
+  "json-extract": [
+    "https://www.reddit.com/r/LocalLLaMA/comments/1qz2fra/i_benchmarked_672_return_json_only_calls_strict/",
+    "https://www.reddit.com/r/LocalLLaMA/comments/1tagtpv/i_catalogued_every_way_local_models_break_json/"
+  ],
+  "shift-handover": [
+    "https://www.reddit.com/r/askhotels/comments/1qaq4wl/do_shift_handovers_still_happen/",
+    "https://www.reddit.com/r/askhotels/comments/1glxrfc"
+  ],
+  "meeting-overlap": [
+    "https://www.reddit.com/r/ExperiencedDevs/comments/1jaijcq",
+    "https://www.reddit.com/r/ExperiencedDevs/comments/wg91y8"
+  ],
+  "print-size": [
+    "https://www.reddit.com/r/graphic_design/comments/1idoesg/dpi_ppi_and_megabytes_for_printing/",
+    "https://www.reddit.com/r/graphic_design/comments/1i8xqd9"
+  ],
+  "utm-builder": [
+    "https://www.reddit.com/r/GoogleAnalytics/comments/1va6k30/how_are_you_enforcing_consistent_utm_naming_or/",
+    "https://www.reddit.com/r/GoogleAnalytics/comments/1sjp3xg/how_do_you_deal_with_inconsistent_utm_naming_in/"
+  ],
+  "scope-change": [
+    "https://www.reddit.com/r/freelanceWriters/comments/1qps17l/how_do_you_handle_clients_asking_for_just_one/",
+    "https://www.reddit.com/r/freelancing/comments/1ymevjw/whats_your_cleanest_way_of_enforcing_revision/"
+  ]
+}
