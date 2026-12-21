@@ -229,6 +229,8 @@ let last=null;
 function reset(){
  results.hidden=true; before.hidden=false; message.textContent='';last=null;
  one('#values').replaceChildren();
+ one('#sheet-map')?.replaceChildren();
+ one('#folded')?.remove();
  one('#copy-output').value='';one('#copy-output').hidden=true;
  one('#result-status').textContent='';
 }
@@ -247,7 +249,10 @@ function run(){
  reset();
  if(!form.reportValidity())return;
  try{
-  show(evaluate(tool,Object.fromEntries(new FormData(form))));
+  const input=Object.fromEntries(new FormData(form));
+  const data=evaluate(tool,input);
+  if(tool.draw)tool.draw(input,data);
+  show(data);
   message.textContent='Ready. Check your result below.';
  }catch(e){message.textContent=e.message;message.focus();}
 }
