@@ -191,7 +191,28 @@ function stamp(ms) {
   const pad = n=>String(n).padStart(2,'0');
   return [Math.floor(ms/3600000), Math.floor(ms/60000)%60, Math.floor(ms/1000)%60].map(pad).join(':')+','+String(ms%1000).padStart(3,'0');
 }
-function subtitles({srt, from1, to1, from2='', to2=''}) {
+// A cue ends just before its end timestamp. Count every pair, including nested
+// and out-of-order cues, but bound the report even if all cues coincide.
+function cueOverlaps(cues) {
+  const limit=10000, rows=[], active=new Set();
+  const ending=[...cues].sort((a,b)=>a.end-b.end);
+  let expires=0,total=0,first=null;
+  for(const cue of cues.sort((a,b)=>a.start-b.start || a.number-b.number)) {
+    while(ending[expires]?.end<=cue.start) active.delete(ending[expires++]);
+    total+=active.size;
+    if(rows.length<limit) for(const other of active) {
+      const end=Math.min(cue.end,other.end);
+      if(!first)first=[other,cue];
+      rows.push([other.number,cue.number,stamp(cue.start),stamp(end),end-cue.start]);
+      if(rows.length===limit)break;
+    }
+    active.add(cue);
+  }
+  return {total,first,cols:['Cue A','Cue B','Shared from','Until','Overlap (ms)'],rows};
+}
+function subtitles({srt, from1, to1, from2='', to2='',reviewOnly=false}) {
+  if(typeof reviewOnly!=='boolean')throw Error('Set reviewOnly to true or false.');
+  if(reviewOnly){from1=to1='0:00:00';from2=to2='';}
   const x=timestamp(from1), y=timestamp(to1);
   let scale=1;
   if (from2.trim() || to2.trim()) {
@@ -201,7 +222,7 @@ function subtitles({srt, from1, to1, from2='', to2=''}) {
     scale=(y2-y)/(x2-x);
   }
   const move=ms=>Math.round(y+(ms-x)*scale);
-  const rows=[];
+  const rows=[], cues=[];
   const edited=srt.trim().replace(/\r\n?/g,'\n').split(/\n[ \t]*\n+/).map((block,i)=>{
     const lines=block.split('\n');
     const j=/^\s*\d+\s*$/.test(lines[0])?1:0;
@@ -210,11 +231,20 @@ function subtitles({srt, from1, to1, from2='', to2=''}) {
       throw Error('Check the timing, text and blank line around cue '+(i+1)+'.');
     const a=move(timestamp(match[1])), b=move(timestamp(match[2]));
     if (a<0 || b<=a || b>=3600000000) throw Error('Cue '+(i+1)+' would end up negative, empty, reversed or past 999 hours. Check the anchors.');
+    cues.push({number:i+1,start:a,end:b});
+    if(reviewOnly)return '';
     rows.push([i+1,match[1],stamp(a),stamp(b)]);
     lines[j]=stamp(a)+' --> '+stamp(b)+match[3];
     return lines.join('\r\n');
   });
-  return {headline:rows.length+(rows.length===1?' cue retimed':' cues retimed'), note:'Timing scale ×'+scale.toFixed(6)+'. Verify a cue near the middle and check for cuts before publishing.',
+  const overlaps=cueOverlaps(cues);
+  const warning=overlaps.total?overlaps.total+(overlaps.total===1?' overlap':' overlaps')+' to review':'No overlaps found';
+  const detail=overlaps.total?' Cue numbers follow file order. Two voices may share time on purpose.':' Cues that meet exactly are fine.';
+  const cap=overlaps.total>overlaps.rows.length?' The report lists the first 10,000 pairs.':'';
+  if(reviewOnly)return {headline:warning,note:cues.length+(cues.length===1?' cue':' cues')+' checked. No times changed.'+detail+cap,
+    cols:overlaps.cols,rows:overlaps.rows,first:overlaps.first,filename:'subtitle-overlaps.csv'};
+  return {headline:rows.length+(rows.length===1?' cue retimed':' cues retimed'), overlaps,
+    note:warning+'.'+(overlaps.total?detail+cap:'')+' Timing scale ×'+scale.toFixed(6)+'. Verify a cue near the middle and check for cuts before publishing.',
     cols:['Cue','Original start','New start','New end'],rows, text:edited.join('\r\n\r\n')+'\r\n',filename:'retimed.srt'};
 }
 
@@ -560,14 +590,15 @@ const tools=[
 },
 {
  id:'subtitle-sync',run:'subtitles',title:'SRT subtitle sync',group:'Creative',color:'#cbb7ff',icon:'subtitles',
- summary:'Correct a fixed delay or gradual subtitle drift with one or two lines of known timing. Download a new SRT.',
+ summary:'Find overlapping captions or fix a delay that changes as the video plays. Download a timing report or a new SRT.',
  action:'Retime subtitles',example:'Move the first line by one second and the last by three. See the middle line adjust by two.',
  fields:[area('srt','Subtitle file','Paste UTF-8 SRT text or choose a file.','.srt'),
  timing('from1','First subtitle time','00:00:10,000'),timing('to1','First spoken time','00:00:11,000'),
  timing('from2','Later subtitle (optional)','00:10:10,000'),timing('to2','Later speech (optional)','00:10:13,000')],
+ reviewExample:{srt:'1\n00:00:01,000 --> 00:00:02,003\nStill raining?\n\n2\n00:00:02,000 --> 00:00:03,000\nOnly a little.',reviewOnly:true},
  sample:{srt,from1:'00:00:10,000',to1:'00:00:11,000',from2:'00:10:10,000',to2:'00:10:13,000'},
- how:'Pick a line near the start, then enter its subtitle time and when you hear it. For drift, repeat with a line near the end. Leave the later pair blank to move every cue by the same amount.',
- limit:'Two points give a linear correction, rounded to milliseconds. This cannot recover missing scenes, translate dialogue or fix a jump caused by a cut. A cue that would start before zero stops the export.',
+ how:'Choose Check overlaps to review the original file. To change the timing, enter a cue time and when you hear it. For drift, add another pair near the end. Check the middle of the video too.',
+ limit:'The check compares all cue pairs after rounding to milliseconds. Two speakers can overlap on purpose. Review the flagged times before making changes. A shift cannot repair a cut or recover a missing scene.',
  service:'a media production workflow'
 },
 {
@@ -720,6 +751,7 @@ if (form) {
     }
   }
   function invalidate() {
+    output.querySelector('.cue-plot')?.remove();
     status.textContent='';feedback.textContent='';
     output.hidden=true;empty.hidden=false;table.replaceChildren();raw.value='';actions.replaceChildren();
     pick('#sheet').textContent='';
@@ -811,9 +843,30 @@ if (form) {
     setTimeout(()=>URL.revokeObjectURL(href),30000);
     feedback.textContent='Download requested · '+name;
   }
-  function display({headline,note,rows,cols,text,filename}) {
+  function drawOverlap([left,right]) {
+    const start=right.start,end=Math.min(left.end,right.end),duration=end-start;
+    const from=Math.max(0,start-duration),until=end+duration;
+    const x=t=>Math.max(0,Math.min(420,420*(t-from)/(until-from)));
+    const figure=document.createElement('figure');figure.className='cue-plot';
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 420 86');svg.setAttribute('aria-hidden','true');
+    function bar(a,b,y,height,fill){
+      const rect=document.createElementNS(svg.namespaceURI,'rect');
+      for(const [k,v] of Object.entries({x:x(a),y,width:x(b)-x(a),height,fill}))rect.setAttribute(k,v);
+      svg.append(rect);
+    }
+    bar(from,until,9,28,'#f1f0eb');bar(from,until,49,28,'#f1f0eb');
+    bar(left.start,left.end,9,28,'#151513');bar(right.start,right.end,49,28,'#151513');
+    bar(start,end,0,86,'#ffdfcc');
+    bar(start,end,9,28,'#ff5728');bar(start,end,49,28,'#ff5728');
+    figure.append(element('figcaption','Cues '+left.number+' and '+right.number+' · '+duration+' ms together'),svg,
+      element('small','Zoomed in · '+(until-from)+' ms window. Shared time in orange, from '+stamp(start)+' to '+stamp(end)+'.'));
+    table.before(figure);
+  }
+  function display({headline,note,rows,cols,text,filename,first,overlaps},focus=true) {
     const csv=cols?toCSV([cols,...rows]):null;
     const value=text??csv;
+    if(first||overlaps?.first)drawOverlap(first||overlaps.first);
     if (rows?.length) {
       const grid=document.createElement('table');
       const group=grid.createTHead().insertRow();
@@ -832,28 +885,41 @@ if (form) {
     raw.value=value;
     pick('#sheet').textContent=text??'';
     action('Download '+filename.split('.').pop().toUpperCase(),()=>save(value,filename),true);
-    if (text && csv) action('Save CSV',()=>save(csv,filename.replace(/\.[^.]+$/,'.csv')));
+    if(overlaps?.total)action('Overlap CSV',()=>save(toCSV([overlaps.cols,...overlaps.rows]),'subtitle-overlaps.csv'));
+    if (text && csv) action(overlaps?.total?'All timings CSV':'Save CSV',()=>save(csv,filename.replace(/\.[^.]+$/,'.csv')));
     action('Copy',async()=>{
       try {await navigator.clipboard.writeText(value);feedback.textContent='Copied to clipboard.';}
       catch {raw.hidden=false;raw.focus();raw.select();feedback.textContent='Text selected. Press ⌘C or Ctrl+C.';}
     });
     if (config.id==='shift-handover' || config.id==='scope-change') action('Print',()=>window.print());
     output.hidden=false;empty.hidden=true;
+    if(!focus)return;
     pick('#headline').focus({preventScroll:true});
     if (matchMedia('(max-width: 850px)').matches || output.getBoundingClientRect().top<0) output.scrollIntoView({block:'start'});
   }
-  function run(sample=false) {
+  function run(sample=false,reviewOnly=false,focus=true) {
     invalidate();
-    if (!form.reportValidity()) return;
+    if (!(reviewOnly?pick('[name=srt]',form):form).reportValidity()) return;
     try {
-      display(compute(readInputs()));
+      const inputs=readInputs();
+      if(reviewOnly)inputs.reviewOnly=true;
+      display(compute(inputs),focus);
       status.textContent=sample?'Sample loaded. Edit any field to try your own data.':'Done. Your results are ready.';
     } catch(err) {status.textContent=err.message;status.focus();}
   }
   form.onsubmit=e=>{e.preventDefault();run();};
+  setValues();
+  if(config.id==='subtitle-sync'){
+    pick('#check-overlaps').onclick=()=>run(false,true);
+    const example=focus=>{
+      setValues(config.reviewExample);
+      run(true,true,focus);
+    };
+    pick('#try-overlaps').onclick=()=>example(true);
+    if(new URLSearchParams(location.search).get('example')==='overlap')example(false);
+  }
   for (const button of all('[data-example]')) button.onclick=()=>{setValues(config.sample);run(true);};
   pick('#clear').onclick=()=>{setValues();pick('textarea,input:not([type=file]),select',form).focus();};
-  setValues();
 }
 
 })();

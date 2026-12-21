@@ -90,6 +90,14 @@ legend{padding:0 7px}
 .help{margin-bottom:16px}
 .out h2{font-size:clamp(26px,2.9vw,46px);margin:.55em 0;overflow-wrap:anywhere}
 #before .outline{margin:10px 0 30px}
+.cue-check{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid #cac8bf}
+#srt{min-height:12.75em}
+.cue-check span{font-size:15px;flex:1 1 185px;color:#484842}
+#before #try-overlaps{margin:0 0 28px}
+.cue-plot{background:#fff;border:1.5px solid;border-radius:15px;padding:18px;margin:20px 0 0}
+.cue-plot figcaption{font-weight:700;font-size:19px;letter-spacing:-.02em}
+.cue-plot svg{display:block;width:100%;margin:14px 0 8px}
+.cue-plot small{display:block;font:500 15px/1.35 "Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
 #before p{border-top:1px solid;padding-top:15px;font-size:15px}
 #after{scroll-margin-top:20px}
 #table,.tablebox{overflow:auto;max-height:460px}
