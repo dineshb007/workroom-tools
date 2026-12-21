@@ -93,9 +93,18 @@ legend{padding:0 7px}
 .cue-check{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid #cac8bf}
 #srt{min-height:12.75em}
 .cue-check span{font-size:15px;flex:1 1 185px;color:#484842}
-#before #try-overlaps,#before #try-moved{margin:0 0 28px}
+#before #try-overlaps{margin:0 0 28px}
+.stay-examples{display:flex;flex-wrap:wrap;gap:10px;margin:-14px 0 24px}
+#before .stay-examples .outline{margin:0;font-size:16px}
+#table .check-cancellation td{background:#fff1d6;color:#342205}
+#table .check-cancellation td:nth-child(2){font-weight:700}
 .cue-plot{background:#fff;border:1.5px solid;border-radius:15px;padding:18px;margin:20px 0 0}
 .cue-plot figcaption{font-weight:700;font-size:19px;letter-spacing:-.02em}
+.cue-plot.check-cancellation{display:flex;flex-wrap:wrap;gap:12px}
+.check-cancellation figcaption{flex:0 0 100%}
+.check-cancellation div{flex:1 1 136px;padding:12px;border-radius:7px}
+.check-cancellation strong{display:block;font-size:clamp(19px,1.9vw,28px);letter-spacing:-.045em;margin-top:6px}
+.active-stay{background:#ddeddb}.cancelled-stay{background:#ffd3be}
 .cue-plot svg{display:block;width:100%;margin:14px 0 8px}
 .cue-plot small{display:block;font:500 15px/1.35 "Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
 .stay-plot small{margin-top:14px}

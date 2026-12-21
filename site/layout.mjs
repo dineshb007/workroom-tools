@@ -56,7 +56,7 @@ export function toolPage(t,i,links,suffix) {
   <section class="out" aria-label="Result">
   <div id="before"><span class="eyebrow">Try it first</span><h2>${esc(t.example)}</h2><button data-example class="outline">Run example →</button>
   ${t.id==='subtitle-sync'?'<button type="button" class="outline" id="try-overlaps">Try a 3 ms overlap</button>':''}
-  ${t.id==='booking-overlap'?'<button type="button" class="outline" id="try-moved">Try a moved booking</button>':''}
+  ${t.id==='booking-overlap'?'<div class="stay-examples"><button type="button" class="outline" id="try-moved">Try a moved booking</button><button type="button" class="outline" id="try-cancelled">Try a cancellation</button></div>':''}
   <p>No uploads or accounts. Refreshing this page clears the workspace.</p></div>
   <div id="after" hidden><span class="eyebrow">Result</span><h2 id="headline" tabindex="-1"></h2><p id="note"></p>
   <div id="table" tabindex="0" role="region" aria-label="Result table"></div>

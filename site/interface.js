@@ -167,25 +167,43 @@ if (form) {
     }
     table.before(figure);
   }
-  function display({headline,note,rows,cols,text,filename,first,overlaps,comparison},focus=true) {
+  function drawCancellation({activeFile,start,end,revisions},row) {
+    const panel=element('figure','');
+    panel.className='cue-plot check-cancellation';
+    const date=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+    panel.append(element('figcaption','Active stay · '+date(start)+' to '+date(end)));
+    for(const [i,file] of ['A','B'].entries()){
+      const block=element('div','');
+      const active=file===activeFile;
+      block.className=active?'active-stay':'cancelled-stay';
+      const revision=revisions[i]===null?'':' · revision '+revisions[i];
+      block.append(element('small',row[i+1]+revision),element('strong',active?'Active':'Cancelled'));
+      panel.append(block);
+    }
+    table.before(panel);
+  }
+  function display({headline,note,rows,cols,text,filename,first,overlaps,comparison,cancellationCount=0,firstCancellation},focus=true) {
     const csv=cols?toCSV([cols,...rows]):null;
     const value=text??csv;
     if(first||overlaps?.first)drawOverlap(first||overlaps.first);
     if(comparison)drawStays(comparison);
-    if (rows?.length) {
+    if (firstCancellation && rows.length===1) {
+      drawCancellation(firstCancellation,rows[0]);
+    } else if (rows?.length) {
       const grid=document.createElement('table');
       // Keep the CSV's date columns separate. Give the warning room on screen.
       if(config.id==='booking-overlap' && cols.length===7){
         grid.className='stay-check';
         cols=['Stays','Shared nights','Calendar check'];
         rows=rows.map(([kind,a,b,from,to,nights,warning])=>[a+' + '+b,
-          nights+' · '+kind+(from?'\n'+(from===to?from:from+' to '+to):''),warning||'No matching ID']);
+          kind==='Cancellation check'?'0 · Check status':nights+' · '+kind+(from?'\n'+(from===to?from:from+' to '+to):''),warning||'No matching ID']);
       }
       const group=grid.createTHead().insertRow();
       for (const label of cols) group.append(element('th',label));
       const body=grid.createTBody();
       for (const cells of rows.slice(0,100)) {
         const row=body.insertRow();
+        if (body.rows.length<=cancellationCount) row.className='check-cancellation';
         cells.forEach((value,i)=>{const cell=row.insertCell();cell.dataset.label=cols[i];cell.textContent=String(value);});
       }
       table.append(grid);
@@ -222,9 +240,12 @@ if (form) {
   form.onsubmit=e=>{e.preventDefault();run();};
   setValues();
   if(config.id==='booking-overlap'){
-    const example=focus=>{setValues(config.movedExample);run(true,false,focus);};
-    pick('#try-moved').onclick=()=>example(true);
-    if(new URLSearchParams(location.search).get('example')==='moved')example(false);
+    for (const name of ['moved','cancelled']) {
+      const example=focus=>{setValues(config[name+'Example']);run(true,false,focus);};
+      const button=pick('#try-'+name);
+      if (button) button.onclick=()=>example(true);
+      if(new URLSearchParams(location.search).get('example')===name)example(false);
+    }
   }
   if(config.id==='subtitle-sync'){
     pick('#check-overlaps').onclick=()=>run(false,true);

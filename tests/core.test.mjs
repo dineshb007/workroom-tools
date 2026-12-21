@@ -44,14 +44,77 @@ test('a shared ID never hides an overlap, turnover or a second reservation',()=>
  assert.match(check.rows[0][6],/Same ID and dates/);
  assert.equal(check.comparison,undefined);
 });
-test('empty, missing, case-different, alarm and inactive IDs do not link stays',()=>{
+test('empty, missing, case-different, alarm and transparent IDs do not link stays',()=>{
  const second=stay(20270108,20270111,'abc');
- for (const extra of ['','UID:','UID:ABC','BEGIN:VALARM\nUID:abc\nEND:VALARM','UID:abc\nSTATUS:CANCELLED','UID:abc\nTRANSP:TRANSPARENT']){
+ for (const extra of ['','UID:','UID:ABC','BEGIN:VALARM\nUID:abc\nEND:VALARM','UID:ABC\nSTATUS:CANCELLED','UID:abc\nTRANSP:TRANSPARENT']){
   const first=cal(event(20270102,20270105,extra));
   assert.equal(booking({first,second}).rows.length,0);
  }
  const blank=stay(20270102,20270105,'');
  assert.equal(booking({first:blank,second:stay(20270108,20270111,'')}).rows.length,0);
+});
+test('a cancellation disagreement survives CSV export but never adds nights, even when files are reversed',()=>{
+ const a=stay(20270312,20270315,undefined,'SEQUENCE:1\nSTATUS:CONFIRMED');
+ const b=stay(20270312,20270315,'stay-17@ex\n ample.invalid','SEQUENCE:2\nSTATUS:CANCELLED');
+ for(const [first,second,active,cancelled] of [[a,b,'A1','B1'],[b,a,'B1','A1']]){
+  const r=booking({first,second});
+  assert.equal(r.headline,'1 cancellation to check · 0 overlapping pairs · 0 turnovers');
+  assert.equal(r.rows.length,1);
+  assert.equal(r.cancellationCount,1);
+  assert.deepEqual(r.rows[0].slice(0,6),['Cancellation check','A1','B1','','',0]);
+  const csv=toCSV([r.cols,...r.rows]);
+  assert.ok(csv.includes(active+' active 2027-03-12 to 2027-03-15 (revision 1). '+cancelled+' marked cancelled (revision 2).'));
+  assert.doesNotMatch(JSON.stringify([r,readCalendar(second,new Map()),csv]),/Private|stay-17|example.invalid/);
+ }
+});
+test('a cancellation is a reason to review even when older or on different dates, not a reason to infer a winner',()=>{
+ const active=stay(20270108,20270111,'abc','SEQUENCE:3');
+ const older=stay(20270102,20270105,'abc','SEQUENCE:2\nSTATUS:CANCELLED');
+ const r=booking({first:older,second:active});
+ assert.equal(r.cancellationCount,1);
+ assert.equal(r.comparison,undefined);
+ assert.match(r.rows[0][6],/B1 active 2027-01-08 to 2027-01-11 \(revision 3\).*A1 marked cancelled \(revision 2\)/);
+ assert.equal(booking({first:older,second:older}).rows.length,0);
+ for(const uid of ['','ABC','other']){
+  const first=stay(20270108,20270111,uid,'STATUS:CANCELLED');
+  assert.equal(booking({first,second:active}).rows.length,0);
+ }
+ assert.equal(booking({first:cal(),second:active}).rows.length,0);
+});
+test('cancellations and moved stays keep their original file numbers and sort ahead of unrelated overlaps',()=>{
+ const first=cal(event(20270102,20270104,'UID:room'),event(20270105,20270106,'UID:other'));
+ const second=cal(event(20270102,20270105,'TRANSP:TRANSPARENT'),event(20270103,20270106,'UID:other'),
+                  event(20270102,20270104,'UID:room\nSTATUS:CANCELLED\nSEQUENCE:private'));
+ const r=booking({first,second});
+ assert.equal(r.headline,'1 cancellation to check · 2 overlapping pairs · 0 turnovers · 1 date mismatch');
+ assert.deepEqual(r.rows[0].slice(0,3),['Cancellation check','A1','B3']);
+ assert.ok(r.rows.every(row=>row.length===r.cols.length));
+ assert.doesNotMatch(JSON.stringify(r),/private|room|UID:/i);
+ assert.equal(r.comparison.length,2);
+});
+test('do not treat scheduling messages and single-instance cancellations as complete snapshots',()=>{
+ const first=stay(20270312,20270315);
+ for(const method of ['REQUEST','CANCEL','REPLY']){
+  const second=first.replace('VERSION:2.0','VERSION:2.0\r\nMETHOD:'+method);
+  assert.throws(()=>booking({first,second}),/scheduling message/);
+ }
+ const exception=stay(20270312,20270315,undefined,'STATUS:CANCELLED\nRECURRENCE-ID;VALUE=DATE:20270312');
+ assert.throws(()=>booking({first,second:exception}),/one occurrence/);
+ const snapshot=first.replace('VERSION:2.0','VERSION:2.0\r\nMETHOD:PUBLISH');
+ assert.equal(booking({first,second:snapshot}).rows[0][5],3);
+});
+test('keep cancellation counts and active nights independent across 512 small two-file scenarios',()=>{
+ const states=['STATUS:CONFIRMED','STATUS:CANCELLED','TRANSP:TRANSPARENT','STATUS:TENTATIVE'];
+ for(const a of states)for(const b of states)for(const same of [false,true])for(let offset=0;offset<16;offset++){
+  const first=stay(20270302,20270305,'x',a);
+  const second=stay(20270301+offset,20270303+offset,same?'x':'y',b);
+  const r=booking({first,second});
+  const active=s=>s===states[0]||s===states[3];
+  const cancelled=same&&((active(a)&&b===states[1])||(active(b)&&a===states[1]));
+  const nights=active(a)&&active(b)?[2,3,4].filter(n=>[1+offset,2+offset].includes(n)).length:0;
+  assert.equal(r.cancellationCount,Number(cancelled));
+  assert.equal(r.rows.reduce((acc,row)=>acc+row[5],0),nights);
+ }
 });
 test('malformed revision metadata is never echoed and duplicate identifiers are rejected',()=>{
  const second=stay(20270108,20270111,'abc','SEQUENCE:0');

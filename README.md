@@ -92,6 +92,14 @@ To check your own **running** model, replace the tag and planned total in `pytho
 
 [Hosts report seeing mirrored calendar blocks](https://www.reddit.com/r/airbnb_hosts/comments/1krbix4/calendar_syncing_between_airbnb_and_vrbo_goes/). A channel may assign a new ID, so this check cannot catch every copy. It compares exact [event IDs](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.4.7) on active, all-day stays. For matching IDs the CSV adds a **Calendar check** column with both date ranges and any valid [revision numbers](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.7.4). It leaves out the IDs and guest names, keeps genuine overlaps and never picks a winning calendar. For separate dates the shared period is empty and shared nights are zero.
 
+### What if a guest cancelled?
+
+[Compare the two sample files](https://dineshb007.github.io/workroom-tools/booking-overlap/?example=cancelled). File A has an active stay from 12 to 15 March. File B marks the same ID cancelled. The nights no longer overlap, but the files disagree. The report puts that check first. Confirm the original booking before releasing the room.
+
+A missing row is ambiguous. Some channels remove cancelled stays or assign different IDs. A blocked night can also mean preparation time. [How Airbnb describes calendar blocks](https://www.airbnb.com/help/article/99).
+
+The [booking skill](https://dineshb007.github.io/workroom-tools/downloads/booking-overlap.zip) includes a fictional pair in `assets/cancellation.json`. From the extracted skill folder run `node scripts/run.mjs --stdin < assets/cancellation.json`. Expect one status check, zero overlaps and zero turnovers. From the source repository run `node --test tests/core.test.mjs` to check 512 combinations of dates, statuses and event IDs.
+
 ## Spot a subtitle overlap
 
 [Move a timing marker](https://dineshb007.github.io/workroom-tools/srt-precision/) to see why a caption can start a millisecond early. The [proposed change](docs/aegisub-448.patch.txt) joined all 200 synthetic pairs in the isolated test. It has not been tested in the full editor. With Python 3.10+, Git and a C++17 compiler, run `python3 tests/aegisub.py /path/to/Aegisub` against [the tested Aegisub revision](https://github.com/TypesettingTools/Aegisub/tree/c88144644c3d9f3aaa2a396f7fe5d5f832c6bf44). The test only patches temporary copies.
@@ -141,6 +149,6 @@ The [example code](site/motion/) is included in the source download. Use the pla
 
 Files stay in the page’s memory while you work. Downloads, print jobs, clipboard copies, browser extensions and browser session recovery are outside the tool’s control. Use fictional or redacted data on shared devices. The browser limits files to 2 MiB. The CLI expects small trusted local inputs. It has a 4 MiB check after reading. Neither interface is a public upload server.
 
-Calendar checks skip cancelled and transparent events and reject timed or repeating stays. Subtitle correction is linear. The SKU and redirect checks expect headers and commas. Use the locator or headerless mapper for other formats. Formula-like cells receive a leading apostrophe on CSV export. Import identifiers as text. Redirect targets require independent verification. JSON is syntax-checked only. Always review output before committing a change.
+Calendar checks exclude cancelled and transparent events from occupied nights. Only an explicit [cancelled status](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.1.11) with a matching active ID flags a cancellation. Use two complete all-day snapshots. Timed stays, recurring stays and scheduling messages such as invitations and cancellation emails need separate review. Subtitle correction is linear. The SKU and redirect checks expect headers and commas. Use the locator or headerless mapper for other formats. Formula-like cells receive a leading apostrophe on CSV export. Import identifiers as text. Redirect targets require independent verification. JSON is syntax-checked only. Always review output before committing a change.
 
 [Discuss a project privately](https://dineshb007.github.io/workroom-tools/problems/?type=project#share) · [Contributions](CONTRIBUTING.md) · [MIT licence](LICENSE) · Built by [Dinesh Babariya, Creative Dinesh](https://creativedinesh.com/) in Dubai.

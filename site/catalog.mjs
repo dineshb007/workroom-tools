@@ -3,7 +3,7 @@ const area=(n,l,p,accept)=>({...field(n,l,p,'textarea'),accept,wide:true});
 const select=(name,label,options)=>({...field(name,label,'','select'),options});
 const repeat=(name,label,fields,min=1,max=50)=>({name,label,fields,min,max});
 const file=(stays)=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Creative Dinesh//Workroom example//EN',
-  ...stays.flatMap(([a,b,id=a,rev])=>['BEGIN:VEVENT','UID:'+id+'@example.org',...(rev==null?[]:['SEQUENCE:'+rev]),'DTSTAMP:20261201T000000Z','DTSTART;VALUE=DATE:'+a,'DTEND;VALUE=DATE:'+b,'END:VEVENT']),'END:VCALENDAR',''].join('\r\n');
+  ...stays.flatMap(([a,b,id=a,rev,status])=>['BEGIN:VEVENT','UID:'+id+'@example.org',...(rev==null?[]:['SEQUENCE:'+rev]),...(status?['STATUS:'+status]:[]),'DTSTAMP:20261201T000000Z','DTSTART;VALUE=DATE:'+a,'DTEND;VALUE=DATE:'+b,'END:VEVENT']),'END:VCALENDAR',''].join('\r\n');
 const mapCSV='from,to\n/menus,/dinner\n/dinner,/restaurant\n/old,/legacy\n/legacy,/old\n/book,/rooms\n/book,/stays\n/spa,/wellness';
 const srt='1\n00:00:10,000 --> 00:00:12,200\nA room with a view.\n\n2\n00:05:10,000 --> 00:05:13,000\nFive minutes later…\n\n3\n00:10:10,000 --> 00:10:12,500\n¡Hasta mañana!\n';
 const timing=(n,l,p)=>({...field(n,l,p),optional:n.endsWith('2')});
@@ -15,8 +15,9 @@ export const tools=[
  fields:[area('first','Calendar A','Paste a complete all-day iCalendar export.','.ics'),area('second','Calendar B','Use the same property and time period.','.ics')],
  sample:{first:file([['20270104','20270108'],['20270112','20270115']]),second:file([['20270107','20270109'],['20270115','20270118']])},
  movedExample:{first:file([['20270102','20270105','stay-17',1]]),second:file([['20270108','20270111','stay-17',2]])},
+ cancelledExample:{first:file([['20270312','20270315','stay-204',1,'CONFIRMED']]),second:file([['20270312','20270315','stay-204',2,'CANCELLED']])},
  how:'Export one .ics file per booking channel. Use files, not private feed URLs. Match A1 or B2 to event order in that file, including skipped entries. Guest names never appear in the report.',
- limit:'Checkout is exclusive. The 4th to the 8th covers four nights. An arrival on the 8th is a turnover. If two active stays share an event ID but have different dates, compare both calendars. Some channels change IDs. Revisions are clues only. This snapshot cannot confirm a double booking or synchronise calendars. Use all-day stays only.',
+ limit:'The 4th to the 8th covers four nights. An arrival on the 8th is a turnover. An exact event ID can flag changed dates or a cancellation in only one file. A missing entry alone tells us little. Channels may change IDs. Check the original reservation before reopening dates. Use full all-day exports. This tool cannot sync calendars.',
  ref:['iCalendar event dates','https://www.rfc-editor.org/rfc/rfc5545#section-3.6.1'],
  service:'a booking operations dashboard'
 },

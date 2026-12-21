@@ -1,7 +1,7 @@
 {
   "name": "creative-dinesh-workroom",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Free browser tools, agent skills and reproducible experiments from Creative Dinesh.",
   "engines": {
     "node": ">=20"

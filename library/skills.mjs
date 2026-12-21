@@ -50,6 +50,7 @@ for(const tool of all){
  const data=encode(input,null,2);
  const fields=local?tool.fields.map(describe):tool.fields.map(f=>'- '+mark(f.name)+' — '+f.label+(f.placeholder?' · '+f.placeholder:''));
  const steps=local?tool.steps:[tool.how];
+ if(tool.cancelledExample)steps.push('For cancellations, run `node scripts/run.mjs --stdin < assets/cancellation.json`. The sample has one cancellation to check and no shared nights. If a real report has cancellation checks, lead with them. Name each file and row. Confirm the original booking with the host before changing availability. A missing event alone is inconclusive.');
  let source,answer;
  if(local){
   const method=tool.run.toString();
@@ -103,6 +104,7 @@ ${tool.limit}
 `);
  put('assets/example.json',data);
  if(tool.reviewExample)put('assets/overlap.json',encode(tool.reviewExample,null,2)+'\n');
+ if(tool.cancelledExample)put('assets/cancellation.json',encode(tool.cancelledExample,null,2)+'\n');
  put('scripts/run.mjs','// Workroom by Creative Dinesh · '+home+tool.path+'\n'+source+'\nconst example='+data+';\n'+run);
 }
 console.log('Generated '+all.length+' independent tool skills.');

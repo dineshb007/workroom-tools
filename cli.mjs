@@ -71,7 +71,7 @@ if (!id || id==='--help') {
       const data=result.text??toCSV([result.cols,...result.rows]);
       process.stdout.write(data.endsWith('\n')?data:data+'\n');
       process.stderr.write(result.headline+'\n');
-      if(result.overlaps?.total || id==='subtitle-sync' && !result.text)
+      if(result.cancellationCount || result.overlaps?.total || id==='subtitle-sync' && !result.text)
         process.stderr.write(result.note+'\n');
     }
   } catch(err) {

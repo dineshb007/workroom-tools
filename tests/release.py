@@ -104,6 +104,13 @@ def check_tool(slot):
     assert json.loads(run([*cli,'--input-example']))==json.loads(example)
     data=json.loads(run(['node',script,'--sample']))
     assert data==json.loads(run(['node',script,'--stdin'],example))
+    if slot=='booking-overlap':
+        cancel=(folder/'assets/cancellation.json').read_bytes()
+        report=run(['node',script,'--stdin'],cancel)
+        assert json.loads(report)['headline']=='1 cancellation to check · 0 overlapping pairs · 0 turnovers'
+        csv=run([*cli,'--stdin'],cancel)
+        assert b'B1 marked cancelled (revision 2)' in csv
+        assert b'stay-204' not in csv+report and b'example.org' not in csv+report
     if 'headline' in data:
         assert data['headline'] in (folder/'SKILL.md').read_text()
     else:
