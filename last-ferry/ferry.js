@@ -1,8 +1,11 @@
 const cues={"before":[{"n":1,"start":4,"end":6,"text":"Last ferry tonight."},{"n":2,"start":9,"end":11,"text":"Two tickets, please."},{"n":3,"start":22,"end":24,"text":"Look at the lights."},{"n":4,"start":28,"end":30,"text":"Almost home."},{"n":5,"start":41,"end":43,"text":"Good night."}],"after":[{"n":1,"start":4,"end":6,"text":"Last ferry tonight."},{"n":2,"start":9,"end":11,"text":"Two tickets, please."},{"n":3,"start":24,"end":26,"text":"Look at the lights."},{"n":4,"start":30,"end":32,"text":"Almost home."},{"n":5,"start":41,"end":43,"text":"Good night."}],"files":["1\n00:00:04,000 --> 00:00:06,000\nLast ferry tonight.\n\n2\n00:00:09,000 --> 00:00:11,000\nTwo tickets, please.\n\n3\n00:00:22,000 --> 00:00:24,000\nLook at the lights.\n\n4\n00:00:28,000 --> 00:00:30,000\nAlmost home.\n\n5\n00:00:41,000 --> 00:00:43,000\nGood night.\n","1\n00:00:04,000 --> 00:00:06,000\nLast ferry tonight.\n\n2\n00:00:09,000 --> 00:00:11,000\nTwo tickets, please.\n\n3\n00:00:24,000 --> 00:00:26,000\nLook at the lights.\n\n4\n00:00:30,000 --> 00:00:32,000\nAlmost home.\n\n5\n00:00:41,000 --> 00:00:43,000\nGood night.\n"]};
 // Local file links can navigate away even when they have a download attribute.
-document.querySelectorAll('a[download]').forEach((a,i)=>{
- a.href=URL.createObjectURL(new Blob([cues.files[i]],{type:'application/x-subrip;charset=utf-8'}))
-});
+if(location.protocol==='file:'){
+ ['01-before.srt','02-after.srt'].forEach((name,i)=>{
+  const link=document.querySelector('a[download="'+name+'"]');
+  link.href=URL.createObjectURL(new Blob([cues.files[i]],{type:'application/x-subrip;charset=utf-8'}));
+ });
+}
 const $=s=>document.querySelector(s);
 const movie=$('video'),state=$('#state'),help=$('#instruction');
 let version='before',selected=2,stop=null,whole=false;
