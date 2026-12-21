@@ -30,9 +30,26 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
   };
   for(const width of [1280,390,320]){
    await p.setViewportSize({width,height:width>600?900:830});
-   for(const slug of ['','skills','learn','problems','first-chat','srt-precision','local-lab','csv-notes','matrix-notes','research','json-study']){
+   for(const slug of ['','skills','learn','problems','first-chat','srt-precision','pixel-animation','local-lab','csv-notes','matrix-notes','research','json-study']){
     await go(slug,slug==='learn'?'?t=11':'');await layout(slug);
     if(width!==320)await capture(slug||'home');
+    if(slug==='pixel-animation'){
+     await p.waitForSelector('#play:enabled');
+     assert.equal(await p.innerText('#counter'),'4.200');
+     await p.click('#compare');
+     await p.click('#back');assert.equal(await p.innerText('#counter'),'4.100');
+     await p.click('[data-fps="30"]');await p.click('#step');
+     assert.equal(await p.innerText('#counter'),'4.133');
+     await p.click('[data-at="8.2"]');assert.ok(await p.isVisible('.zeus-title'));
+     await p.focus('#frame');await p.keyboard.press('Home');
+     assert.equal(await p.innerText('#counter'),'0.000');assert.ok(await p.isDisabled('#back'));
+     await p.keyboard.press('End');assert.ok(await p.isDisabled('#step'));
+     await p.click('#play');await p.waitForFunction(()=>{
+      const current=document.querySelector('#frame').valueAsNumber;
+      return current>0&&current<100;
+     });
+     await p.keyboard.press('Escape');assert.equal(await p.innerText('#play'),'Resume');
+    }
     if(slug==='srt-precision'){
      assert.equal(await p.textContent('#join-result'),'1 ms overlap');
      await p.focus('#boundary');

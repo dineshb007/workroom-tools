@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.png binary
+*.webp binary
 *.pdf binary
 *.ics -text whitespace=cr-at-eol
 # Unified diffs include a literal space on unchanged lines, even blank ones.

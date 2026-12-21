@@ -24,8 +24,9 @@ const notes=[
  ['learn','Beginner guide','How does AI work?', 'Change a few words. Watch a language model choose what comes next.','braces','#cbb7ff','Prompt','My room is…','Which word comes next?'],
  ['first-chat','Beginner guide','Your first local AI chat','Try a chat on your own computer. Does the model keep the zeros in a booking number?','barcode','#ff703b','Example','0042','Booking reference'],
  ['problems','Open problems','What keeps going wrong?', 'Show me one small example. Share it on GitHub or start a private project enquiry.','edit','#cbdb80','Step 01','A → B','What did you expect?'],
+ ['pixel-animation','Animation / Pixel Zeus','Pixel Zeus Universe','A courier, a thunderbolt and a bright idea. Watch the same scene at two frame rates.','subtitles','#efbaff','Motion','10 / 30','Frames per second'],
  ['srt-precision','Video / Field note','One millisecond too soon','Two captions look joined in the editor. Why do they overlap in the exported file? Move the marker to see.','subtitles','#cbb7ff','Timing','1 ms','Shared by two captions'],
- ['research','Research','What I tested','Get the examples, repeat the tests and see where the answers went wrong.','edit','#ffb9ce','Notes','05','Short reports'],
+ ['research','Research','What I tested','Get the examples, repeat the tests and see where the answers went wrong.','edit','#ffb9ce','Notes','06','Field notes'],
  ['local-lab','Local AI lab','It works. Is it right?', 'Can a small model send a towel request to the right hotel team? See what changed when I reversed the choices.','bell','#cbb7ff','Test','24','Model replies'],
  ['json-study','Technical note','When valid JSON changes your data','The last digit of a customer ID changes. Try the same file in JavaScript and check the result.','braces','#ffcf5b','Before','9007199254740993','Original customer ID'],
  ['csv-notes','Technical note','Two CSV warnings, one row','Which line needs fixing when two error messages give you different row numbers?','turn','#97ceff','Example','2','Line to check'],
@@ -83,9 +84,22 @@ const notes=[
     ];
    });
    assert(check.every(Boolean),id+' '+check);
+   const motion=id==='pixel-animation';
+   if(motion){
+    const art=read(path.join(root,slug,'art','olympus-tall.webp')).toString('base64');
+    await page.evaluate(async data=>{
+     const img=document.createElement('img');
+     img.src='data:image/webp;base64,'+data;
+     img.style.cssText='width:100%;height:100%;object-fit:cover;object-position:center 37%';
+     await img.decode();
+     const aside=document.querySelector('aside');
+     aside.style.cssText='padding:0;overflow:hidden;background:#0d1026';
+     aside.replaceChildren(img);
+    },art);
+   }
    const bytes=await page.screenshot({path:path.join(root,picture),type:'png'});
    assert(bytes.readUInt32BE(16)===1200&&bytes.readUInt32BE(20)===630);
-   const alt=title+' — '+(book?'Outside covers of a 14-page booklet, 14 on the left and 1 on the right.':badge+'. '+label+' · '+value.replace(/\s+/g,' '));
+   const alt=title+' — '+(motion?'Zeus holds a gold lightning bolt above a city in the clouds.':book?'Outside covers of a 14-page booklet, 14 on the left and 1 on the right.':badge+'. '+label+' · '+value.replace(/\s+/g,' '));
    const metadata=[
     ['og:image',home+picture],['og:image:type','image/png'],['og:image:width','1200'],['og:image:height','630'],['og:image:alt',alt],
     ['og:site_name','Workroom by Creative Dinesh'],['twitter:image',home+picture],['twitter:image:alt',alt]

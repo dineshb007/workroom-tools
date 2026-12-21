@@ -51,7 +51,7 @@ export function landing(s){
  <div class="portals"><a href="local-lab/${s}"><small>For developers</small><strong>Test a local AI model ↗</strong></a>
  <a href="learn/${s}"><small>Interactive guide</small><strong>How does AI work? ↗</strong></a>
  <a href="skills/${s}"><small>Claude &amp; Codex</small><strong>Get ${skillTotal} free skills ↗</strong></a></div>
- ${directory(s)}<div class="next"><a href="research/${s}">Read the experiments →</a><a href="problems/${s}#share">What should I build next? ↗</a></div>`;
+ ${directory(s)}<div class="next"><a href="pixel-animation/${s}">Play Pixel Zeus Universe →</a><a href="research/${s}">Read the experiments →</a><a href="problems/${s}#share">What should I build next? ↗</a></div>`;
 }
 function skillsPage(s){
  return `<section class="opening"><small>Free downloads / Claude &amp; Codex</small><h1>One job at a time<span>.</span></h1>
@@ -115,5 +115,5 @@ export function expand({root,page,suffix:s,web}){
  put('hub.css',css);
  page('skills',skillTotal+' free agent skills for Claude and Codex','Download individual skills, tested examples and editable templates for your project.',skillsPage(s),null,{scripts:['directory.js'],type:'CollectionPage'});
  board({page,put,s,web});
- editorial({page,put,s,web});
+ editorial({page,put,s,web,root});
 }

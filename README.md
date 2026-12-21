@@ -10,6 +10,7 @@
 
 | What are you trying to do? | Try this |
 | --- | --- |
+| Why does the same animation feel different at 10 and 30 fps? | [Play Pixel Zeus Universe frame by frame](https://dineshb007.github.io/workroom-tools/pixel-animation/) |
 | My subtitles start one second early. By the end it’s three. | [Correct gradual drift with two lines](https://dineshb007.github.io/workroom-tools/subtitle-sync/) |
 | I have 14 booklet pages. Where do the blanks go? | [Turn the pages and save a numbered fold test](https://dineshb007.github.io/workroom-tools/library/booklet-page-pairs/) |
 | I want to try a local AI model without code. | [Check a fictional booking reference in your first chat](https://dineshb007.github.io/workroom-tools/first-chat/) |
@@ -103,6 +104,10 @@ node cli.mjs meeting-overlap --input-example | node cli.mjs meeting-overlap --st
 Every tool accepts `--sample`, `--input-example` and `--stdin`. To customise the parameters, save the output of `--input-example` as JSON, edit it, then pipe it to `--stdin`. Use the field names, units and data types from the example. Output goes to stdout, status goes to stderr and invalid input returns a non-zero exit code.
 
 ## Inspect the evidence
+
+[Pixel Zeus Universe](https://dineshb007.github.io/workroom-tools/pixel-animation/) plays the same story at 10 and 30 frames a second. Choose **The strike**, step back to 4.100 seconds and advance once at each rate. The light bulb starts growing at 4.115. The first frame after that cue lands at 4.200 or about 4.133 seconds, depending on the rate. This is a calculation from the animation clock. Screen refresh and performance can change the timing you actually see.
+
+The [example code](site/motion/) is included in the source download. Use the player offline to try it with a class or a design team. The MIT licence covers the code. The Pixel Zeus name, logo and illustrations are shown for this demonstration and remain separate from the code licence.
 
 - [Original use cases](docs/problems.md) links to the first ten public discussions. [Research](https://dineshb007.github.io/workroom-tools/research/) includes further sources and eight reading suggestions. Example inputs are fictional.
 - [A triangular solver benchmark](docs/triangle/) includes code, two runs and limits. The [interactive example](https://dineshb007.github.io/workroom-tools/matrix-notes/) shows what a nonzero entry changes.

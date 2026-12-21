@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 BASE = Path(__file__).resolve().parent
 os.chdir(BASE)
 ALLOWED = {'.json', '.md', '.html', '.css', '.mjs', '.js', '.cjs', '.py', '.csv',
-           '.ics', '.srt', '.txt', '.png', '.pdf', '.svg', '.xml', '.zip', '.yml', '.yaml'}
+           '.ics', '.srt', '.txt', '.png', '.webp', '.pdf', '.svg', '.xml', '.zip', '.yml', '.yaml'}
 SOURCES = ['.gitignore', '.gitattributes', 'LICENSE', 'CONTRIBUTING.md', 'README.md',
            'build.mjs', 'cli.mjs', 'package.py', 'package.json',
            'docs', 'examples', 'lib', 'library', 'site', 'tests', 'skills', 'templates']
