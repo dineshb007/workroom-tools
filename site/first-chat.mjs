@@ -54,6 +54,35 @@ export function firstChat({page,put,s}){
     <details><summary>I already use Ollama.</summary><p>Use the same prompt with your installed local model. To test a bigger set, compare the team selected for 12 hotel requests in two different orders.</p><a href="../local-lab/${s}#run">Open the Ollama test →</a></details>
    </div>
  </section>
+ <section class="start-grid" id="context">
+  <div><small>04 &nbsp; / &nbsp; Try an Ollama example</small>
+   <h2>How much fits in one chat?</h2>
+   <p>Ollama listed 8,192 tokens for the model. When I checked the running copy, I had 2,048. That gap can matter when you add a long file.</p>
+   <p>Try the two settings. The plan includes the conversation, instructions, file and room for the reply. Both bars use the same scale.</p>
+   <a href="../library/context-budget/${s}">Add up your own tokens →</a>
+  </div>
+  <div class="ctx-demo">
+   <small>Same model &nbsp; / &nbsp; 8,192 listed</small>
+   <div role="group" aria-label="Choose the loaded context" class="ctx-choices">
+    <button type="button" data-size="2048" aria-pressed="true">2,048</button>
+    <button type="button" data-size="4096" aria-pressed="false">4,096</button>
+   </div>
+   <p>Loaded <strong id="loaded-count">2,048</strong></p>
+   <svg viewBox="0 0 8192 400" aria-hidden="true"><rect width="8192" height="400" fill="#fff"/><rect id="active-bar" width="2048" height="400" fill="#181816"/></svg>
+   <p><label for="planned-tokens">Planned tokens</label> <strong id="planned-count">3,072</strong></p>
+   <svg viewBox="0 0 8192 400" aria-hidden="true"><rect width="8192" height="400" fill="#fff"/><rect id="plan-bar" width="3072" height="400" fill="#6630ad"/></svg>
+   <input type="range" id="planned-tokens" min="512" max="8192" step="512" value="3072">
+   <output id="room-left" for="planned-tokens" aria-live="polite">Short by 1,024 tokens.</output>
+  </div>
+  <details class="ctx-more"><summary>Check the model on your computer</summary>
+   <p>Run <code>ollama ps</code> while your model is loaded. Find its row and check <strong>CONTEXT</strong>. If no model appears, there is no active limit to compare.</p>
+   <p>The optional <a href="../downloads/local-lab.zip" download>Local Lab download</a> includes a read-only check. The last number follows the slider. In the extracted folder, use your exact running tag and your own planned total.</p>
+   <code id="ctx-cmd">python3 check.py --model smollm2:135m-instruct-q4_K_M --context 3072</code>
+   <button type="button" class="outline" id="copy-ctx">Copy command</button> <span id="ctx-note" role="status"></span>
+   <p>It reads the local <a href="https://docs.ollama.com/api/ps">running model list</a>. It sends no prompt and starts no model. A fit is an estimate. This cannot tell you whether a past chat lost text or which setting took effect.</p>
+   <p>For this test I loaded SmolLM2 135M twice at each setting with Ollama 0.20.3. The command and API matched in all four checks. The slider changes the example only. <a href="https://github.com/ollama/ollama/issues/18229">Read the original question ↗</a></p>
+  </details>
+ </section>
  <div class="next"><a href="../learn/${s}">How a model works →</a><a href="../local-lab/${s}">See the 24 real replies →</a></div>
  <p class="byline">By Dinesh Babariya · 21 December 2026 · The two sample replies above are illustrations. The separate Local AI Lab experiment used SmolLM2.</p></article>`,null,{scripts:['first-chat.js'],css:'first-chat.css'});
 }

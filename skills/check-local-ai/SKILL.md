@@ -1,6 +1,6 @@
 ---
 name: check-local-ai
-description: Check whether a local Ollama or LM Studio server answers and whether Ollama lists a requested local text model. Use for connection checks or an optional fictional task that tests sensitivity to answer order.
+description: Check whether Ollama or LM Studio answers locally. Compare planned tokens with a running Ollama model’s context, or test answer order on invented requests.
 ---
 
 # Check local AI
@@ -26,6 +26,16 @@ Add `--port` with a different port number only when the user has identified it. 
 - If Ollama answers but the requested model is missing, report both facts. Exit code 2 can mean the default tag was absent even when other models are available. For a known local text model, repeat with `--model` and its exact tag.
 - If LM Studio answers, give the model count. This check stops at the model list.
 - If there is no reply, report the port and the observed failure. Check the selected server and port before drawing conclusions about installation.
+
+## Check how much fits in a running Ollama model
+
+For “Will this fit in my current chat?”, use the exact tag from `ollama ps`. Get the planned token total from the user or their tokenizer. Include chat history, instructions, tools, attachments and the reply. Never estimate the total from a private document without permission. With 3,072 planned tokens, for example, run
+
+```sh
+python3 scripts/check.py --model smollm2:135m-instruct-q4_K_M --context 3072
+```
+
+This reads only the local running model list. No prompt, download or model load. Code 0 means the count fits the current estimate. Code 3 means the exact local model is not running. Code 4 gives the shortfall. If there is no usable context length, report that it is unknown. Do not substitute the advertised maximum, change settings or claim that a previous chat was truncated.
 
 ## Test replies only when requested
 

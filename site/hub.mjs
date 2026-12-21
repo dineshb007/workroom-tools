@@ -96,6 +96,7 @@ function detail(t,group,i,s){
  <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
  <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
  <div class="kit-line">${dl('../../downloads/'+t.id+'.zip','Get the agent skill')}<a href="../../skills/${s}">How to install</a>${fieldbook(t,"../../")}<a href="${repo}/blob/main/library/${group.slug}.mjs">Source code ↗</a></div>
+ ${t.id==='context-budget'?'<p>Using Ollama? Read the CONTEXT column in <code>ollama ps</code> while the model is running. <a href="../../first-chat/'+s+'#context">Try the same model with two different limits →</a></p>':''}
  <section class="notes"><div><h2>How to use it</h2><ol>${t.steps.map(step=>`<li>${h(step)}</li>`).join('')}</ol></div>
  <div><h2>Check your example</h2><p>${h(t.example[0])} &nbsp;·&nbsp; <strong class="sample-check">${h(t.example[1])}</strong></p><p>${h(t.limit)}</p></div></section>
  <div class="next"><a href="../${related.id}/${s}">Also try ${h(related.title)} →</a><a href="../../problems/${s}?type=project#share">Need this in your workflow? ↗</a></div>`;

@@ -71,6 +71,28 @@ def local_model(item):
     return (name and not item.get('remote_host') and not item.get('remote_model')
             and not name.endswith(('-cloud',':cloud')) and not name.startswith('cloud/'))
 
+def context_check(port, model, planned):
+    """Inspect only the current local runner. Never load a model or submit a chat."""
+    active = request(port, '/api/ps')['models']
+    if not isinstance(active, list) or any(not isinstance(m, dict) or
+            not isinstance(m.get('name'), str) or not m['name'] for m in active):
+        raise ValueError('Unexpected running model list. Check the port and Ollama version.')
+    matches = [m for m in active if local_model(m) and m['name'].casefold() == model.casefold()]
+    if not matches:
+        print('No matching local model is running. Check the full tag in ollama ps. No model was started.', file=sys.stderr)
+        return 3
+    if len(matches) != 1:
+        raise ValueError('More than one running model matches this tag. Check ollama ps.')
+    loaded = matches[0].get('context_length')
+    if type(loaded) is not int or loaded < 1:
+        raise ValueError('No usable context length in the reply. Check the CONTEXT column in ollama ps.')
+    print(f'Loaded context {loaded} tokens. Planned {planned} tokens.')
+    if planned > loaded:
+        print(f'Short by {planned-loaded} tokens. Try a smaller attachment or a shorter chat.')
+        return 4
+    print(f'{loaded-planned} tokens spare in this estimate. Include instructions and the reply in your total.')
+    return 0
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port',type=int,help='Local port. Defaults to 11434 for Ollama and 1234 for LM Studio.')
@@ -78,12 +100,17 @@ def main():
     parser.add_argument('--model',default=MODEL,help='Exact tag from ollama list. Only choose a verified local text model.')
     parser.add_argument('--save',help='Save the test report as a new JSON file. Never overwrites an existing file.')
     parser.add_argument('--test',action='store_true',help='Run 12 invented messages twice. No downloads.')
+    parser.add_argument('--context',type=int,metavar='TOKENS',help='Compare a planned total with the running Ollama model. Read only.')
     args=parser.parse_args()
     if args.port is None: args.port=1234 if args.lm_studio else 11434
     if not 1<=args.port<=65535:
         parser.error('Choose a port from 1 to 65535.')
     if args.save and not args.test:
         parser.error('--save needs --test.')
+    if args.context is not None:
+        if args.lm_studio or args.test or args.context<1 or not args.model.strip():
+            parser.error('Use --context with a positive token total and an Ollama tag. Leave out --test and --lm-studio.')
+        return context_check(args.port, args.model, args.context)
     if args.lm_studio:
         if args.test or args.model!=MODEL: parser.error('LM Studio supports the connection check only.')
         models=request(args.port,'/api/v1/models')['models']

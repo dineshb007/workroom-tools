@@ -100,6 +100,23 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
      await p.click('[data-quiz="1"]');assert.match(await p.innerText('#quiz-reply'),/Exactly/);
     }
     if(slug==='first-chat'){
+     assert.equal(await p.textContent('#room-left'),'Short by 1,024 tokens.');
+     await p.click('[data-size="4096"]');
+     assert.equal(await p.textContent('#room-left'),'1,024 tokens spare.');
+     await p.locator('#planned-tokens').press('ArrowRight');
+     await p.locator('#planned-tokens').press('ArrowRight');
+     assert.match(await p.textContent('#room-left'),/Exact fit/);
+     await p.locator('#planned-tokens').press('End');
+     assert.equal(await p.textContent('#room-left'),'Short by 4,096 tokens.');
+     assert.equal(await p.getAttribute('#plan-bar','width'),'8192');
+     await p.click('#context summary');
+     assert.match(await p.textContent('#ctx-cmd'),/--context 8192$/);
+     await p.click('#copy-ctx');
+     await p.waitForFunction(()=>document.querySelector('#ctx-note').textContent.startsWith('Command '));
+     await p.locator('#planned-tokens').press('Home');
+     assert.equal(await p.textContent('#ctx-note'),'');
+     assert.match(await p.textContent('#ctx-cmd'),/--context 512$/);
+     await layout('context example with command');
      await p.click('[data-answer="42"]');assert.match(await p.innerText('#answer-note'),/zeros are missing/);
      await p.click('[data-answer="0042"]');assert.match(await p.innerText('#answer-note'),/Exact match/);
      for(const [value,reply] of [[' 0042 ','Exact match'],['','Enter the fictional'],['Code 0042','extra text'],['<img src=x>','Different reply']]){

@@ -2,6 +2,18 @@
 
 Use Python 3.10 or later on the same computer as Ollama. Start Ollama. From this folder, run `ollama list`, then `python3 check.py`. On Windows you can use `py` in place of `python3`. The checker never installs a model.
 
+## Does the current chat have enough room?
+
+Read the CONTEXT column in `ollama ps` while the model is running. Use the exact tag from that row. Add your prompt, history, files, instructions and reply allowance in the [token planner](https://dineshb007.github.io/workroom-tools/library/context-budget/). With a planned total of 3,072 tokens, for example, run
+
+```sh
+python3 check.py --model smollm2:135m-instruct-q4_K_M --context 3072
+```
+
+This only reads the [list of running models](https://docs.ollama.com/api/ps) on this computer. With 2,048 loaded you are short by 1,024. With 4,096 loaded you have 1,024 spare. An exact fit leaves no margin for missing instructions. An estimate cannot show what happened to earlier messages. [Try it in the browser](https://dineshb007.github.io/workroom-tools/first-chat/#context).
+
+## Try an answer-order test
+
 To use the optional starter model, first review [the model card](https://ollama.com/library/smollm2:135m-instruct-q4_K_M). Download it with `ollama pull smollm2:135m-instruct-q4_K_M` if you choose. This needs internet access once.
 
 Run `python3 check.py --test --save report.json`. To use another installed local text model that supports a JSON schema, add `--model` followed by the exact local tag. Use a new file name for each run. Each test sends 12 fictional hotel messages to your local runtime twice, reversing the list of teams.

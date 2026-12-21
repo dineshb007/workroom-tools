@@ -16,6 +16,7 @@
 | I want to try a local AI model without code. | [Check a fictional booking reference in your first chat](https://dineshb007.github.io/workroom-tools/first-chat/) |
 | I’m new to AI. How does a sentence become tokens? | [Play through five steps](https://dineshb007.github.io/workroom-tools/learn/) |
 | My local AI gave a valid reply. Did it choose the right team? | [Run the same 12 requests in two orders](https://dineshb007.github.io/workroom-tools/local-lab/) |
+| My model says 8K. Why does my chat only have 2K? | [Compare the loaded context with your plan](https://dineshb007.github.io/workroom-tools/first-chat/#context) |
 | Which CSV line is broken after a quoted line break? | [Find the line and data row](https://dineshb007.github.io/workroom-tools/csv-locator/) |
 | My sheet has two invoices and only one payment. | [Review matches and exceptions](https://dineshb007.github.io/workroom-tools/library/payment-match/) |
 
@@ -78,6 +79,12 @@ Date equality can also mean a mirrored event. Check both systems before taking a
 | `headerless-csv` | First record through last, plus column names | Named JSON with leading zeros preserved |
 
 The other 102 tools cover web and AI, office work, hospitality, clinic administration, field service, architecture, engineering, design, photography, audio and video. [See the full list](https://dineshb007.github.io/workroom-tools/#directory).
+
+## How much context is loaded?
+
+[Ollama users asked how to spot a different context size](https://github.com/ollama/ollama/issues/18229). On Ollama 0.20.3, SmolLM2 135M Q4_K_M reported 8,192 tokens in `/api/show`. Loading the same model with `num_ctx` set to 2,048 and 4,096 twice each gave exactly those values in both [the running model list](https://docs.ollama.com/api/ps) and `ollama ps`. No text generation was needed.
+
+To check your own **running** model, replace the tag and planned total in `python3 skills/check-local-ai/scripts/check.py --model smollm2:135m-instruct-q4_K_M --context 3072`. Count the prompt, instructions, history, files and reply together. The command makes one read-only request to the local server. It cannot tell which setting won or prove a past message was dropped.
 
 ## Did the booking move?
 

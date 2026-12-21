@@ -43,6 +43,22 @@
 #copy-model{margin-top:10px;border:1px solid;border-radius:24px;font-size:16px;padding:8px 16px;background:white}
 #copy-model:hover{background:#ffdf97}
 .starter .byline{font-size:15px;margin:1.75rem 0}
+#context{border-top:var(--line);row-gap:20px}
+.ctx-demo{background:#e5dbff;border:var(--line);border-radius:22px;padding:clamp(18px,3vw,36px);align-self:start}
+.ctx-choices{display:flex;gap:10px;margin:18px 0}
+.ctx-choices button{flex:1;min-height:45px;font-weight:600;border:var(--line);border-radius:11px;background:white}
+.ctx-choices button[aria-pressed=true]{background:#181816;color:white}
+.ctx-demo p{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:1.1em 0 6px}
+.ctx-demo svg{width:100%;display:block}
+#planned-tokens{display:block;width:100%;min-height:42px;margin:4px 0 10px;accent-color:#553080;cursor:pointer}
+#room-left{display:block;border-radius:11px;background:#ffdcad;padding:13px;font-weight:650;line-height:1.3}
+#room-left[data-fit=true]{background:#daf1ba}
+.ctx-more{grid-column:1/-1;padding:18px 0 0}
+.ctx-more summary{cursor:pointer;font-weight:600}
+.ctx-more p{max-width:67ch}
+#ctx-cmd{display:block;background:#181816;color:white;border-radius:10px;padding:16px;overflow-wrap:anywhere;font-size:.9em}
+#copy-ctx{margin-top:12px}
+#ctx-note{font-size:16px}
 @media(max-width:880px){
  .first-head,.test,.start-grid{grid-template-columns:minmax(0,1fr);gap:26px}
  .ticket{grid-row:1;width:132px;justify-self:start;margin-left:4px;border-radius:10px;box-shadow:2px 3px}
