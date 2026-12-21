@@ -37,14 +37,15 @@
   <section class="out" aria-label="Result">
   <div id="before"><span class="eyebrow">Try it first</span><h2>Two stays share a night. A third starts on checkout day.</h2><button data-example class="outline">Run example →</button>
   
+  <button type="button" class="outline" id="try-moved">Try a moved booking</button>
   <p>No uploads or accounts. Refreshing this page clears the workspace.</p></div>
   <div id="after" hidden><span class="eyebrow">Result</span><h2 id="headline" tabindex="-1"></h2><p id="note"></p>
   <div id="table" tabindex="0" role="region" aria-label="Result table"></div>
   <textarea id="result" rows="9" readonly aria-label="Output text" spellcheck="false"></textarea><pre id="sheet"></pre>
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
   <div class="kit-line"><a class="outline" download href="../downloads/booking-overlap.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a class="fieldbook" href="../workroom-fieldbook.pdf#page=3">Worked example · PDF p. 3</a></div><section class="notes"><div><h2>How to use it</h2><p>Export one .ics file per booking channel. Use files, not private feed URLs. Match A1 or B2 to event order in that file, including skipped entries. Guest names never appear in the report.</p></div>
-  <div><h2>What to check</h2><p>Checkout is exclusive. A booking from the 4th to the 8th occupies four nights. An arrival on the 8th is a turnover. Matching dates can be a mirrored reservation. This snapshot cannot see new bookings, confirm a double booking or synchronise calendars. Only all-day events are supported.</p></div></section>
-  <div class="resources"><span>Further reading</span> <a href="../field-report.pdf">Field report (PDF) ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/AirBnBHosts/comments/1kvcbf9">r/AirBnBHosts 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/AirBnB/comments/1lruy7v">r/AirBnB 2 ↗</a>
+  <div><h2>What to check</h2><p>Checkout is exclusive. The 4th to the 8th covers four nights. An arrival on the 8th is a turnover. If two active stays share an event ID but have different dates, compare both calendars. Some channels change IDs. Revisions are clues only. This snapshot cannot confirm a double booking or synchronise calendars. Use all-day stays only.</p></div></section>
+  <div class="resources"><span>Further reading</span> <a href="../field-report.pdf">Field report (PDF) ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/AirBnBHosts/comments/1kvcbf9">r/AirBnBHosts 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/AirBnB/comments/1lruy7v">r/AirBnB 2 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/airbnb_hosts/comments/1krbix4/calendar_syncing_between_airbnb_and_vrbo_goes/">r/airbnb_hosts 3 ↗</a>
   <a href="https://www.rfc-editor.org/rfc/rfc5545#section-3.6.1" rel="noreferrer">iCalendar event dates ↗</a>
   </div>
   <div class="next"><a href="../shift-handover/">Also try Hotel shift handover →</a>

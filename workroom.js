@@ -10,7 +10,7 @@ function parseDay(value) {
 }
 const isoDay = day => new Date(day * dayMs).toISOString().slice(0,10);
 
-function readCalendar(input) {
+function readCalendar(input, ids) {
   const stays = [];
   let event, alarm = false, skipped = 0, started = false, ended = false, records = 0;
   for (const line of input.trim().replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'').split('\n')) {
@@ -40,17 +40,25 @@ function readCalendar(input) {
         const start = parseDay(event.DTSTART);
         const end = 'DTEND' in event ? parseDay(event.DTEND) : start + 1;
         if (end <= start) throw Error('A departure must be later than its arrival.');
-        stays.push({start, end, number:records});
+        const stay = {start, end, number:records};
+        // Compare opaque, case-sensitive IDs across these two files only.
+        if (ids && event.UID?.trim()) {
+          if (!ids.has(event.UID)) ids.set(event.UID, ids.size + 1);
+          stay.key = ids.get(event.UID);
+          if (/^\+?\d+$/.test(event.SEQUENCE) && Number(event.SEQUENCE) <= 2147483647)
+            stay.sequence = Number(event.SEQUENCE);
+        }
+        stays.push(stay);
         if (stays.length > 2000) throw Error('Limit each file to 2,000 active stays.');
       }
       event = null;
     } else if (event && name === 'BEGIN' && value === 'VALARM') alarm = true;
     else if (event && name === 'END' && value === 'VALARM') alarm = false;
-    else if (event && !alarm && ['DTSTART','DTEND','STATUS','TRANSP','RRULE','RDATE','EXDATE','EXRULE','RECURRENCE-ID','DURATION'].includes(name)) {
-      if (name in event) throw Error('A calendar event repeats a date or rule. Check the export.');
+    else if (event && !alarm && ['UID','SEQUENCE','DTSTART','DTEND','STATUS','TRANSP','RRULE','RDATE','EXDATE','EXRULE','RECURRENCE-ID','DURATION'].includes(name)) {
+      if (name in event) throw Error('A calendar event repeats a field. Check the export.');
       if (/^DT(START|END)$/.test(name) && (!/^\d{8}$/.test(value) || /;VALUE=DATE-TIME/.test(property)))
         throw Error('Only all-day bookings are supported. Timed bookings need timezone-aware review.');
-      event[name] = value;
+      event[name] = name === 'UID' ? line.slice(colon+1) : value;
     }
   }
   if (event || !ended) throw Error('Use a complete .ics file with BEGIN:VCALENDAR and END:VCALENDAR.');
@@ -58,23 +66,47 @@ function readCalendar(input) {
 }
 
 function booking({first, second}) {
-  const a = readCalendar(first), b = readCalendar(second);
-  const rows = [];
-  let matches = 0, turns = 0;
+  const ids = new Map();
+  const a = readCalendar(first, ids), b = readCalendar(second, ids);
+  const rows = [], flags = [];
+  const range = stay => isoDay(stay.start)+' to '+isoDay(stay.end)+
+    (stay.sequence == null ? '' : ' (revision '+stay.sequence+')');
+  let matches = 0, turns = 0, differences = 0, comparison;
   for (const left of a.stays) for (const right of b.stays) {
     const start = Math.max(left.start, right.start), end = Math.min(left.end, right.end);
-    if (end < start) continue;
+    const shared = left.key !== undefined && left.key === right.key;
+    if (end < start && !shared) continue;
     if (rows.length >= 10000) throw Error('More than 10,000 pairs. Split the exports into smaller periods.');
     const same = left.start === right.start && left.end === right.end;
-    if (end === start) turns++; else matches++;
-    rows.push([end === start ? 'Turnover' : same ? 'Same dates' : 'Overlap',
-      'A'+left.number, 'B'+right.number, isoDay(start), isoDay(end), end-start]);
+    if (end === start) turns++;
+    if (end > start) matches++;
+    const row = [end < start ? 'Separate dates' : end === start ? 'Turnover' : same ? 'Same dates' : 'Overlap',
+      'A'+left.number, 'B'+right.number, end < start ? '' : isoDay(start), end < start ? '' : isoDay(end), Math.max(0,end-start)];
+    if (shared) {
+      const message = same ? 'Same ID and dates' : 'Same ID, different dates';
+      flags.push([rows.length, message+'. A '+range(left)+'. B '+range(right)+'.']);
+      if (!same) {
+        differences++;
+        comparison ??= [left,right].map((stay,i)=>({start:stay.start,end:stay.end,label:row[i+1]+' · '+range(stay)}));
+      }
+    }
+    rows.push(row);
   }
-  rows.sort((x,y)=>x[3].localeCompare(y[3]) || y[5]-x[5]);
+  const cols = ['Review','File A','File B','From','Until (exclusive)','Nights'];
+  if (flags.length) {
+    cols.push('Calendar check');
+    for (const row of rows) row.push('');
+    for (const [index,message] of flags) rows[index][6] = message;
+  }
+  const priority = row => !row[6] ? 0 : row[0] === 'Same dates' ? 1 : 2;
+  rows.sort((x,y)=>priority(y)-priority(x) || x[3].localeCompare(y[3]) || y[5]-x[5]);
   return {
-    headline: matches+' overlapping '+(matches===1?'pair':'pairs')+' · '+turns+(turns===1?' turnover':' turnovers'),
-    note: a.stays.length+' × '+b.stays.length+' active stays compared. '+(a.skipped+b.skipped)+' cancelled or transparent events skipped. Same dates may be a mirrored stay. Check both systems before acting.',
-    cols:['Review','File A','File B','From','Until (exclusive)','Nights'], rows, filename:'stay-review.csv'
+    headline: matches+' overlapping '+(matches===1?'pair':'pairs')+' · '+turns+(turns===1?' turnover':' turnovers')+
+      (differences?' · '+differences+(differences===1?' date mismatch':' date mismatches'):''),
+    note: (differences?'The same calendar ID appears with different dates. Check both stays before changing availability. ':'')+
+      a.stays.length+' × '+b.stays.length+' active stays compared. '+(a.skipped+b.skipped)+' cancelled or transparent events skipped. '+
+      (differences?'Only nights shared by both stays count here.':'Same dates may be a mirrored stay. Check both systems before acting.'),
+    cols, rows, comparison, filename:'stay-review.csv'
   };
 }
 
@@ -572,7 +604,7 @@ const area=(n,l,p,accept)=>({...field(n,l,p,'textarea'),accept,wide:true});
 const select=(name,label,options)=>({...field(name,label,'','select'),options});
 const repeat=(name,label,fields,min=1,max=50)=>({name,label,fields,min,max});
 const file=(stays)=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Creative Dinesh//Workroom example//EN',
-  ...stays.flatMap(([a,b])=>['BEGIN:VEVENT','UID:'+a+'@example.org','DTSTAMP:20261201T000000Z','DTSTART;VALUE=DATE:'+a,'DTEND;VALUE=DATE:'+b,'END:VEVENT']),'END:VCALENDAR',''].join('\r\n');
+  ...stays.flatMap(([a,b,id=a,rev])=>['BEGIN:VEVENT','UID:'+id+'@example.org',...(rev==null?[]:['SEQUENCE:'+rev]),'DTSTAMP:20261201T000000Z','DTSTART;VALUE=DATE:'+a,'DTEND;VALUE=DATE:'+b,'END:VEVENT']),'END:VCALENDAR',''].join('\r\n');
 const mapCSV='from,to\n/menus,/dinner\n/dinner,/restaurant\n/old,/legacy\n/legacy,/old\n/book,/rooms\n/book,/stays\n/spa,/wellness';
 const srt='1\n00:00:10,000 --> 00:00:12,200\nA room with a view.\n\n2\n00:05:10,000 --> 00:05:13,000\nFive minutes later…\n\n3\n00:10:10,000 --> 00:10:12,500\n¡Hasta mañana!\n';
 const timing=(n,l,p)=>({...field(n,l,p),optional:n.endsWith('2')});
@@ -583,8 +615,9 @@ const tools=[
  action:'Compare calendars',example:'Two stays share a night. A third starts on checkout day.',
  fields:[area('first','Calendar A','Paste a complete all-day iCalendar export.','.ics'),area('second','Calendar B','Use the same property and time period.','.ics')],
  sample:{first:file([['20270104','20270108'],['20270112','20270115']]),second:file([['20270107','20270109'],['20270115','20270118']])},
+ movedExample:{first:file([['20270102','20270105','stay-17',1]]),second:file([['20270108','20270111','stay-17',2]])},
  how:'Export one .ics file per booking channel. Use files, not private feed URLs. Match A1 or B2 to event order in that file, including skipped entries. Guest names never appear in the report.',
- limit:'Checkout is exclusive. A booking from the 4th to the 8th occupies four nights. An arrival on the 8th is a turnover. Matching dates can be a mirrored reservation. This snapshot cannot see new bookings, confirm a double booking or synchronise calendars. Only all-day events are supported.',
+ limit:'Checkout is exclusive. The 4th to the 8th covers four nights. An arrival on the 8th is a turnover. If two active stays share an event ID but have different dates, compare both calendars. Some channels change IDs. Revisions are clues only. This snapshot cannot confirm a double booking or synchronise calendars. Use all-day stays only.',
  ref:['iCalendar event dates','https://www.rfc-editor.org/rfc/rfc5545#section-3.6.1'],
  service:'a booking operations dashboard'
 },
@@ -863,12 +896,36 @@ if (form) {
       element('small','Zoomed in · '+(until-from)+' ms window. Shared time in orange, from '+stamp(start)+' to '+stamp(end)+'.'));
     table.before(figure);
   }
-  function display({headline,note,rows,cols,text,filename,first,overlaps},focus=true) {
+  function drawStays(stays) {
+    const from=Math.min(...stays.map(s=>s.start)),until=Math.max(...stays.map(s=>s.end));
+    const figure=document.createElement('figure');figure.className='cue-plot stay-plot';
+    figure.append(element('figcaption','One calendar ID, two date ranges'));
+    for (const [index,stay] of stays.entries()) {
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 '+(until-from)+' 1');
+      svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+      const bar=document.createElementNS(svg.namespaceURI,'rect');
+      bar.setAttribute('x',stay.start-from);bar.setAttribute('width',stay.end-stay.start);
+      bar.setAttribute('height',1);bar.setAttribute('fill',index?'#df470b':'#151513');
+      svg.append(bar);
+      figure.append(element('small',stay.label),svg);
+    }
+    table.before(figure);
+  }
+  function display({headline,note,rows,cols,text,filename,first,overlaps,comparison},focus=true) {
     const csv=cols?toCSV([cols,...rows]):null;
     const value=text??csv;
     if(first||overlaps?.first)drawOverlap(first||overlaps.first);
+    if(comparison)drawStays(comparison);
     if (rows?.length) {
       const grid=document.createElement('table');
+      // Keep the CSV's date columns separate. Give the warning room on screen.
+      if(config.id==='booking-overlap' && cols.length===7){
+        grid.className='stay-check';
+        cols=['Stays','Shared nights','Calendar check'];
+        rows=rows.map(([kind,a,b,from,to,nights,warning])=>[a+' + '+b,
+          nights+' · '+kind+(from?'\n'+(from===to?from:from+' to '+to):''),warning||'No matching ID']);
+      }
       const group=grid.createTHead().insertRow();
       for (const label of cols) group.append(element('th',label));
       const body=grid.createTBody();
@@ -909,6 +966,11 @@ if (form) {
   }
   form.onsubmit=e=>{e.preventDefault();run();};
   setValues();
+  if(config.id==='booking-overlap'){
+    const example=focus=>{setValues(config.movedExample);run(true,false,focus);};
+    pick('#try-moved').onclick=()=>example(true);
+    if(new URLSearchParams(location.search).get('example')==='moved')example(false);
+  }
   if(config.id==='subtitle-sync'){
     pick('#check-overlaps').onclick=()=>run(false,true);
     const example=focus=>{
