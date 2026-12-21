@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Plan responsive image exports | Creative Dinesh</title><meta name="description" content="Prepare a list of image widths and a srcset value without asking for files larger than the original.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/library/responsive-images/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/library/responsive-images/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Plan responsive image exports"><meta property="og:description" content="Prepare a list of image widths and a srcset value without asking for files larger than the original."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Plan responsive image exports","url":"https://dineshb007.github.io/workroom-tools/library/responsive-images/","description":"Prepare a list of image widths and a srcset value without asking for files larger than the original.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../../library/web-ai.js"></script></head>
+<body class="page-braces group-web-ai"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href="../.././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../../#directory">Tools</a><a href="../../skills/">Skills</a><a href="../../learn/">Learn AI</a><a href="../../research/">Research</a><a href="../../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-braces"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M14 4C3 4 16 20 4 20C16 20 3 36 14 36M26 4C37 4 24 20 36 20C24 20 37 36 26 36 M19 20H21"/></svg></span><div><small>Web &amp; AI / Workroom</small><h1>Plan responsive image exports<span>.</span></h1><p>Prepare a list of image widths and a srcset value without asking for files larger than the original.</p></div></section>
+ <div class="workbench"><form id="quick" data-tool="responsive-images" autocomplete="off" spellcheck="false">
+ <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+ <div class="fields"><div class="field "><label>Original width in pixels<input type="number" name="width" required step="1" min="1" max="100000" placeholder="1800"></label></div><div class="field wide"><label>Displayed widths in CSS pixels, separated by commas<input type="text" name="sizes" required maxlength="300" placeholder="360, 720, 1100"></label></div><div class="field wide"><label>File name without extension<input type="text" name="stem" required maxlength="300" placeholder="hotel-terrace"></label></div><div class="field "><label>File format<select name="format" required><option value="">Choose</option><option>webp</option><option>avif</option><option>jpg</option><option>png</option></select></label></div></div>
+ <div class="submit"><button class="solid" type="submit">Get result →</button><small>Local only</small></div>
+ <p id="notification" role="status" tabindex="-1"></p></form>
+ <section class="out" aria-label="Result">
+ <div id="before-run"><small>Try it first</small><h2>My hero is 1800 pixels wide. Suggest files for 360, 720 and 1100 CSS pixels at 1× and 2×.</h2><button data-example class="outline">Run example →</button><p>Your inputs stay on this device.</p></div>
+ <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
+ <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
+ <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
+ <div class="kit-line"><a class="outline" download href="../../downloads/responsive-images.zip">Get the agent skill ↓</a><a href="../../skills/">How to install</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/library/web-ai.mjs">Source code ↗</a></div>
+ <section class="notes"><div><h2>How to use it</h2><ol><li>Measure the displayed image width at your key layouts. Use CSS pixels, excluding page margins.</li><li>Multiply each width by one and two, cap at the original width and combine duplicates.</li><li>Create the actual files at those widths. Add a sizes attribute that matches the layout and test the chosen file in the browser.</li></ol></div>
+ <div><h2>Check your example</h2><p>Exports &nbsp;·&nbsp; <strong class="sample-check">5</strong></p><p>This prepares names for a single crop. It does not create or inspect images. Browser selection can depend on device settings.</p></div></section>
+ <div class="next"><a href="../context-budget/">Also try Will the prompt fit? →</a><a href="../../problems/?type=project#share">Need this in your workflow? ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../../local-lab/">Local AI Lab</a><a href="../../problems/#share">Report a problem</a>
+ <a class="outline" download href="../../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

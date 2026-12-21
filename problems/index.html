@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Open problems and project enquiries | Creative Dinesh</title><meta name="description" content="Browse reports, share a reproducible problem on GitHub or discuss a project privately with Creative Dinesh.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/problems/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/problems/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Open problems and project enquiries"><meta property="og:description" content="Browse reports, share a reproducible problem on GitHub or discuss a project privately with Creative Dinesh."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Open problems and project enquiries","url":"https://dineshb007.github.io/workroom-tools/problems/","description":"Browse reports, share a reproducible problem on GitHub or discuss a project privately with Creative Dinesh.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en"}</script>
+<script defer src="../problems.js"></script></head>
+<body class="page-home "><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../#directory">Tools</a><a href="../skills/">Skills</a><a href="../learn/">Learn AI</a><a href="../research/">Research</a><a href="../problems/" aria-current="page">Open problems</a></nav>
+ <a class="solid hire" href="../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="opening"><small>Workroom / Community</small>
+ <h1>Open problems<span>.</span></h1><p>What still takes too long? Show me one small example. I’ll look for a way to make the job easier.</p>
+ <div class="actions"><a class="solid" href="#share">Share a problem ↓</a><a href="?type=project#share" class="outline">Discuss a project</a><a href="https://github.com/dineshb007/workroom-tools/issues">All public issues ↗</a></div></section>
+ <section class="board"><h2>From the workshop</h2><p>These are my research notes. A tool here can help with an issue while the original project still has it open.</p>
+ <div class="case-grid">
+ <article><small>Open / Local AI</small><h3>Why does the team change?</h3><p>A small model changed 9 of 12 answers when the choices were reversed. Can another local model handle both orders?</p><a href="../local-lab/">Repeat the test →</a></article>
+ <article><small>Tested workaround / CSV</small><h3>Two warnings. Which line?</h3><p>Headers and quoted line breaks change the numbering. The locator reports the physical line and data row separately.</p><a href="../csv-notes/">See the files and results →</a></article>
+ <article><small>Open / Maths</small><h3>Is this matrix valid?</h3><p>A triangular solver expects zeros below the diagonal. How much time would a check add?</p><a href="../matrix-notes/">Read the benchmark →</a></article></div></section>
+ <section class="board" id="community"><h2>Community reports</h2><p>Read public issue titles from GitHub. Reports come from contributors and may still need checking.</p>
+ <div class="actions"><button id="fetch" class="outline">Load public issues</button><a href="https://github.com/dineshb007/workroom-tools/issues?q=is%3Aissue%20is%3Aclosed">Closed reports ↗</a></div>
+ <p id="load-state" role="status">This button contacts GitHub to fetch up to 30 open reports. Your form stays separate.</p><ul id="public-list"></ul></section>
+ <section class="workbench share" id="share">
+ <div><small>Start a conversation</small><h2>What’s getting in the way?</h2><p>Give me the smallest example you can share. A made-up example is ideal. For a project, tell me who needs it and what you’d like to change.</p>
+ <p>Keep names, patient details, private files, access links, account numbers, keys and passwords out. This board covers work processes and research. It cannot provide medical advice or urgent support.</p>
+ <p>Public reports appear on GitHub under your username. You can follow the discussion there. Project requests go to Dinesh by email.</p>
+ <p><a href="mailto:dineshbabariya007@gmail.com">Email Dinesh directly ↗</a></p></div>
+ <div><form id="ask" autocomplete="off"><div class="fields">
+ <div class="field wide"><label>What do you need?<select name="route"><option value="issue">Share an open problem on GitHub</option><option value="bug">Report a tool issue on GitHub</option><option value="private">Ask a question by email</option><option value="project">Discuss a project by email</option></select></label></div>
+ <div class="field wide"><label>Field<select name="field"><option>Software development</option><option>AI and models</option><option>Design</option><option>Mathematics</option><option>Scientific research</option><option>Clinic administration</option><option>Hospitality</option><option>Architecture and engineering</option><option>Media and photography</option><option>Office and accounts</option><option>Something else</option></select></label></div>
+ <div class="field wide"><label>Short title<input name="subject" maxlength="86" required placeholder="Two CSV warnings point to different rows"></label></div>
+ <div class="field wide"><label>What happens now?<textarea name="detail" required maxlength="600" rows="4" placeholder="Describe the steps with a fictional example."></textarea></label></div>
+ <div class="field wide"><label>What should happen instead?<textarea name="expected" required maxlength="350" rows="3" placeholder="I need the exact file line before I can fix it."></textarea></label></div>
+ </div><p id="where" role="status"></p><div class="actions"><button class="solid" type="submit">Review message →</button><button type="reset" class="outline">Clear</button></div></form>
+ <div id="preview" class="out" hidden><h3 tabindex="-1" id="route-title"></h3><pre id="draft"></pre><p id="instructions"></p><div class="actions"><a class="solid" id="send" rel="noreferrer"></a><button id="copy-draft" class="outline">Copy text</button></div><p id="draft-message" role="status"></p></div>
+ </div></section></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../local-lab/">Local AI Lab</a><a href="../problems/#share">Report a problem</a>
+ <a class="outline" download href="../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

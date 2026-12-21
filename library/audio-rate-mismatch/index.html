@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Wrong sample rate check | Creative Dinesh</title><meta name="description" content="Estimate how speed, pitch and length would change if a recording was tagged with the wrong sample rate.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/library/audio-rate-mismatch/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/library/audio-rate-mismatch/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Wrong sample rate check"><meta property="og:description" content="Estimate how speed, pitch and length would change if a recording was tagged with the wrong sample rate."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Wrong sample rate check","url":"https://dineshb007.github.io/workroom-tools/library/audio-rate-mismatch/","description":"Estimate how speed, pitch and length would change if a recording was tagged with the wrong sample rate.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../../library/audio.js"></script></head>
+<body class="page-links group-audio"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href="../.././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../../#directory">Tools</a><a href="../../skills/">Skills</a><a href="../../learn/">Learn AI</a><a href="../../research/">Research</a><a href="../../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-links"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M17 12L22 7C31 -2 42 10 33 19L27 25 M23 28L18 33C9 42 -2 30 7 21L13 15 M13 27L27 13"/></svg></span><div><small>Audio / Workroom</small><h1>Wrong sample rate check<span>.</span></h1><p>Estimate how speed, pitch and length would change if a recording was tagged with the wrong sample rate.</p></div></section>
+ <div class="workbench"><form id="quick" data-tool="audio-rate-mismatch" autocomplete="off" spellcheck="false">
+ <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+ <div class="fields"><div class="field "><label>Current playback rate in Hz<select name="current" required><option value="">Choose</option><option>8000</option><option>16000</option><option>22050</option><option>32000</option><option>44100</option><option>48000</option><option>88200</option><option>96000</option><option>176400</option><option>192000</option></select></label></div><div class="field "><label>Suspected recording rate in Hz<select name="actual" required><option value="">Choose</option><option>8000</option><option>16000</option><option>22050</option><option>32000</option><option>44100</option><option>48000</option><option>88200</option><option>96000</option><option>176400</option><option>192000</option></select></label></div><div class="field "><label>Current playback length in seconds<input type="number" name="seconds" required step="any" min="0.01" max="864000" placeholder="441"></label></div></div>
+ <div class="submit"><button class="solid" type="submit">Get result →</button><small>Local only</small></div>
+ <p id="notification" role="status" tabindex="-1"></p></form>
+ <section class="out" aria-label="Result">
+ <div id="before-run"><small>Try it first</small><h2>My file plays for 441 seconds at its stated 48000 Hz. I suspect the recorder actually ran at 44100 Hz. What length and pitch change would that explain?</h2><button data-example class="outline">Run example →</button><p>Your inputs stay on this device.</p></div>
+ <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
+ <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
+ <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
+ <div class="kit-line"><a class="outline" download href="../../downloads/audio-rate-mismatch.zip">Get the agent skill ↓</a><a href="../../skills/">How to install</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/library/audio.mjs">Source code ↗</a></div>
+ <section class="notes"><div><h2>How to use it</h2><ol><li>Check the current track rate and confirm the recorder clock setting from session notes.</li><li>Keep the sample count fixed. Divide current duration by the ratio of suspected to current rate.</li><li>Try the rate interpretation on a copy and compare it against a reference recording or a known musical pitch.</li></ol></div>
+ <div><h2>Check your example</h2><p>Length at suspected rate in seconds &nbsp;·&nbsp; <strong class="sample-check">480</strong></p><p>This models a wrong rate tag. Ordinary sample rate conversion preserves duration and pitch. A different project rate alone does not prove a fault.</p></div></section>
+ <div class="next"><a href="../audio-pcm-storage/">Also try Multitrack recording space →</a><a href="../../problems/?type=project#share">Need this in your workflow? ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../../local-lab/">Local AI Lab</a><a href="../../problems/#share">Report a problem</a>
+ <a class="outline" download href="../../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

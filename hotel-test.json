@@ -1,0 +1,93 @@
+{
+  "ollama": "0.20.3",
+  "model": "smollm2:135m-instruct-q4_K_M",
+  "digest": "fd316850965252d917ac2bf811adef10ba91e129e5f2809f2a24a8501ff73e4f",
+  "order": [
+    "Bookings",
+    "Housekeeping",
+    "Maintenance",
+    "Review"
+  ],
+  "summary": {
+    "requests": 12,
+    "valid_outputs": 24,
+    "first_correct": 4,
+    "reverse_correct": 0,
+    "changed": 9,
+    "both_correct": 0
+  },
+  "rows": [
+    {
+      "message": "Can you move my arrival from Friday to Sunday?",
+      "expected": "Bookings",
+      "first": "Bookings",
+      "reverse": "Maintenance"
+    },
+    {
+      "message": "Please bring two clean towels to the room.",
+      "expected": "Housekeeping",
+      "first": "Bookings",
+      "reverse": "Maintenance"
+    },
+    {
+      "message": "The air conditioning unit is dripping onto the carpet.",
+      "expected": "Maintenance",
+      "first": "Review",
+      "reverse": "Review"
+    },
+    {
+      "message": "Please call me about my visit.",
+      "expected": "Review",
+      "first": "Review",
+      "reverse": "Housekeeping"
+    },
+    {
+      "message": "We need an extra night on our reservation.",
+      "expected": "Bookings",
+      "first": "Review",
+      "reverse": "Housekeeping"
+    },
+    {
+      "message": "Can you replace the bed linen this afternoon?",
+      "expected": "Housekeeping",
+      "first": "Bookings",
+      "reverse": "Maintenance"
+    },
+    {
+      "message": "Our bedside lamp will not switch on.",
+      "expected": "Maintenance",
+      "first": "Review",
+      "reverse": "Review"
+    },
+    {
+      "message": "Could you please help?",
+      "expected": "Review",
+      "first": "Review",
+      "reverse": "Housekeeping"
+    },
+    {
+      "message": "Do you have two rooms available for next week?",
+      "expected": "Bookings",
+      "first": "Review",
+      "reverse": "Maintenance"
+    },
+    {
+      "message": "Please clean our room after lunch.",
+      "expected": "Housekeeping",
+      "first": "Review",
+      "reverse": "Review"
+    },
+    {
+      "message": "The bathroom tap will not turn off.",
+      "expected": "Maintenance",
+      "first": "Review",
+      "reverse": "Housekeeping"
+    },
+    {
+      "message": "I have a question about the hotel.",
+      "expected": "Review",
+      "first": "Review",
+      "reverse": "Housekeeping"
+    }
+  ]
+}

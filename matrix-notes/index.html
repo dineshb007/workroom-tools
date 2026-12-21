@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>How much does a triangular matrix check cost? | Creative Dinesh</title><meta name="description" content="Explore a two-line example and reproduce a benchmark for ordinary arrays and prepared dense matrices in math.js.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/matrix-notes/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/matrix-notes/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="How much does a triangular matrix check cost?"><meta property="og:description" content="Explore a two-line example and reproduce a benchmark for ordinary arrays and prepared dense matrices in math.js."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"How much does a triangular matrix check cost?","url":"https://dineshb007.github.io/workroom-tools/matrix-notes/","description":"Explore a two-line example and reproduce a benchmark for ordinary arrays and prepared dense matrices in math.js.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","headline":"How much does a triangular matrix check cost?","dateCreated":"2026-12-21"}</script>
+<script defer src="../experiments.js"></script></head>
+<body class="page-home "><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../#directory">Tools</a><a href="../skills/">Skills</a><a href="../learn/">Learn AI</a><a href="../research/">Research</a><a href="../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><article class="report"><small>Engineering notes / 04 / 21 December 2026</small><h1>The cost of checking for zero<span>.</span></h1><p>By <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Creative Dinesh</p><p>Before backward substitution, the entries below the main diagonal should all be zero. How much time would it take to check? A <a href="https://github.com/josdejong/mathjs/issues/2333">math.js discussion from 2021</a> asked about invalid inputs. A <a href="https://github.com/josdejong/mathjs/issues/2333#issuecomment-6642395327">later request</a> asked for a benchmark.</p>
+ <h2>See the mismatch</h2>
+ <p>The <a href="https://mathjs.org/docs/reference/functions/usolve.html">published example</a> gave the vector [8, 9]. In the second equation, two times eight plus nine gives 25. The requested value is 9. Change the lower-left entry to zero and the vector fits. This example already has <a href="https://github.com/josdejong/mathjs/pull/3703">an upstream correction under discussion</a>.</p>
+ <div class="experiment matrix"><label for="lower">Lower-left entry, a<sub>21</sub></label><input id="lower" type="range" value="2" min="-5" max="5" step="1">
+ <pre id="equation">−2 × 8 + 3 × 9 = 11
+ 2 × 8 + 1 × 9 = 25</pre><p id="validity" role="status">There is a 2 below the diagonal. The second result is 16 too high.</p><button id="correct" class="outline">Try zero</button></div>
+ <h2>One machine, two input formats</h2>
+ <p>I timed an external exact-zero check before <code>usolve</code> on ordinary real-valued arrays and prepared dense matrices. I used math.js 15.3.0 and Node 25.1.0 on an Apple M2. Each comparison alternates the order of two paths across 16 paired batches, once in each of two fresh runs.</p>
+ <div class="tablebox" role="region" aria-label="Results table" tabindex="0"><table><thead><tr><th scope="col">512 × 512 input</th><th scope="col">Right-hand side</th><th scope="col">Run 1</th><th scope="col">Run 2</th></tr></thead><tbody><tr><td>Ordinary array</td><td>Row sums</td><td>+3.0%</td><td>+2.0%</td></tr><tr><td>Prepared dense</td><td>Row sums</td><td>+20.8%</td><td>+17.1%</td></tr><tr><td>Prepared dense</td><td>All zeros</td><td>+415.7%</td><td>+418.5%</td></tr></tbody></table></div>
+ <p>These are median paired changes in time per call. For the prepared zero case, one run went from about 37 to 190 microseconds. The percentage looks huge because the solver can skip work. The check still visits all 130,816 positions below the diagonal.</p>
+ <p>The scan can exit early on failure. Array conversion, processor load and the runtime affect the measurements. There is no universal five per cent guarantee here. Compare prepared and ordinary inputs separately before deciding whether validation belongs in a hot path.</p>
+ <p>The test assumes square, finite, dense, real inputs. It does not cover sparse matrices, mixed numeric types, a tolerance for small errors or invertibility. The existing library was left unchanged.</p>
+ <div class="actions"><a href="https://github.com/dineshb007/workroom-tools/tree/main/docs/triangle" class="solid">See code and all timings ↗</a><a href="../downloads/matrix-study.zip" download>Download the study ↓</a></div></article></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../local-lab/">Local AI Lab</a><a href="../problems/#share">Report a problem</a>
+ <a class="outline" download href="../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

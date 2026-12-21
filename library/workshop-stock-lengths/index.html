@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Plan equal stock lengths | Creative Dinesh</title><meta name="description" content="Count how many identical blanks fit in each stock length after a fixed reserve and an allowance per blank.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/library/workshop-stock-lengths/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/library/workshop-stock-lengths/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Plan equal stock lengths"><meta property="og:description" content="Count how many identical blanks fit in each stock length after a fixed reserve and an allowance per blank."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Plan equal stock lengths","url":"https://dineshb007.github.io/workroom-tools/library/workshop-stock-lengths/","description":"Count how many identical blanks fit in each stock length after a fixed reserve and an allowance per blank.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../../library/engineering.js"></script></head>
+<body class="page-turn group-engineering"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href="../.././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../../#directory">Tools</a><a href="../../skills/">Skills</a><a href="../../learn/">Learn AI</a><a href="../../research/">Research</a><a href="../../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-turn"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M6 32V24Q6 18 12 18H24Q32 18 32 10V5 M25 12L32 5L39 12 M6 8V11 M32 27V32"/></svg></span><div><small>Engineering / Workroom</small><h1>Plan equal stock lengths<span>.</span></h1><p>Count how many identical blanks fit in each stock length after a fixed reserve and an allowance per blank.</p></div></section>
+ <div class="workbench"><form id="quick" data-tool="workshop-stock-lengths" autocomplete="off" spellcheck="false">
+ <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+ <div class="fields"><div class="field "><label>Stock length (mm)<input type="number" name="stock" required step="any" min="0.1" max="100000" placeholder="2400"></label></div><div class="field "><label>Total set aside per stock length (mm)<input type="number" name="reserve" required step="any" min="0" max="100000" placeholder="20"></label></div><div class="field "><label>Finished length per blank (mm)<input type="number" name="piece" required step="any" min="0.1" max="100000" placeholder="470"></label></div><div class="field "><label>Extra length charged to every blank (mm)<input type="number" name="allowance" required step="any" min="0" max="10000" placeholder="3"></label></div><div class="field "><label>Blanks required<input type="number" name="needed" required step="1" min="1" max="1000000" placeholder="25"></label></div></div>
+ <div class="submit"><button class="solid" type="submit">Get result →</button><small>Local only</small></div>
+ <p id="notification" role="status" tabindex="-1"></p></form>
+ <section class="out" aria-label="Result">
+ <div id="before-run"><small>Try it first</small><h2>I need 25 blanks of 470 mm from 2400 mm lengths. I reserve 20 mm per length and allow 3 mm per blank. How many lengths do I need?</h2><button data-example class="outline">Run example →</button><p>Your inputs stay on this device.</p></div>
+ <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
+ <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
+ <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
+ <div class="kit-line"><a class="outline" download href="../../downloads/workshop-stock-lengths.zip">Get the agent skill ↓</a><a href="../../skills/">How to install</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/library/engineering.mjs">Source code ↗</a></div>
+ <section class="notes"><div><h2>How to use it</h2><ol><li>Use one stock size and enter the total end reserve plus the separate allowance for each blank.</li><li>Divide usable stock by the length per blank including its allowance, then round capacity down.</li><li>Round the required number of lengths up and record how much remains on the last one.</li></ol></div>
+ <div><h2>Check your example</h2><p>Stock lengths needed &nbsp;·&nbsp; <strong class="sample-check">5</strong></p><p>This counts a full allowance on every blank, including the last. It excludes defects, mixed lengths and previously saved offcuts.</p></div></section>
+ <div class="next"><a href="../workshop-kit-shortages/">Also try Check parts for workshop kits →</a><a href="../../problems/?type=project#share">Need this in your workflow? ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../../local-lab/">Local AI Lab</a><a href="../../problems/#share">Report a problem</a>
+ <a class="outline" download href="../../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

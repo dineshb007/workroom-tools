@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Measure an L-shaped room | Creative Dinesh</title><meta name="description" content="Subtract a corner recess from a rectangle to find the floor area and both short returns of an L-shaped room.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/library/l-shaped-room/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/library/l-shaped-room/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Measure an L-shaped room"><meta property="og:description" content="Subtract a corner recess from a rectangle to find the floor area and both short returns of an L-shaped room."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Measure an L-shaped room","url":"https://dineshb007.github.io/workroom-tools/library/l-shaped-room/","description":"Subtract a corner recess from a rectangle to find the floor area and both short returns of an L-shaped room.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../../library/architecture.js"></script></head>
+<body class="page-crop group-architecture"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href="../.././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../../#directory">Tools</a><a href="../../skills/">Skills</a><a href="../../learn/">Learn AI</a><a href="../../research/">Research</a><a href="../../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-crop"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M10 3V30H37 M3 10H30V37 M4 36L7 33 M17 23L36 4 M26 4H36V14"/></svg></span><div><small>Architecture / Workroom</small><h1>Measure an L-shaped room<span>.</span></h1><p>Subtract a corner recess from a rectangle to find the floor area and both short returns of an L-shaped room.</p></div></section>
+ <div class="workbench"><form id="quick" data-tool="l-shaped-room" autocomplete="off" spellcheck="false">
+ <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+ <div class="fields"><div class="field "><label>Full width (m)<input type="number" name="width" required step="any" min="0.1" max="1000" placeholder="6"></label></div><div class="field "><label>Full depth (m)<input type="number" name="depth" required step="any" min="0.1" max="1000" placeholder="5"></label></div><div class="field "><label>Missing corner width (m)<input type="number" name="cutWidth" required step="any" min="0.01" max="1000" placeholder="2"></label></div><div class="field "><label>Missing corner depth (m)<input type="number" name="cutDepth" required step="any" min="0.01" max="1000" placeholder="1.5"></label></div></div>
+ <div class="submit"><button class="solid" type="submit">Get result →</button><small>Local only</small></div>
+ <p id="notification" role="status" tabindex="-1"></p></form>
+ <section class="out" aria-label="Result">
+ <div id="before-run"><small>Try it first</small><h2>The outer rectangle of my room is 6 m by 5 m. A 2 m by 1.5 m corner is missing. What floor area and wall returns should I draw?</h2><button data-example class="outline">Run example →</button><p>Your inputs stay on this device.</p></div>
+ <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
+ <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
+ <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
+ <div class="kit-line"><a class="outline" download href="../../downloads/l-shaped-room.zip">Get the agent skill ↓</a><a href="../../skills/">How to install</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/library/architecture.mjs">Source code ↗</a></div>
+ <section class="notes"><div><h2>How to use it</h2><ol><li>Sketch the full enclosing rectangle and mark the rectangular corner outside the room.</li><li>Subtract the corner area from the enclosing area and subtract each corner dimension from its matching side.</li><li>Compare both remaining side lengths with the survey sketch before adding the area to your schedule.</li></ol></div>
+ <div><h2>Check your example</h2><p>Floor area &nbsp;·&nbsp; <strong class="sample-check">27 m²</strong></p><p>Assumes square corners and a single missing corner. A central recess or diagonal wall needs a different sketch.</p></div></section>
+ <div class="next"><a href="../elevation-opening-area/">Also try Deduct openings from an elevation →</a><a href="../../problems/?type=project#share">Need this in your workflow? ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../../local-lab/">Local AI Lab</a><a href="../../problems/#share">Report a problem</a>
+ <a class="outline" download href="../../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>What pages went missing? | Creative Dinesh</title><meta name="description" content="Compare old and new page lists. Find removed and added paths before a website switch.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/library/compare-site-paths/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/library/compare-site-paths/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="What pages went missing?"><meta property="og:description" content="Compare old and new page lists. Find removed and added paths before a website switch."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"What pages went missing?","url":"https://dineshb007.github.io/workroom-tools/library/compare-site-paths/","description":"Compare old and new page lists. Find removed and added paths before a website switch.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../../library/web-ai.js"></script></head>
+<body class="page-braces group-web-ai"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href="../.././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../../#directory">Tools</a><a href="../../skills/">Skills</a><a href="../../learn/">Learn AI</a><a href="../../research/">Research</a><a href="../../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-braces"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M14 4C3 4 16 20 4 20C16 20 3 36 14 36M26 4C37 4 24 20 36 20C24 20 37 36 26 36 M19 20H21"/></svg></span><div><small>Web &amp; AI / Workroom</small><h1>What pages went missing?<span></span></h1><p>Compare old and new page lists. Find removed and added paths before a website switch.</p></div></section>
+ <div class="workbench"><form id="quick" data-tool="compare-site-paths" autocomplete="off" spellcheck="false">
+ <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+ <div class="fields"><div class="field wide"><label>Old paths, one per line<textarea name="old" required rows="5" maxlength="30000" spellcheck="false" placeholder="/
+/spa/
+/en/menu/"></textarea></label></div><div class="field wide"><label>New paths, one per line<textarea name="next" required rows="5" maxlength="30000" spellcheck="false" placeholder="/
+/wellness/
+/en/menu/"></textarea></label></div></div>
+ <div class="submit"><button class="solid" type="submit">Get result →</button><small>Local only</small></div>
+ <p id="notification" role="status" tabindex="-1"></p></form>
+ <section class="out" aria-label="Result">
+ <div id="before-run"><small>Try it first</small><h2>The old list had /, /spa/ and /en/menu/. The new one has /, /wellness/ and /en/menu/. What changed?</h2><button data-example class="outline">Run example →</button><p>Your inputs stay on this device.</p></div>
+ <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
+ <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
+ <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
+ <div class="kit-line"><a class="outline" download href="../../downloads/compare-site-paths.zip">Get the agent skill ↓</a><a href="../../skills/">How to install</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/library/web-ai.mjs">Source code ↗</a></div>
+ <section class="notes"><div><h2>How to use it</h2><ol><li>Take two exports for the same site. Keep the path starting with / and remove each host, query and fragment.</li><li>Treat each list as a set. Keep letter case and trailing slashes, then find the paths present on just one side.</li><li>For each missing address, find its replacement or record why it should disappear. Check an actual link before launch.</li></ol></div>
+ <div><h2>Check your example</h2><p>Missing &nbsp;·&nbsp; <strong class="sample-check">/spa/</strong></p><p>Intentional removals are possible. Matching paths do not prove that pages load or that their content is the same.</p></div></section>
+ <div class="next"><a href="../clean-share-link/">Also try Clean a link before sharing →</a><a href="../../problems/?type=project#share">Need this in your workflow? ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../../local-lab/">Local AI Lab</a><a href="../../problems/#share">Report a problem</a>
+ <a class="outline" download href="../../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

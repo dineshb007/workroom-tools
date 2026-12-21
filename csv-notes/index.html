@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Why CSV errors can point to different rows | Creative Dinesh</title><meta name="description" content="Reproduce two CSV warnings on one line, check malformed quotes and convert headerless files without losing the first record.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/csv-notes/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/csv-notes/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Why CSV errors can point to different rows"><meta property="og:description" content="Reproduce two CSV warnings on one line, check malformed quotes and convert headerless files without losing the first record."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Why CSV errors can point to different rows","url":"https://dineshb007.github.io/workroom-tools/csv-notes/","description":"Reproduce two CSV warnings on one line, check malformed quotes and convert headerless files without losing the first record.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","headline":"Why CSV errors can point to different rows","dateCreated":"2026-12-21"}</script>
+</head>
+<body class="page-home "><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../#directory">Tools</a><a href="../skills/">Skills</a><a href="../learn/">Learn AI</a><a href="../research/">Research</a><a href="../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><article class="report"><small>Developer notes / 03 / 21 December 2026</small><h1>Two CSV warnings, one row<span>.</span></h1><p>By <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Creative Dinesh</p><p>Which row do you fix when two errors point to different numbers? I tried this small file in Papa Parse 5.7.2 with the header option on.</p>
+ <pre>a,b,c
+4,"5"5",6,7
+7,8,9</pre>
+ <p>The parser reported row 1 for the bad quote and row 0 for the extra field. Both are on the second physical line. The quote warning counts the header in this example. The field count warning uses a data-row index.</p>
+ <p>Workroom starts each count at one. It marks the quote position and the separator before the extra field. It marks the count as tentative because a malformed quote can change how the entire line is read.</p>
+ <div class="tablebox" role="region" aria-label="Results table" tabindex="0"><table><thead><tr><th scope="col">Issue</th><th scope="col">Line</th><th scope="col">Column</th><th scope="col">Record</th><th scope="col">Data row</th><th scope="col">Field</th></tr></thead><tbody><tr><td>Unexpected quote</td><td>2</td><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>Extra field</td><td>2</td><td>10</td><td>2</td><td>1</td><td>4</td></tr></tbody></table></div>
+ <p><a href="../csv-locator/" class="solid">Find a CSV error →</a></p>
+ <h2>When one record covers two lines</h2>
+ <p>Add a line break inside a correctly quoted field before the problem row. Physical line numbers now move independently from record numbers. This is why subtracting one from every warning cannot work for every file. Blank lines and header settings matter too.</p>
+ <p>The scanner reports positions only. It never rewrites ambiguous records. I tested it on quoted line breaks, doubled quotes, three separator types and short rows. See the <a href="https://github.com/dineshb007/workroom-tools/blob/main/tests/locations.test.mjs">reproduction cases</a> and the original reports <a href="https://github.com/mholt/PapaParse/issues/432">#432</a> and <a href="https://github.com/mholt/PapaParse/issues/929">#929</a>. This is a separate diagnostic, not a change to Papa Parse.</p>
+ <h2>There is no header in my file</h2><p>In <a href="https://github.com/mholt/PapaParse/issues/1089">request #1089</a>, the column names are known but the first row is real data. In Papa Parse, keep <code>header: false</code> and map each complete row to your names after checking the errors.</p>
+ <pre>const keys = ['code', 'label']
+const result = Papa.parse(text, {
+  header: false, delimiter: ',', dynamicTyping: false,
+  skipEmptyLines: true
+})
+if (result.errors.length ||
+    keys.some(k =&gt; !k.trim()) ||
+    new Set(keys).size !== keys.length ||
+    result.data.some(r =&gt; r.length !== keys.length)) {
+  throw Error('Check the names and data first.')
+}
+const rows = result.data.map(row =&gt;
+  Object.fromEntries(keys.map((k, i) =&gt; [k, row[i]]))
+)</pre>
+ <p>Try <code>001,"Blue, XL"</code> followed by <code>002,Green</code>. Both product codes should stay strings and both records should be present. The browser version preserves these values with its own local reader.</p><a class="solid" href="../headerless-csv/">Name the columns →</a></article></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../local-lab/">Local AI Lab</a><a href="../problems/#share">Report a problem</a>
+ <a class="outline" download href="../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Fit a plan to paper | Creative Dinesh</title><meta name="description" content="Choose the largest listed scale that leaves room for the drawing border and a title strip.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/library/plan-sheet-scale/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/library/plan-sheet-scale/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Fit a plan to paper"><meta property="og:description" content="Choose the largest listed scale that leaves room for the drawing border and a title strip."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fit a plan to paper","url":"https://dineshb007.github.io/workroom-tools/library/plan-sheet-scale/","description":"Choose the largest listed scale that leaves room for the drawing border and a title strip.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../../library/architecture.js"></script></head>
+<body class="page-crop group-architecture"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href="../.././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../../#directory">Tools</a><a href="../../skills/">Skills</a><a href="../../learn/">Learn AI</a><a href="../../research/">Research</a><a href="../../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-crop"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M10 3V30H37 M3 10H30V37 M4 36L7 33 M17 23L36 4 M26 4H36V14"/></svg></span><div><small>Architecture / Workroom</small><h1>Fit a plan to paper<span>.</span></h1><p>Choose the largest listed scale that leaves room for the drawing border and a title strip.</p></div></section>
+ <div class="workbench"><form id="quick" data-tool="plan-sheet-scale" autocomplete="off" spellcheck="false">
+ <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+ <div class="fields"><div class="field "><label>Plan width including notes (m)<input type="number" name="width" required step="any" min="0.1" max="10000" placeholder="22"></label></div><div class="field "><label>Plan height including notes (m)<input type="number" name="height" required step="any" min="0.1" max="10000" placeholder="14"></label></div><div class="field "><label>Sheet size<select name="paper" required><option value="">Choose</option><option>A0</option><option>A1</option><option>A2</option><option>A3</option><option>A4</option></select></label></div><div class="field "><label>Border on every edge (mm)<input type="number" name="border" required step="any" min="0" max="100" placeholder="10"></label></div><div class="field "><label>Extra title strip below plan (mm)<input type="number" name="strip" required step="any" min="0" max="300" placeholder="30"></label></div></div>
+ <div class="submit"><button class="solid" type="submit">Get result →</button><small>Local only</small></div>
+ <p id="notification" role="status" tabindex="-1"></p></form>
+ <section class="out" aria-label="Result">
+ <div id="before-run"><small>Try it first</small><h2>I need to show a 22 m by 14 m plan on A3 with a 10 mm border and a 30 mm title strip below it. Which scale fits?</h2><button data-example class="outline">Run example →</button><p>Your inputs stay on this device.</p></div>
+ <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
+ <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
+ <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
+ <div class="kit-line"><a class="outline" download href="../../downloads/plan-sheet-scale.zip">Get the agent skill ↓</a><a href="../../skills/">How to install</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/library/architecture.mjs">Source code ↗</a></div>
+ <section class="notes"><div><h2>How to use it</h2><ol><li>Include the outermost annotations in the width and height of the plan.</li><li>Subtract borders and the title strip in each orientation, then test scale ratios from largest drawing to smallest.</li><li>Set the view scale and check the plotted size at actual size in print preview.</li></ol></div>
+ <div><h2>Check your example</h2><p>View scale &nbsp;·&nbsp; <strong class="sample-check">1:75</strong></p><p>This compares a fixed list of metric scales. Check the printer margins and any project-specific scale requirements.</p></div></section>
+ <div class="next"><a href="../plan-scale-bar/">Also try Draw a scale bar →</a><a href="../../problems/?type=project#share">Need this in your workflow? ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../../local-lab/">Local AI Lab</a><a href="../../problems/#share">Report a problem</a>
+ <a class="outline" download href="../../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

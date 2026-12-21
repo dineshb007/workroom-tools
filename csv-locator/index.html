@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Free CSV error locator | Creative Dinesh</title><meta name="description" content="Find a broken quote or an extra comma. See the file line, column, record, data row and field together.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/csv-locator/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/csv-locator/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Free CSV error locator"><meta property="og:description" content="Find a broken quote or an extra comma. See the file line, column, record, data row and field together."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free CSV error locator","url":"https://dineshb007.github.io/workroom-tools/csv-locator/","description":"Find a broken quote or an extra comma. See the file line, column, record, data row and field together.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../workroom.js"></script></head>
+<body class="page-barcode "><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../#directory">Tools</a><a href="../skills/">Skills</a><a href="../learn/">Learn AI</a><a href="../research/">Research</a><a href="../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-barcode"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M4 8V32 M10 8V25 M15 8V32 M21 8V25 M24 8V25 M30 8V32 M36 8V32 M21 32H24"/></svg></span><div><span class="eyebrow">Web &amp; AI &nbsp;/&nbsp; Tool 11</span><h1>CSV error locator<span>.</span></h1><p>Find a broken quote or an extra comma. See the file line, column, record, data row and field together.</p></div></section>
+  <div class="workbench">
+  <form id="inputs" data-tool="csv-locator" autocomplete="off" spellcheck="false">
+  <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+  
+  <div class="fields"><div class="field wide"><label>CSV or tab-separated text<textarea id="csv" name="csv" required placeholder="Paste the original text here." spellcheck="false" rows="5"></textarea></label>
+    <label class="file">Choose .csv, .tsv, .txt<input type="file" aria-label="Choose file for CSV or tab-separated text" data-for="csv" accept=".csv,.tsv,.txt"></label></div><div class="field"><label>Separator<select name="delimiter" required><option>Comma</option><option>Semicolon</option><option>Tab</option></select></label>
+    </div><div class="field"><label>Does the first row contain names?<select name="header" required><option>Yes</option><option>No</option></select></label>
+    </div></div>
+  
+  <div class="submit"><button class="solid">Find CSV errors →</button><small>UTF-8 · 2 MiB per file</small></div>
+  <p id="status" role="status" tabindex="-1"></p></form>
+  <section class="out" aria-label="Result">
+  <div id="before"><span class="eyebrow">Try it first</span><h2>Two warnings point to different columns on the same line. See how a header changes the row count.</h2><button data-example class="outline">Run example →</button>
+  <p>No uploads or accounts. Refreshing this page clears the workspace.</p></div>
+  <div id="after" hidden><span class="eyebrow">Result</span><h2 id="headline" tabindex="-1"></h2><p id="note"></p>
+  <div id="table" tabindex="0" role="region" aria-label="Result table"></div>
+  <textarea id="result" rows="9" readonly aria-label="Output text" spellcheck="false"></textarea><pre id="sheet"></pre>
+  <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
+  <div class="kit-line"><a class="outline" download href="../downloads/csv-locator.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a href="../csv-notes/">The original CSV reports →</a></div><section class="notes"><div><h2>How to use it</h2><p>Use the same separator as your export. Count from one. Line and column locate the character in the text. Record counts rows including the header. Data row leaves out the header. A quoted line break can make a record span several lines.</p></div>
+  <div><h2>What to check</h2><p>The first record sets the width. An extra field is marked at the separator before it. A short record is marked at its end. After an ambiguous quote, counts can be tentative. Blank lines count. Columns count Unicode code points in the loaded text. Review a copy before editing.</p></div></section>
+  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://github.com/mholt/PapaParse/issues/432">GitHub issue #432 ↗</a> <a rel="noreferrer" href="https://github.com/mholt/PapaParse/issues/929">GitHub issue #929 ↗</a>
+  
+  </div>
+  <div class="next"><a href="../redirect-map/">Also try Redirect map checker →</a>
+  <a href="../problems/?type=project#share">Need a safer file import? Talk to Dinesh ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../local-lab/">Local AI Lab</a><a href="../problems/#share">Report a problem</a>
+ <a class="outline" download href="../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

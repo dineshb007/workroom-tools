@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Check two drawing points | Creative Dinesh</title><meta name="description" content="Separate the horizontal and vertical offsets from the direct distance between two marked centres.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/library/draft-point-offsets/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/library/draft-point-offsets/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Check two drawing points"><meta property="og:description" content="Separate the horizontal and vertical offsets from the direct distance between two marked centres."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Check two drawing points","url":"https://dineshb007.github.io/workroom-tools/library/draft-point-offsets/","description":"Separate the horizontal and vertical offsets from the direct distance between two marked centres.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../../library/engineering.js"></script></head>
+<body class="page-turn group-engineering"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href="../.././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../../#directory">Tools</a><a href="../../skills/">Skills</a><a href="../../learn/">Learn AI</a><a href="../../research/">Research</a><a href="../../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-turn"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M6 32V24Q6 18 12 18H24Q32 18 32 10V5 M25 12L32 5L39 12 M6 8V11 M32 27V32"/></svg></span><div><small>Engineering / Workroom</small><h1>Check two drawing points<span>.</span></h1><p>Separate the horizontal and vertical offsets from the direct distance between two marked centres.</p></div></section>
+ <div class="workbench"><form id="quick" data-tool="draft-point-offsets" autocomplete="off" spellcheck="false">
+ <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+ <div class="fields"><div class="field "><label>First X (mm)<input type="number" name="x1" required step="any" min="-1000000" max="1000000" placeholder="12"></label></div><div class="field "><label>First Y (mm)<input type="number" name="y1" required step="any" min="-1000000" max="1000000" placeholder="18"></label></div><div class="field "><label>Second X (mm)<input type="number" name="x2" required step="any" min="-1000000" max="1000000" placeholder="42"></label></div><div class="field "><label>Second Y (mm)<input type="number" name="y2" required step="any" min="-1000000" max="1000000" placeholder="58"></label></div></div>
+ <div class="submit"><button class="solid" type="submit">Get result →</button><small>Local only</small></div>
+ <p id="notification" role="status" tabindex="-1"></p></form>
+ <section class="out" aria-label="Result">
+ <div id="before-run"><small>Try it first</small><h2>My first centre is at (12, 18) mm and the second at (42, 58) mm. I need the offsets, direct length and line angle.</h2><button data-example class="outline">Run example →</button><p>Your inputs stay on this device.</p></div>
+ <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
+ <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
+ <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
+ <div class="kit-line"><a class="outline" download href="../../downloads/draft-point-offsets.zip">Get the agent skill ↓</a><a href="../../skills/">How to install</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/library/engineering.mjs">Source code ↗</a></div>
+ <section class="notes"><div><h2>How to use it</h2><ol><li>Read both centres from the same origin with positive X to the right and positive Y upwards.</li><li>Subtract the first point from the second and find the diagonal using the two signed offsets.</li><li>Compare the required drawing dimension with the matching offset or the direct distance.</li></ol></div>
+ <div><h2>Check your example</h2><p>Direct distance &nbsp;·&nbsp; <strong class="sample-check">50 mm</strong></p><p>This is a flat drawing. The angle runs anticlockwise from positive X, with no depth component.</p></div></section>
+ <div class="next"><a href="../draft-circular-pattern/">Also try Space marks around a circle →</a><a href="../../problems/?type=project#share">Need this in your workflow? ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../../local-lab/">Local AI Lab</a><a href="../../problems/#share">Report a problem</a>
+ <a class="outline" download href="../../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

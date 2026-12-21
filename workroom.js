@@ -78,6 +78,110 @@ function booking({first, second}) {
   };
 }
 
+function locateCSV({csv, delimiter='Comma', header='Yes'}={}) {
+  const separator = new Map([['Comma', ','], ['Semicolon', ';'], ['Tab', '\t']]).get(delimiter);
+  if (!separator) throw Error('Choose Comma, Semicolon or Tab.');
+  if (header !== 'Yes' && header !== 'No') throw Error('Choose Yes or No for a header.');
+  if (typeof csv !== 'string' || csv === '' || csv === '\uFEFF') throw Error('Enter at least one CSV record.');
+  if (csv.length > 2 * 1024 * 1024) throw Error('Use at most 2,097,152 UTF-16 code units per scan.');
+  if (csv.includes('\0')) throw Error('Use plain CSV text without null characters.');
+
+  // Walk the original text without materialising any cell values.
+  const rows = [], headerSize = header === 'Yes' ? 1 : 0;
+  const newline = c => c === '\n' || c === '\r';
+  let i = csv.charCodeAt(0) === 0xfeff ? 1 : 0;
+  let line = 1, column = 1 + i, record = 1, field = 1, state = 'start';
+  let openLine, openColumn, excess, width = 0, total = 0, findings = 0;
+  let recovered = false, unclosed = false;
+
+  function report(issue, detail, atLine = line, atColumn = column, atField = field) {
+    findings++;
+    if (rows.length >= 1000) return;
+    const row = [atLine, atColumn, record, record - headerSize || 'Header', atField, issue, detail];
+    rows.push(row);
+    return row;
+  }
+
+  function finish() {
+    total += field;
+    if (total > 250000) throw Error('Use at most 250,000 fields per scan.');
+    const counts = 'Expected ' + width + ', counted ' + field + '.';
+    const caution = recovered ? ' Count is tentative.' : '';
+    if (record === 1) width = field;
+    else if (excess) excess[6] = counts + ' Check this separator.' + caution;
+    else if (field < width && !unclosed) {
+      report('Too few fields', counts + ' Check the record end.' + caution, line, column, field + 1);
+    }
+    excess = undefined;
+    record++;
+    field = 1;
+    state = 'start';
+  }
+
+  while (i < csv.length) {
+    const c = csv[i], next = csv[i+1];
+    if (newline(c)) {
+      if (state !== 'quoted') finish();
+      i += c === '\r' && next === '\n' ? 2 : 1;
+      line++;
+      column = 1;
+      continue;
+    }
+    if (state === 'quoted') {
+      if (c === '"') {
+        if (next === '"') {
+          i += 2;
+          column += 2;
+          continue;
+        }
+        if (next === undefined || next === separator || newline(next)) state = 'plain';
+        else {
+          report('Unexpected quote', 'Check for a missing double quote or text after a closing quote. Field boundary uncertain.');
+          state = 'recover';
+          recovered = true;
+        }
+      }
+    } else if (c === separator) {
+      // Keep the separator location in source order. Fill in the count at record end.
+      if (field === width) excess = report('Too many fields', '', line, column, field + 1);
+      field++;
+      state = 'start';
+    } else if (state === 'start' && c === '"') {
+      openLine = line;
+      openColumn = column;
+      state = 'quoted';
+    } else if (state !== 'recover') {
+      if (c === '"') {
+        report('Unexpected quote', 'Quote inside an unquoted field. Field boundary uncertain.');
+        state = 'recover';
+        recovered = true;
+      } else state = 'plain';
+    }
+    // After the first malformed quote in a field, resume at the next separator or line break.
+    i += csv.codePointAt(i) > 0xffff ? 2 : 1;
+    column++;
+  }
+  if (state === 'quoted') {
+    unclosed = true;
+    report('Unclosed quote', 'No closing quote before the end of input. Later record boundaries are uncertain.', openLine, openColumn);
+  }
+  if (unclosed || !newline(csv.at(-1))) finish();
+
+  const records = record - 1;
+  const headline = findings + (findings === 1 ? ' issue' : ' issues') + ' · ' +
+    records + (records === 1 ? ' record' : ' records') + (findings > rows.length ? ' · first 1,000 issues only' : '');
+  const note = [
+    'Positions start at 1. Columns count Unicode characters, including tabs as one each.',
+    headerSize ? 'Record 1 is the header.' : 'Record 1 is data row 1.',
+    'The first record sets the width to ' + width + (width === 1 ? ' field.' : ' fields.'),
+    width === 1 ? 'Check the delimiter if you expected more columns.' : '',
+    records === 1 ? 'No second record to compare.' : '',
+    recovered ? 'After a malformed quote, the next separator or line break is treated as a tentative boundary.' : '',
+    unclosed ? 'The last open quote may hide later records.' : ''
+  ].filter(Boolean).join(' ');
+  return {headline, note, cols: ['Line', 'Column', 'Record', 'Data row', 'Field', 'Issue', 'Detail'], rows, filename: 'csv-locations.csv'};
+}
+
 function timestamp(t) {
   const m = /^(\d{1,3}):([0-5]\d):([0-5]\d)(?:[.,](\d{1,3}))?$/.exec(t.trim());
   if (!m) throw Error('Use timestamps like 00:03:14,250. Minutes and seconds must be 00–59.');
@@ -142,6 +246,25 @@ function readCSV(input) {
   for (const r of rows) if (r.fields.length!==header.length)
     throw Error('Wrong number of columns at line '+r.line+'. Quote fields containing commas.');
   return {header,rows};
+}
+function mapCSVColumns({csv,names}) {
+  const keys=names.trim().split(/\r\n?|\n/).map(s=>s.trim());
+  if(!keys.length||keys.length>100||keys.some(k=>!k||k.length>100||['__proto__','prototype','constructor'].includes(k)))
+    throw Error('Use 1 to 100 short column names. Leave out blank lines and reserved object properties.');
+  if(new Set(keys).size!==keys.length)throw Error('Column names must be unique. A repeated name would replace a value.');
+  const header=keys.map(k=>'"'+k.replaceAll('"','""')+'"').join(',');
+  let parsed;
+  try{parsed=readCSV(header+'\n'+csv.replace(/^\uFEFF/,''));}
+  catch(error){
+    if(error.message.startsWith('Include a header'))throw Error('Include at least one data row.');
+    throw Error(error.message.replace(/line (\d+)/,(_,n)=>'line '+Math.max(1,Number(n)-1)));
+  }
+  if(parsed.rows.length>20000)throw Error('Use 20,000 rows or fewer per batch.');
+  if(keys.reduce((n,k)=>n+k.length,0)*parsed.rows.length>4000000)throw Error('Use fewer rows or shorter names to keep the export small.');
+  const records=parsed.rows.map(r=>Object.fromEntries(keys.map((key,i)=>[key,r.fields[i]])));
+  return {headline:records.length+(records.length===1?' record':' records')+' · '+keys.length+' columns',
+    note:'The first record is included. Values remain strings, blank lines are skipped and line endings use LF.',
+    text:JSON.stringify(records,null,2),filename:'named-records.json'};
 }
 function toCSV(rows) {
   return rows.map(row=>row.map(value=>{
@@ -533,6 +656,26 @@ const tools=[
  how:'Describe the original deliverable, then list only additional work. Use decimal hours, for example 1.5 for 90 minutes. Enter any extra working days and review the resulting message.',
  limit:'One currency and rate per request. Fees are calculated before tax. Review your existing agreement and obtain approval separately. No message is sent from this page.',
  service:'a client approval portal'
+},
+{
+ id:'csv-locator',run:'locateCSV',title:'CSV error locator',group:'Web & AI',color:'#ffcf5b',icon:'barcode',
+ summary:'Find a broken quote or an extra comma. See the file line, column, record, data row and field together.',
+ action:'Find CSV errors',example:'Two warnings point to different columns on the same line. See how a header changes the row count.',
+ fields:[area('csv','CSV or tab-separated text','Paste the original text here.','.csv,.tsv,.txt'),select('delimiter','Separator',['Comma','Semicolon','Tab']),select('header','Does the first row contain names?',['Yes','No'])],
+ sample:{csv:'a,b,c\n4,"5"5",6,7\n7,8,9',delimiter:'Comma',header:'Yes'},
+ how:'Use the same separator as your export. Count from one. Line and column locate the character in the text. Record counts rows including the header. Data row leaves out the header. A quoted line break can make a record span several lines.',
+ limit:'The first record sets the width. An extra field is marked at the separator before it. A short record is marked at its end. After an ambiguous quote, counts can be tentative. Blank lines count. Columns count Unicode code points in the loaded text. Review a copy before editing.',
+ service:'a safer file import'
+},
+{
+ id:'headerless-csv',run:'mapCSVColumns',title:'CSV without headers',group:'Web & AI',color:'#cbdb80',icon:'braces',
+ summary:'Give your CSV column names and download JSON without losing the first record or leading zeros.',
+ action:'Build JSON',example:'Keep both product codes, a comma in a size and a line break inside a quoted description.',
+ fields:[area('names','Column names, one per line','code\nlabel'),area('csv','Data without a header row','001,"Blue, XL"','.csv,.txt')],
+ sample:{names:'code\nlabel',csv:'001,"Blue, XL"\n002,"green\nfolded"'},
+ how:'Enter one unique name per column, in order. Paste only the data rows. The first value is matched to the first name. Check the first and last objects against your original file before using the JSON.',
+ limit:'Use comma-separated UTF-8 text with consistent row widths. All values stay strings. Empty lines are skipped. Line endings become LF. A malformed row stops the conversion. Keep a copy of your source.',
+ service:'a catalogue converter'
 }
 ];
 
@@ -566,7 +709,7 @@ if (directory) {
 const form=pick('#inputs');
 if (form) {
   const config=tools.find(t=>t.id===form.dataset.tool);
-  const compute={booking,subtitles,inventory,redirects,extractJSON,handover,meeting,printSize,campaigns,scope}[config.run];
+  const compute={booking,subtitles,inventory,redirects,extractJSON,handover,meeting,printSize,campaigns,scope,locateCSV,mapCSVColumns}[config.run];
   const status=pick('#status'), empty=pick('#before'), output=pick('#after'), actions=pick('#actions');
   const feedback=pick('#feedback'), table=pick('#table'), raw=pick('#result');
   const limit=2*1024*1024;

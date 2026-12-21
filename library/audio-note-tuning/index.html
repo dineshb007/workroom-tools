@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Sample pitch and tuning | Creative Dinesh</title><meta name="description" content="Find the nearest musical note to a measured frequency and the fine-tuning adjustment for a sampler.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/library/audio-note-tuning/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/library/audio-note-tuning/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Sample pitch and tuning"><meta property="og:description" content="Find the nearest musical note to a measured frequency and the fine-tuning adjustment for a sampler."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sample pitch and tuning","url":"https://dineshb007.github.io/workroom-tools/library/audio-note-tuning/","description":"Find the nearest musical note to a measured frequency and the fine-tuning adjustment for a sampler.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../../library/audio.js"></script></head>
+<body class="page-links group-audio"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href="../.././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../../#directory">Tools</a><a href="../../skills/">Skills</a><a href="../../learn/">Learn AI</a><a href="../../research/">Research</a><a href="../../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-links"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M17 12L22 7C31 -2 42 10 33 19L27 25 M23 28L18 33C9 42 -2 30 7 21L13 15 M13 27L27 13"/></svg></span><div><small>Audio / Workroom</small><h1>Sample pitch and tuning<span>.</span></h1><p>Find the nearest musical note to a measured frequency and the fine-tuning adjustment for a sampler.</p></div></section>
+ <div class="workbench"><form id="quick" data-tool="audio-note-tuning" autocomplete="off" spellcheck="false">
+ <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+ <div class="fields"><div class="field "><label>Measured fundamental in Hz<input type="number" name="hz" required step="any" min="8" max="22000" placeholder="445"></label></div><div class="field "><label>A4 reference in Hz<input type="number" name="a4" required step="any" min="400" max="480" placeholder="440"></label></div></div>
+ <div class="submit"><button class="solid" type="submit">Get result →</button><small>Local only</small></div>
+ <p id="notification" role="status" tabindex="-1"></p></form>
+ <section class="out" aria-label="Result">
+ <div id="before-run"><small>Try it first</small><h2>I measured a sustained sample at 445 Hz and my session uses A4 at 440 Hz. Which note is nearest and how many cents should I adjust it?</h2><button data-example class="outline">Run example →</button><p>Your inputs stay on this device.</p></div>
+ <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
+ <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
+ <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
+ <div class="kit-line"><a class="outline" download href="../../downloads/audio-note-tuning.zip">Get the agent skill ↓</a><a href="../../skills/">How to install</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/library/audio.mjs">Source code ↗</a></div>
+ <section class="notes"><div><h2>How to use it</h2><ol><li>Use the fundamental of a steady pitched sound and check the session’s reference for A4.</li><li>Measure the pitch distance from A4 in equal semitones and round to the nearest note. Convert the remainder to cents.</li><li>Apply the suggested fine tuning and compare the sample with a reference tone.</li></ol></div>
+ <div><h2>Check your example</h2><p>Nearest note &nbsp;·&nbsp; <strong class="sample-check">A4</strong></p><p>Assumes twelve-tone equal temperament with middle C called C4. A strong overtone can give the wrong note.</p></div></section>
+ <div class="next"><a href="../audio-loudness-gain/">Also try Podcast loudness and peaks →</a><a href="../../problems/?type=project#share">Need this in your workflow? ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../../local-lab/">Local AI Lab</a><a href="../../problems/#share">Report a problem</a>
+ <a class="outline" download href="../../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

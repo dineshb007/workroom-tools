@@ -8,12 +8,15 @@
 <meta property="og:title" content="Free Meeting time finder"><meta property="og:description" content="Find meeting slots that fit local hours across Dubai, London, New York, Toronto or any supported time zone."><meta property="og:type" content="website">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../hub.css">
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Meeting time finder","url":"https://dineshb007.github.io/workroom-tools/meeting-overlap/","description":"Find meeting slots that fit local hours across Dubai, London, New York, Toronto or any supported time zone.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
 <script defer src="../workroom.js"></script></head>
-<body class="page-clock"><a class="skip" href="#main">Skip to content</a><div class="wrap">
-<header><a href="https://creativedinesh.com/" class="brand"><b>CD</b><span>creative<br>dinesh.</span></a>
-<nav aria-label="Main"><a href="../#directory">← All tools</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a class="solid" href="https://creativedinesh.com/">Let’s talk ↗</a></nav></header>
-<main id="main"><noscript>Enable JavaScript to process data locally. No files will be uploaded.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-clock"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="20" cy="20" r="16"/><path d="M20 10V21L27 25 M4 20H7 M33 20H36 M20 33V36"/></svg></span><div><span class="eyebrow">Teams &nbsp;/&nbsp; Tool 07</span><h1>Meeting time finder<span>.</span></h1><p>Find meeting slots that fit local hours across Dubai, London, New York, Toronto or any supported time zone.</p></div></section>
+<body class="page-clock "><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../#directory">Tools</a><a href="../skills/">Skills</a><a href="../learn/">Learn AI</a><a href="../research/">Research</a><a href="../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-clock"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="20" cy="20" r="16"/><path d="M20 10V21L27 25 M4 20H7 M33 20H36 M20 33V36"/></svg></span><div><span class="eyebrow">Teams &nbsp;/&nbsp; Tool 07</span><h1>Meeting time finder<span>.</span></h1><p>Find meeting slots that fit local hours across Dubai, London, New York, Toronto or any supported time zone.</p></div></section>
   <div class="workbench">
   <form id="inputs" data-tool="meeting-overlap" autocomplete="off" spellcheck="false">
   <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
@@ -36,12 +39,14 @@
   <div id="table" tabindex="0" role="region" aria-label="Result table"></div>
   <textarea id="result" rows="9" readonly aria-label="Output text" spellcheck="false"></textarea><pre id="sheet"></pre>
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
-  <section class="notes"><div><h2>How to use it</h2><p>Pick a date in the first location. Add two to eight IANA city zones and their local windows. An end earlier than the start means an overnight shift. Times are in the 24-hour clock.</p></div>
+  <div class="kit-line"><a class="outline" download href="../downloads/meeting-overlap.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a></div><section class="notes"><div><h2>How to use it</h2><p>Pick a date in the first location. Add two to eight IANA city zones and their local windows. An end earlier than the start means an overnight shift. Times are in the 24-hour clock.</p></div>
   <div><h2>What to check</h2><p>The tool checks every elapsed minute in each slot, with possible starts every 15 minutes in UTC. It uses your browser’s time zone data. Local days can differ. Weekends, holidays and calendar events are not checked.</p></div></section>
   <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/ExperiencedDevs/comments/1jaijcq">r/ExperiencedDevs 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/ExperiencedDevs/comments/wg91y8">r/ExperiencedDevs 2 ↗</a>
   <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" rel="noreferrer">Time zones in Intl.DateTimeFormat ↗</a>
   </div>
   <div class="next"><a href="../scope-change/">Also try Change request writer →</a>
-  <a href="https://creativedinesh.com/">Need a team scheduling tool? Talk to Dinesh ↗</a></div></main>
-<footer><span>Workroom by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span><a href="../json-study/">Technical note</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/CONTRIBUTING.md">Report a problem ↗</a></footer>
+  <a href="../problems/?type=project#share">Need a team scheduling tool? Talk to Dinesh ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../local-lab/">Local AI Lab</a><a href="../problems/#share">Report a problem</a>
+ <a class="outline" download href="../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
 </div></body></html>

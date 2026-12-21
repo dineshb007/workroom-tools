@@ -164,3 +164,5 @@ footer span{margin-right:auto}
 .tone-crop{--color:#97ceff}.page-crop{--tint:color-mix(in srgb,#97ceff 22%,white)}
 .tone-links{--color:#ff7544}.page-links{--tint:color-mix(in srgb,#ff7544 22%,white)}
 .tone-edit{--color:#cbdb80}.page-edit{--tint:color-mix(in srgb,#cbdb80 22%,white)}
+.tone-barcode{--color:#ffcf5b}.page-barcode{--tint:color-mix(in srgb,#ffcf5b 22%,white)}
+.tone-braces{--color:#cbdb80}.page-braces{--tint:color-mix(in srgb,#cbdb80 22%,white)}

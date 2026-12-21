@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Centre frames on a wall | Creative Dinesh</title><meta name="description" content="Space a row of matching frames with a fixed gap and get the centre of each frame from the left edge.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/library/wall-frame-positions/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/library/wall-frame-positions/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Centre frames on a wall"><meta property="og:description" content="Space a row of matching frames with a fixed gap and get the centre of each frame from the left edge."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Centre frames on a wall","url":"https://dineshb007.github.io/workroom-tools/library/wall-frame-positions/","description":"Space a row of matching frames with a fixed gap and get the centre of each frame from the left edge.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../../library/architecture.js"></script></head>
+<body class="page-crop group-architecture"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href="../.././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../../#directory">Tools</a><a href="../../skills/">Skills</a><a href="../../learn/">Learn AI</a><a href="../../research/">Research</a><a href="../../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-crop"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M10 3V30H37 M3 10H30V37 M4 36L7 33 M17 23L36 4 M26 4H36V14"/></svg></span><div><small>Architecture / Workroom</small><h1>Centre frames on a wall<span>.</span></h1><p>Space a row of matching frames with a fixed gap and get the centre of each frame from the left edge.</p></div></section>
+ <div class="workbench"><form id="quick" data-tool="wall-frame-positions" autocomplete="off" spellcheck="false">
+ <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+ <div class="fields"><div class="field "><label>Clear wall width (mm)<input type="number" name="width" required step="any" min="1" max="100000" placeholder="4000"></label></div><div class="field "><label>Outside frame width (mm)<input type="number" name="frame" required step="any" min="1" max="10000" placeholder="600"></label></div><div class="field "><label>Number of frames<input type="number" name="count" required step="1" min="1" max="100" placeholder="4"></label></div><div class="field "><label>Gap between frames (mm)<input type="number" name="gap" required step="any" min="0" max="10000" placeholder="120"></label></div></div>
+ <div class="submit"><button class="solid" type="submit">Get result →</button><small>Local only</small></div>
+ <p id="notification" role="status" tabindex="-1"></p></form>
+ <section class="out" aria-label="Result">
+ <div id="before-run"><small>Try it first</small><h2>I want four 600 mm frames with 120 mm gaps centred on a 4000 mm wall. How far is each centre from the left?</h2><button data-example class="outline">Run example →</button><p>Your inputs stay on this device.</p></div>
+ <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
+ <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
+ <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
+ <div class="kit-line"><a class="outline" download href="../../downloads/wall-frame-positions.zip">Get the agent skill ↓</a><a href="../../skills/">How to install</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/library/architecture.mjs">Source code ↗</a></div>
+ <section class="notes"><div><h2>How to use it</h2><ol><li>Measure the usable wall and the outside width of each matching frame.</li><li>Add all frame widths and internal gaps, then split the leftover width equally between the two ends.</li><li>Draw the centre marks using the left edge as the single reference point.</li></ol></div>
+ <div><h2>Check your example</h2><p>Space at each end &nbsp;·&nbsp; <strong class="sample-check">620 mm</strong></p><p>Assumes identical widths and a continuous clear wall. The centres describe the artwork on the elevation only.</p></div></section>
+ <div class="next"><a href="../furniture-footprint-fit/">Also try Try both furniture orientations →</a><a href="../../problems/?type=project#share">Need this in your workflow? ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../../local-lab/">Local AI Lab</a><a href="../../problems/#share">Report a problem</a>
+ <a class="outline" download href="../../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

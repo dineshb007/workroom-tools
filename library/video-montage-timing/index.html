@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Fit stills to music | Creative Dinesh</title><meta name="description" content="Make a stills montage end on the music cue by distributing whole frames and accounting for overlapping dissolves.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/library/video-montage-timing/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/library/video-montage-timing/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Fit stills to music"><meta property="og:description" content="Make a stills montage end on the music cue by distributing whole frames and accounting for overlapping dissolves."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fit stills to music","url":"https://dineshb007.github.io/workroom-tools/library/video-montage-timing/","description":"Make a stills montage end on the music cue by distributing whole frames and accounting for overlapping dissolves.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../../library/video.js"></script></head>
+<body class="page-subtitles group-video"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href="../.././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../../#directory">Tools</a><a href="../../skills/">Skills</a><a href="../../learn/">Learn AI</a><a href="../../research/">Research</a><a href="../../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-subtitles"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><rect x="3" y="7" width="34" height="26" rx="4"/><path d="M9 26H14 M20 26H31 M9 20H22 M28 20H31"/></svg></span><div><small>Video / Workroom</small><h1>Fit stills to music<span>.</span></h1><p>Make a stills montage end on the music cue by distributing whole frames and accounting for overlapping dissolves.</p></div></section>
+ <div class="workbench"><form id="quick" data-tool="video-montage-timing" autocomplete="off" spellcheck="false">
+ <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+ <div class="fields"><div class="field "><label>Pictures<input type="number" name="count" required step="1" min="2" max="10000" placeholder="12"></label></div><div class="field "><label>Music length in seconds<input type="number" name="seconds" required step="any" min="0.01" max="86400" placeholder="30"></label></div><div class="field "><label>Timeline rate in fps<select name="rate" required><option value="">Choose</option><option>23.976</option><option>24</option><option>25</option><option>29.97</option><option>30</option><option>50</option><option>59.94</option><option>60</option><option>100</option><option>119.88</option><option>120</option><option>240</option></select></label></div><div class="field "><label>Overlapping frames per join<input type="number" name="overlap" required step="1" min="0" max="10000" placeholder="6"></label></div></div>
+ <div class="submit"><button class="solid" type="submit">Get result →</button><small>Local only</small></div>
+ <p id="notification" role="status" tabindex="-1"></p></form>
+ <section class="out" aria-label="Result">
+ <div id="before-run"><small>Try it first</small><h2>I need 12 pictures to fill 30 seconds at 25 fps. I want a 6-frame overlap between adjacent pictures. How long should each clip be?</h2><button data-example class="outline">Run example →</button><p>Your inputs stay on this device.</p></div>
+ <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
+ <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
+ <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
+ <div class="kit-line"><a class="outline" download href="../../downloads/video-montage-timing.zip">Get the agent skill ↓</a><a href="../../skills/">How to install</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/library/video.mjs">Source code ↗</a></div>
+ <section class="notes"><div><h2>How to use it</h2><ol><li>Count the pictures and measure the target duration between the two music cues.</li><li>Round to the nearest timeline frame and add one overlap per join. Spread any leftover frames across the first pictures.</li><li>Set the clip lengths, overlap each pair once and check the final frame against the music.</li></ol></div>
+ <div><h2>Check your example</h2><p>Base frames per picture &nbsp;·&nbsp; <strong class="sample-check">68</strong></p><p>Assumes overlaps shorten the sequence and each picture has at least one solo frame. Set overlap to zero for fixed-length transitions.</p></div></section>
+ <div class="next"><a href="../video-frame-timecode/">Also try Frame number to timecode →</a><a href="../../problems/?type=project#share">Need this in your workflow? ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../../local-lab/">Local AI Lab</a><a href="../../problems/#share">Report a problem</a>
+ <a class="outline" download href="../../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

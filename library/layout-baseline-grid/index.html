@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Count text baselines | Creative Dinesh</title><meta name="description" content="Find how many equally spaced baselines fit a text frame and how much space remains below the last line.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/library/layout-baseline-grid/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/library/layout-baseline-grid/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/workroom.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Count text baselines"><meta property="og:description" content="Find how many equally spaced baselines fit a text frame and how much space remains below the last line."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Count text baselines","url":"https://dineshb007.github.io/workroom-tools/library/layout-baseline-grid/","description":"Find how many equally spaced baselines fit a text frame and how much space remains below the last line.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script defer src="../../library/design.js"></script></head>
+<body class="page-barcode group-design"><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href="../.././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../../#directory">Tools</a><a href="../../skills/">Skills</a><a href="../../learn/">Learn AI</a><a href="../../research/">Research</a><a href="../../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-barcode"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M4 8V32 M10 8V25 M15 8V32 M21 8V25 M24 8V25 M30 8V32 M36 8V32 M21 32H24"/></svg></span><div><small>Graphic design / Workroom</small><h1>Count text baselines<span>.</span></h1><p>Find how many equally spaced baselines fit a text frame and how much space remains below the last line.</p></div></section>
+ <div class="workbench"><form id="quick" data-tool="layout-baseline-grid" autocomplete="off" spellcheck="false">
+ <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
+ <div class="fields"><div class="field "><label>Text frame height (mm)<input type="number" name="height" required step="any" min="1" max="5000" placeholder="150"></label></div><div class="field "><label>First baseline from top (pt)<input type="number" name="first" required step="any" min="0" max="2000" placeholder="10"></label></div><div class="field "><label>Baseline interval (pt)<input type="number" name="leading" required step="any" min="0.1" max="2000" placeholder="12"></label></div><div class="field "><label>Space to reserve below last baseline (pt)<input type="number" name="bottom" required step="any" min="0" max="2000" placeholder="4"></label></div></div>
+ <div class="submit"><button class="solid" type="submit">Get result →</button><small>Local only</small></div>
+ <p id="notification" role="status" tabindex="-1"></p></form>
+ <section class="out" aria-label="Result">
+ <div id="before-run"><small>Try it first</small><h2>My text frame is 150 mm tall and my first baseline sits 10 pt from the top. With 12 pt leading, how many lines fit above a 4 pt bottom reserve?</h2><button data-example class="outline">Run example →</button><p>Your inputs stay on this device.</p></div>
+ <div id="results" hidden><h2 id="result-title" tabindex="-1">Your result</h2><dl id="values"></dl><div class="actions">
+ <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
+ <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
+ <div class="kit-line"><a class="outline" download href="../../downloads/layout-baseline-grid.zip">Get the agent skill ↓</a><a href="../../skills/">How to install</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/library/design.mjs">Source code ↗</a></div>
+ <section class="notes"><div><h2>How to use it</h2><ol><li>Measure the frame and choose the first baseline offset, line spacing and lower reserve in points.</li><li>Convert the frame height to points, subtract both offsets, count whole intervals and add the first line.</li><li>Set the grid increment to the chosen leading and check the last line with the actual typeface.</li></ol></div>
+ <div><h2>Check your example</h2><p>Baseline positions &nbsp;·&nbsp; <strong class="sample-check">35</strong></p><p>Counts baseline positions at 72 points per inch. Font extents, paragraph spacing and text wrapping can reduce usable lines.</p></div></section>
+ <div class="next"><a href="../print-label-grid/">Also try Fit labels on a sheet →</a><a href="../../problems/?type=project#share">Need this in your workflow? ↗</a></div></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../../local-lab/">Local AI Lab</a><a href="../../problems/#share">Report a problem</a>
+ <a class="outline" download href="../../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>
