@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Move SRT subtitles 750 ms earlier | Creative Dinesh</title><meta name="description" content="Try a fixed 750 ms correction on two subtitle cues. See both start times, check the durations and repeat the test locally with Node.js.">
+<title>Shift part of an SRT file or fix subtitle drift | Creative Dinesh</title><meta name="description" content="Move just the captions after a cut. Try a five-cue example, check for overlaps and download an SRT. The same test works locally with Node.js.">
 <link rel="canonical" href="https://dineshb007.github.io/workroom-tools/subtitle-sync/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/subtitle-sync/">
 <meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/subtitle-sync.png">
 <meta property="og:image:type" content="image/png">
@@ -12,24 +12,41 @@
 <meta property="og:site_name" content="Workroom by Creative Dinesh">
 <meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/subtitle-sync.png">
 <meta name="twitter:image:alt" content="SRT subtitle sync — Example. Middle cue · 05:12"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Move SRT subtitles 750 ms earlier"><meta property="og:description" content="Try a fixed 750 ms correction on two subtitle cues. See both start times, check the durations and repeat the test locally with Node.js."><meta property="og:type" content="website">
+<meta property="og:title" content="Shift part of an SRT file or fix subtitle drift"><meta property="og:description" content="Move just the captions after a cut. Try a five-cue example, check for overlaps and download an SRT. The same test works locally with Node.js."><meta property="og:type" content="website">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../hub.css">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Move SRT subtitles 750 ms earlier","url":"https://dineshb007.github.io/workroom-tools/subtitle-sync/","description":"Try a fixed 750 ms correction on two subtitle cues. See both start times, check the durations and repeat the test locally with Node.js.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Shift part of an SRT file or fix subtitle drift","url":"https://dineshb007.github.io/workroom-tools/subtitle-sync/","description":"Move just the captions after a cut. Try a five-cue example, check for overlaps and download an SRT. The same test works locally with Node.js.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
 <script defer src="../workroom.js"></script></head>
 <body class="page-subtitles "><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
  <nav aria-label="Main"><a href="../#directory">Tools</a><a href="../skills/">Skills</a><a href="../learn/">Learn AI</a><a href="../research/">Research</a><a href="../problems/">Open problems</a></nav>
  <a class="solid hire" href="../problems/?type=project#share">Work with me ↗</a></header>
-<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-subtitles"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><rect x="3" y="7" width="34" height="26" rx="4"/><path d="M9 26H14 M20 26H31 M9 20H22 M28 20H31"/></svg></span><div><span class="eyebrow">Creative &nbsp;/&nbsp; Tool 02</span><h1>SRT subtitle sync<span>.</span></h1><p>Find overlapping captions or fix a delay that changes as the video plays. Download a timing report or a new SRT.</p></div></section>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><section class="intro"><span aria-hidden="true" class="stamp tone-subtitles"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><rect x="3" y="7" width="34" height="26" rx="4"/><path d="M9 26H14 M20 26H31 M9 20H22 M28 20H31"/></svg></span><div><span class="eyebrow">Creative &nbsp;/&nbsp; Tool 02</span><h1>SRT subtitle sync<span>.</span></h1><p>Move just one section after an edit, fix drift across the whole video or check overlapping captions. Download a new SRT or timing report.</p></div></section>
   <div class="workbench">
   <form id="inputs" data-tool="subtitle-sync" autocomplete="off" spellcheck="false">
   <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
   
   <div class="fields"><div class="field wide"><label>Subtitle file<textarea id="srt" name="srt" required placeholder="Paste UTF-8 SRT text or choose a file." spellcheck="false" rows="5"></textarea></label>
-    <label class="file">Choose .srt<input type="file" aria-label="Choose file for Subtitle file" data-for="srt" accept=".srt"></label></div><div class="wide cue-check"><button type="button" class="outline" id="check-overlaps">Check overlaps</button><span>Use the original file. Leave the times below blank.</span></div><div class="field"><label>First subtitle time<input type="text" name="from1" required placeholder="00:00:10,000"  maxlength="4096"></label>
+    <label class="file">Choose .srt<input type="file" aria-label="Choose file for Subtitle file" data-for="srt" accept=".srt"></label></div><div class="wide cue-check"><button type="button" class="outline" id="check-overlaps">Check overlaps</button><span>Check the original file without moving any cues.</span></div>
+ <fieldset class="wide cue-mode">
+   <legend>What should move?</legend>
+   <label><input type="radio" name="cue-mode" value="all" checked> Whole file</label>
+   <label><input type="radio" name="cue-mode" value="range"> Selected cues</label>
+ </fieldset>
+ <fieldset class="wide cue-range" id="cue-range" hidden disabled>
+   <legend class="cue-reader">Shift a section</legend>
+   <p id="count-cues">Count caption blocks from 1 in file order. Or highlight dialogue in the text above.</p>
+   <button type="button" id="mark-cues">Use highlighted text</button>
+   <div class="entry-fields">
+    <div class="field"><label>First cue<input name="cue-first" type="number" min="1" required placeholder="3" aria-describedby="count-cues"></label></div>
+    <div class="field"><label>Last cue (optional)<input name="cue-last" type="number" min="1" placeholder="To the end" aria-describedby="count-cues"></label></div>
+    <div class="field"><label>Move captions<select name="cue-direction"><option value="later">Later</option><option value="earlier">Earlier</option></select></label></div>
+    <div class="field"><label>Seconds<input name="cue-seconds" type="text" inputmode="decimal" maxlength="12" required placeholder="2 or 0.750"></label></div>
+   </div>
+   <p id="cue-preview" role="status" dir="auto"></p>
+ </fieldset><div class="field"><label>First subtitle time<input type="text" name="from1" required placeholder="00:00:10,000"  maxlength="4096"></label>
     </div><div class="field"><label>First spoken time<input type="text" name="to1" required placeholder="00:00:11,000"  maxlength="4096"></label>
     </div><div class="field"><label>Later subtitle (optional)<input type="text" name="from2"  placeholder="00:10:10,000"  maxlength="4096"></label>
     </div><div class="field"><label>Later speech (optional)<input type="text" name="to2"  placeholder="00:10:13,000"  maxlength="4096"></label>
@@ -39,15 +56,15 @@
   <p id="status" role="status" tabindex="-1"></p></form>
   <section class="out" aria-label="Result">
   <div id="before"><span class="eyebrow">Try it first</span><h2>Move the first line by one second and the last by three. See the middle line adjust by two.</h2><button data-example class="outline">Run example →</button>
-  <button type="button" class="outline" id="try-overlaps">Try a 3 ms overlap</button>
+  <div class="stay-examples"><button type="button" class="outline" id="try-section">Try moving cues 3–4</button><button type="button" class="outline" id="try-overlaps">Try a 3 ms overlap</button></div>
   
   <p>No uploads or accounts. Refreshing this page clears the workspace.</p></div>
   <div id="after" hidden><span class="eyebrow">Result</span><h2 id="headline" tabindex="-1"></h2><p id="note"></p>
   <div id="table" tabindex="0" role="region" aria-label="Result table"></div>
   <textarea id="result" rows="9" readonly aria-label="Output text" spellcheck="false"></textarea><pre id="sheet"></pre>
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
-  <div class="kit-line"><a class="outline" download href="../downloads/subtitle-sync.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a class="fieldbook" href="../workroom-fieldbook.pdf#page=3">Worked example · PDF p. 3</a><a href="../srt-precision/">The 1 ms timing test →</a><a href="../caption-order/">Check Arabic caption order →</a></div><section class="notes"><div><h2>How to use it</h2><p>Choose Check overlaps to review the original file. To change the timing, enter a cue time and when you hear it. For drift, add another pair near the end. Check the middle of the video too.</p></div>
-  <div><h2>What to check</h2><p>The check compares all cue pairs after rounding to milliseconds. Two speakers can overlap on purpose. Review the flagged times before making changes. A shift cannot repair a cut or recover a missing scene.</p></div></section>
+  <div class="kit-line"><a class="outline" download href="../downloads/subtitle-sync.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a class="fieldbook" href="../workroom-fieldbook.pdf#page=3">Worked example · PDF p. 3</a><a href="../srt-precision/">The 1 ms timing test →</a><a href="../caption-order/">Check Arabic caption order →</a></div><section class="notes"><div><h2>How to use it</h2><p>If timing jumps after a cut, choose Selected cues. Count from 1 in file order. Enter the first and last cues to move, or leave the last blank to move everything from that point on. For steady drift, use Whole file and enter two pairs of times.</p></div>
+  <div><h2>What to check</h2><p>Use Check overlaps on the original file. Two speakers can overlap on purpose. A section needs cues in time order and a clear gap on the side you move towards. Check the first and last lines by ear. No tool here can recover a missing scene.</p></div></section>
   <section class="practice" id="check" aria-labelledby="check-title">
  <div><span class="eyebrow">Second example</span><h2 id="check-title">What if the sound comes first?</h2>
  <p>“Keys, please” appears at 5 seconds. You hear it at 4.25 seconds. Move both cues 750 ms earlier. The second now starts at 19.5 seconds. Each still lasts 1.25 seconds.</p>
@@ -58,7 +75,7 @@
  <span class="sr" role="status" id="command-status"></span>
  <p>Look for <strong>2 cues retimed</strong> in the result.</p>
  <details><summary>Using PowerShell?</summary><code>cmd /c "<span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span>"</code></details>
- </div></section><div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://github.com/TypesettingTools/Aegisub/issues/448">GitHub issue #448 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/premiere/comments/1nfp8ok/overlapping_speech_in_an_srt_file/">r/premiere 2 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/youtubedl/comments/1segduw/subtitle_timestamps_drift_out_of_sync_on_long/">r/youtubedl 3 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/VLC/comments/1ym3vne/took_me_years_to_realise_my_subtitles_werent_late/">r/VLC 4 ↗</a>
+ </div></section><div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/PleX/comments/1nu9270/sync_part_of_the_subtitles_only/">r/PleX 1 ↗</a> <a rel="noreferrer" href="https://github.com/TypesettingTools/Aegisub/issues/448">GitHub issue #448 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/premiere/comments/1nfp8ok/overlapping_speech_in_an_srt_file/">r/premiere 3 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/youtubedl/comments/1segduw/subtitle_timestamps_drift_out_of_sync_on_long/">r/youtubedl 4 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/VLC/comments/1ym3vne/took_me_years_to_realise_my_subtitles_werent_late/">r/VLC 5 ↗</a>
   
   </div>
   <div class="next"><a href="../print-size/">Also try Print size &amp; PPI →</a>
