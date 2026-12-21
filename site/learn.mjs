@@ -52,7 +52,7 @@ export function learn({page,put,s}){
  <div class="experiment"><label for="weights">Parameters in billions <output id="billions">8</output></label>
  <input id="weights" type="range" value="8" min="1" max="70" step="1"><label for="depth">Bits per weight</label>
  <select id="depth"><option>16</option><option>8</option><option selected>4</option></select><p class="memory" id="memory" role="status"></p>
- <p>Ideal weight size in decimal GB. Allow extra room for the cache, file format and app. A smaller file can still exceed available memory.</p><a href="../local-lab/${s}">Start with a small local model →</a></div></section>
+ <p>Ideal weight size in decimal GB. Allow extra room for the cache, file format and app. A smaller file can still exceed available memory.</p><a href="../first-chat/${s}">Run your first chat without code →</a></div></section>
  <section class="split"><div><small>06 / Frontier models</small><h2>Which models lead?</h2><p>Here’s one independent snapshot from 18 December 2026. The Artificial Analysis Intelligence Index v5.1 combines nine evaluations. The scores are index points. Settings in brackets matter.</p>
  <p>A one-point gap on this list might mean little for your project. Take a few real tasks, remove private information and compare the results, response times and cost.</p><a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1">Method and dated results ↗</a></div>
  <div class="experiment rank"><small>Index v5.1 / Launch snapshot</small>${rankings.map(([model,lab,mode,score])=>`<p><span><strong>${model}</strong> <small>(${mode})</small><br>${lab}</span><b>${score}</b></p>`).join('')}</div></section>

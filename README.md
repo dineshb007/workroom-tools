@@ -12,6 +12,7 @@
 | --- | --- |
 | My subtitles start one second early. By the end it’s three. | [Correct gradual drift with two lines](https://dineshb007.github.io/workroom-tools/subtitle-sync/) |
 | I have 14 booklet pages. Where do the blanks go? | [Turn the pages and save a numbered fold test](https://dineshb007.github.io/workroom-tools/library/booklet-page-pairs/) |
+| I want to try a local AI model without code. | [Check a fictional booking reference in your first chat](https://dineshb007.github.io/workroom-tools/first-chat/) |
 | I’m new to AI. How does a sentence become tokens? | [Play through five steps](https://dineshb007.github.io/workroom-tools/learn/) |
 | My local AI gave a valid reply. Did it choose the right team? | [Run the same 12 requests in two orders](https://dineshb007.github.io/workroom-tools/local-lab/) |
 | Which CSV line is broken after a quoted line break? | [Find the line and data row](https://dineshb007.github.io/workroom-tools/csv-locator/) |

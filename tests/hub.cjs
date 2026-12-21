@@ -30,7 +30,7 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
   };
   for(const width of [1280,390,320]){
    await p.setViewportSize({width,height:width>600?900:830});
-   for(const slug of ['','skills','learn','problems','local-lab','csv-notes','matrix-notes','research','json-study']){
+   for(const slug of ['','skills','learn','problems','first-chat','local-lab','csv-notes','matrix-notes','research','json-study']){
     await go(slug,slug==='learn'?'?t=11':'');await layout(slug);
     if(width!==320)await capture(slug||'home');
     if(!slug||slug==='skills'){
@@ -66,6 +66,19 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
      assert.equal(await p.locator('#tile-grid .done').count(),0);
      await p.selectOption('#depth','16');assert.match(await p.innerText('#memory'),/16 GB/);
      await p.click('[data-quiz="1"]');assert.match(await p.innerText('#quiz-reply'),/Exactly/);
+    }
+    if(slug==='first-chat'){
+     await p.click('[data-answer="42"]');assert.match(await p.innerText('#answer-note'),/zeros are missing/);
+     await p.click('[data-answer="0042"]');assert.match(await p.innerText('#answer-note'),/Exact match/);
+     for(const [value,reply] of [[' 0042 ','Exact match'],['','Enter the fictional'],['Code 0042','extra text'],['<img src=x>','Different reply']]){
+      await p.fill('#answer',value);await p.click('#answer-check [type=submit]');assert((await p.innerText('#answer-note')).includes(reply));
+     }
+     assert.equal(await p.locator('#answer-note img').count(),0);
+     await p.click('#answer-check [type=reset]');assert.equal(await p.inputValue('#answer'),'');
+     for(const control of await p.locator('.systems summary').all())await control.click();
+     await layout(slug+' open');await p.click('#copy-question');
+     await p.waitForFunction(()=>document.getElementById('copy-note').textContent.startsWith('Prompt '));
+     await p.click('#copy-model');await p.waitForFunction(()=>document.getElementById('model-note').textContent.startsWith('Model name '));
     }
     if(slug==='local-lab'){
      assert.match(await p.textContent('#lab-summary'),/4\/12.*0\/12/);

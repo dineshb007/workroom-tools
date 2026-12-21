@@ -1,0 +1,59 @@
+.starter{max-width:1140px;margin:0 auto;font-size:clamp(17px,1.45vw,20px);letter-spacing:-.013em}
+.starter p{line-height:1.5;margin:.8em 0 1em}
+.starter h1,.starter h2{line-height:.99;letter-spacing:-.067em;text-wrap:balance}
+.starter h1{font-size:clamp(54px,7.6vw,106px);margin:16px 0}
+.starter h1 span{color:var(--orange)}
+.starter h2{font-size:clamp(36px,4.7vw,62px);margin:16px 0}
+.starter h3{font-size:1.16em;line-height:1.14;letter-spacing:-.03em;margin:0}
+.starter small,.ticket span{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+.first-head,.test,.start-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);padding:clamp(30px,4.8vw,72px) 0}
+.first-head{grid-template-columns:1.55fr 1fr;align-items:center}
+.first-head p{font-size:1.14em;max-width:36em}
+.starter .actions{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.starter .solid,.starter .outline{font-size:17px}
+.ticket{background:var(--orange);transform:rotate(6deg);border:2px solid;border-radius:20px;display:flex;align-items:stretch;box-shadow:5px 6px currentColor;justify-self:center;width:min(96%,370px);container-type:inline-size}
+.ticket div{width:78%;border-right:2px dashed;padding:6%;display:grid;gap:.5em}
+.ticket span{font-size:4cqi}.ticket strong{font-size:29cqi;line-height:1;letter-spacing:-.068em}
+.ticket i{align-self:stretch;background:repeating-linear-gradient(0deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 11px,transparent 11px 13px);width:10%;margin:7% 0 7% 6%}
+.test{padding:clamp(20px,4.4vw,55px);background:#e5dbff;border:var(--line);border-radius:24px;gap:4%}
+.test blockquote{margin:1.25em 0;padding-left:16px;border-left:3px solid;font-size:1.09em;font-weight:600;line-height:1.3}
+.test button.outline{background:white}
+#copy-note,#model-note{display:block;margin:8px 0;font-size:16px}
+#answer-check{background:white;padding:clamp(17px,2.8vw,36px);align-self:center;border-radius:18px}
+#answer-check label{font-weight:600}
+#answer-check textarea{width:100%;min-height:80px;display:block;margin:12px 0;padding:12px;line-height:1.35;font:500 18px/1.5 ui-monospace,monospace;resize:vertical;max-width:100%}
+.examples{display:flex;align-items:center;gap:10px;margin:8px 0 22px;font-size:16px}
+.examples button{font:600 16px ui-monospace,monospace;border:var(--line);border-radius:10px;min-height:39px;padding:5px 12px}
+.examples button:hover,.test button.outline:hover{background:#ffdf97}
+.clear{text-decoration:underline;font-size:16px;padding:6px}
+#answer-note{border-radius:10px;padding:14px;font-size:16px;margin:20px 0 0;background:#f0eee8}
+#answer-note[data-pass=false]{background:#ffe4bd}
+#answer-note[data-pass=true]{background:#d9edc1}
+.start-grid{grid-template-columns:minmax(0,4fr) minmax(0,5fr);border-bottom:var(--line)}
+.steps{padding:0;margin:0;counter-reset:steps;list-style:none}
+.steps li{counter-increment:steps;position:relative;padding:2px 0 0 50px}
+.steps li:before{position:absolute;left:0;top:0;content:counter(steps);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;color:var(--paper);background:var(--ink);font-weight:600}
+.steps li+li{margin-top:32px}.steps code{font-size:.88em;overflow-wrap:anywhere}
+.steps p,.systems p{font-size:.94em;margin:.5em 0 0}
+.systems h3{margin:0 0 1.25em}
+.systems details{border-top:1px solid;padding:15px 0}
+.systems summary{cursor:pointer;font-weight:600}
+.help-first .systems a{display:inline-block;margin-top:1em}
+.help-first{border-bottom:0}
+#copy-model{margin-top:10px;border:1px solid;border-radius:24px;font-size:16px;padding:8px 16px;background:white}
+#copy-model:hover{background:#ffdf97}
+.starter .byline{font-size:15px;margin:1.75rem 0}
+@media(max-width:880px){
+ .first-head,.test,.start-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+ .ticket{grid-row:1;width:132px;justify-self:start;margin-left:4px;border-radius:10px;box-shadow:2px 3px}
+ .ticket div{gap:2px}.ticket span{font-size:7px}
+ .starter .next{display:grid;grid-template-columns:1fr}
+}
+@media(max-width:460px){
+ .test{padding:20px 14px}#answer-check{padding:16px}
+ .starter h1{font-size:clamp(43px,12vw,55px)}
+ .starter .solid,.starter .outline{font-size:16px;padding:11px 17px}
+ .starter .actions{gap:12px}
+ .steps li{padding-left:38px}.steps li:before{height:28px;width:28px;font-size:15px}
+}
+@media print{.starter .actions,.starter button,.examples,.ticket{display:none}.test,.first-head,.start-grid{display:block}.steps li{break-inside:avoid}}
