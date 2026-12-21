@@ -105,6 +105,8 @@ Every tool accepts `--sample`, `--input-example` and `--stdin`. To customise the
 
 ## Inspect the evidence
 
+[Two votes for the wrong team](https://dineshb007.github.io/workroom-tools/team-order/) compares 512 replies from two small local models. Change the question, inspect the original answers and try the simple guest form. [Repeat the test](templates/local-lab.md) on your own computer.
+
 [Pixel Zeus Universe](https://dineshb007.github.io/workroom-tools/pixel-animation/) plays the same story at 10 and 30 frames a second. Choose **The strike**, step back to 4.100 seconds and advance once at each rate. The light bulb starts growing at 4.115. The first frame after that cue lands at 4.200 or about 4.133 seconds, depending on the rate. This is a calculation from the animation clock. Screen refresh and performance can change the timing you actually see.
 
 The [example code](site/motion/) is included in the source download. Use the player offline to try it with a class or a design team. The MIT licence covers the code. The Pixel Zeus name, logo and illustrations are shown for this demonstration and remain separate from the code licence.

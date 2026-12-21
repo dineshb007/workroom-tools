@@ -38,3 +38,9 @@ python3 scripts/check.py --model smollm2:135m-instruct-q4_K_M --test
 For a requested saved report, add `--save` with a new JSON path. Keep real customer messages out of the trial.
 
 Report valid replies out of 24 and the first-order, reversed-order and both-correct counts out of 12. Report changed answers separately. Check the affected pairs for missing replies before attributing changes to order. Treat any failures as examples for review. This small exercise cannot establish reliability on other tasks.
+
+## Compare the prompt and allowed answer order
+
+For a deeper study requested by the user, tell them it will send **256 invented requests per local model**. Check that the model is local and supports structured outputs. Run `python3 scripts/study.py --run --model MODEL_TAG --save my-study.json` with their installed tag and a new output path. The short test and this study use different formats.
+
+Open the [order study](https://dineshb007.github.io/workroom-tools/team-order/) and choose the study file. Report disagreements, invalid replies and mistaken handoffs separately. A low error count can simply mean the model handed off very little. Never forward a real guest request using these example rules.

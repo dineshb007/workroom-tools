@@ -30,7 +30,7 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
   };
   for(const width of [1280,390,320]){
    await p.setViewportSize({width,height:width>600?900:830});
-   for(const slug of ['','skills','learn','problems','first-chat','srt-precision','pixel-animation','local-lab','csv-notes','matrix-notes','research','json-study']){
+   for(const slug of ['','skills','learn','problems','first-chat','srt-precision','pixel-animation','team-order','local-lab','csv-notes','matrix-notes','research','json-study']){
     await go(slug,slug==='learn'?'?t=11':'');await layout(slug);
     if(width!==320)await capture(slug||'home');
     if(slug==='pixel-animation'){
@@ -111,6 +111,20 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
      await layout(slug+' open');await p.click('#copy-question');
      await p.waitForFunction(()=>document.getElementById('copy-note').textContent.startsWith('Prompt '));
      await p.click('#copy-model');await p.waitForFunction(()=>document.getElementById('model-note').textContent.startsWith('Model name '));
+    }
+    if(slug==='team-order'){
+     assert.equal(await p.innerText('#one'),'Maintenance');
+     assert.equal(await p.innerText('#two'),'Maintenance');
+     assert.match(await p.innerText('#votes-summary'),/19 changed.*1 of 20.*1 went/);
+     await p.selectOption('#order-model','1');
+     assert.match(await p.innerText('#votes-summary'),/20 changed.*0 of 20/);
+     await p.check('.guest input[value=Bookings]');
+     assert.match(await p.innerText('#destination'),/Bookings/);
+     await p.check('.guest input[value=Maintenance]');
+     assert.match(await p.innerText('#destination'),/front desk/);
+     await p.setInputFiles('#own-run',path.resolve(__dirname,'../docs/team-smollm2.json'));
+     await p.waitForFunction(()=>document.querySelector('#own-compare').textContent.includes('9 changed'));
+     assert.equal(await p.inputValue('#order-model'),'2');
     }
     if(slug==='local-lab'){
      assert.match(await p.textContent('#lab-summary'),/4\/12.*0\/12/);

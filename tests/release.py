@@ -128,6 +128,14 @@ if __name__=='__main__':
         slots={n.split('/')[0] for n in z.namelist() if n.endswith('/SKILL.md')}
         assert slots=={d.name for d in Path('ship/skills').iterdir()}
     with tempfile.TemporaryDirectory() as temp:
+        with ZipFile(downloads/'local-lab.zip') as bundle:
+            bundle.extractall(temp)
+        trial=Path(temp)/'local-lab'
+        for name in ['team-smollm2.json','team-qwen.json','hotel-test.json']:
+            assert (trial/name).read_bytes()==(public/name).read_bytes()
+        for name in ['check.py','study.py','second_set.py']:
+            assert (trial/name).read_bytes()==(Path('ship/skills/check-local-ai/scripts')/name).read_bytes()
+        run(['python3','-B','tests/hotel_study.py',str(trial)])
         with ZipFile(downloads/'templates.zip') as templates:
             templates.extractall(temp)
         work=Path(temp)/'templates'

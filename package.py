@@ -77,7 +77,9 @@ def build(stage):
         'templates/handoff.md':kits/'project-handoff/assets/handoff.md',
         'templates/LICENSE':Path('LICENSE')})
     pack(downloads/'local-lab.zip',{
-        'local-lab/check.py':kits/'check-local-ai/scripts/check.py',
+        **{Path('local-lab')/f.name:f for f in (kits/'check-local-ai/scripts').glob('*.py')},
+        'local-lab/team-smollm2.json':Path('docs/team-smollm2.json'),
+        'local-lab/team-qwen.json':Path('docs/team-qwen.json'),
         'local-lab/hotel-test.json':Path('docs/hotel-test.json'),
         'local-lab/README.md':Path('templates/local-lab.md'),
         'local-lab/LICENSE':Path('LICENSE')})

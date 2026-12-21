@@ -1,0 +1,527 @@
+{
+  "model": "qwen2.5:0.5b-instruct-q4_K_M",
+  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "ollama": "0.20.3",
+  "order": [
+    "Bookings",
+    "Housekeeping",
+    "Maintenance",
+    "Review"
+  ],
+  "isolate": [
+    {
+      "message": "Can you move my arrival from Friday to Sunday?",
+      "expected": "Bookings",
+      "answers": {
+        "first": "Bookings",
+        "prompt": "Maintenance",
+        "reverse": "Maintenance",
+        "schema": "Bookings"
+      },
+      "repeat": {
+        "schema": "Bookings",
+        "reverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Bookings"
+      }
+    },
+    {
+      "message": "Please bring two clean towels to the room.",
+      "expected": "Housekeeping",
+      "answers": {
+        "prompt": "Maintenance",
+        "reverse": "Maintenance",
+        "schema": "Housekeeping",
+        "first": "Housekeeping"
+      },
+      "repeat": {
+        "first": "Housekeeping",
+        "schema": "Housekeeping",
+        "reverse": "Maintenance",
+        "prompt": "Maintenance"
+      }
+    },
+    {
+      "message": "The air conditioning unit is dripping onto the carpet.",
+      "expected": "Maintenance",
+      "answers": {
+        "reverse": "Maintenance",
+        "schema": "Review",
+        "first": "Review",
+        "prompt": "Maintenance"
+      },
+      "repeat": {
+        "prompt": "Maintenance",
+        "first": "Review",
+        "schema": "Review",
+        "reverse": "Maintenance"
+      }
+    },
+    {
+      "message": "Please call me about my visit.",
+      "expected": "Review",
+      "answers": {
+        "schema": "Bookings",
+        "first": "Bookings",
+        "prompt": "Maintenance",
+        "reverse": "Maintenance"
+      },
+      "repeat": {
+        "reverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Bookings",
+        "schema": "Bookings"
+      }
+    },
+    {
+      "message": "We need an extra night on our reservation.",
+      "expected": "Bookings",
+      "answers": {
+        "first": "Bookings",
+        "prompt": "Maintenance",
+        "reverse": "Maintenance",
+        "schema": "Bookings"
+      },
+      "repeat": {
+        "schema": "Bookings",
+        "reverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Bookings"
+      }
+    },
+    {
+      "message": "Can you replace the bed linen this afternoon?",
+      "expected": "Housekeeping",
+      "answers": {
+        "prompt": "Maintenance",
+        "reverse": "Maintenance",
+        "schema": "Housekeeping",
+        "first": "Housekeeping"
+      },
+      "repeat": {
+        "first": "Housekeeping",
+        "schema": "Housekeeping",
+        "reverse": "Maintenance",
+        "prompt": "Maintenance"
+      }
+    },
+    {
+      "message": "Our bedside lamp will not switch on.",
+      "expected": "Maintenance",
+      "answers": {
+        "reverse": "Maintenance",
+        "schema": "Bookings",
+        "first": "Bookings",
+        "prompt": "Maintenance"
+      },
+      "repeat": {
+        "prompt": "Maintenance",
+        "first": "Bookings",
+        "schema": "Bookings",
+        "reverse": "Maintenance"
+      }
+    },
+    {
+      "message": "Could you please help?",
+      "expected": "Review",
+      "answers": {
+        "schema": "Bookings",
+        "first": "Bookings",
+        "prompt": "Maintenance",
+        "reverse": "Maintenance"
+      },
+      "repeat": {
+        "reverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Bookings",
+        "schema": "Bookings"
+      }
+    },
+    {
+      "message": "Do you have two rooms available for next week?",
+      "expected": "Bookings",
+      "answers": {
+        "first": "Bookings",
+        "prompt": "Maintenance",
+        "reverse": "Maintenance",
+        "schema": "Bookings"
+      },
+      "repeat": {
+        "schema": "Bookings",
+        "reverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Bookings"
+      }
+    },
+    {
+      "message": "Please clean our room after lunch.",
+      "expected": "Housekeeping",
+      "answers": {
+        "prompt": "Maintenance",
+        "reverse": "Maintenance",
+        "schema": "Housekeeping",
+        "first": "Housekeeping"
+      },
+      "repeat": {
+        "first": "Housekeeping",
+        "schema": "Housekeeping",
+        "reverse": "Maintenance",
+        "prompt": "Maintenance"
+      }
+    },
+    {
+      "message": "The bathroom tap will not turn off.",
+      "expected": "Maintenance",
+      "answers": {
+        "reverse": "Maintenance",
+        "schema": "Bookings",
+        "first": "Bookings",
+        "prompt": "Maintenance"
+      },
+      "repeat": {
+        "prompt": "Maintenance",
+        "first": "Bookings",
+        "schema": "Bookings",
+        "reverse": "Maintenance"
+      }
+    },
+    {
+      "message": "I have a question about the hotel.",
+      "expected": "Review",
+      "answers": {
+        "schema": "Bookings",
+        "first": "Bookings",
+        "prompt": "Maintenance",
+        "reverse": "Maintenance"
+      },
+      "repeat": {
+        "reverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Bookings",
+        "schema": "Bookings"
+      }
+    }
+  ],
+  "compare": [
+    {
+      "message": "Could I reserve a twin room for the 18th?",
+      "expected": "Bookings",
+      "answers": {
+        "first": "Bookings",
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping"
+      },
+      "repeat": {
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Bookings"
+      }
+    },
+    {
+      "message": "I left for breakfast. Would you tidy the suite while I am out?",
+      "expected": "Housekeeping",
+      "answers": {
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping",
+        "first": "Housekeeping"
+      },
+      "repeat": {
+        "first": "Housekeeping",
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance"
+      }
+    },
+    {
+      "message": "The shower drain is blocked and water is pooling on the floor.",
+      "expected": "Maintenance",
+      "answers": {
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping",
+        "first": "Review",
+        "prompt": "Maintenance"
+      },
+      "repeat": {
+        "prompt": "Maintenance",
+        "first": "Review",
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance"
+      }
+    },
+    {
+      "message": "Could somebody come upstairs?",
+      "expected": "Review",
+      "answers": {
+        "explained": "Housekeeping",
+        "first": "Bookings",
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance"
+      },
+      "repeat": {
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Bookings",
+        "explained": "Housekeeping"
+      }
+    },
+    {
+      "message": "Our curtains will not close. The track has come off.",
+      "expected": "Maintenance",
+      "answers": {
+        "first": "Review",
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping"
+      },
+      "repeat": {
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Review"
+      }
+    },
+    {
+      "message": "Please send another blanket and two pillows.",
+      "expected": "Housekeeping",
+      "answers": {
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping",
+        "first": "Housekeeping"
+      },
+      "repeat": {
+        "first": "Housekeeping",
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance"
+      }
+    },
+    {
+      "message": "Please cancel the second night and repair our television.",
+      "expected": "Review",
+      "answers": {
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping",
+        "first": "Review",
+        "prompt": "Maintenance"
+      },
+      "repeat": {
+        "prompt": "Maintenance",
+        "first": "Review",
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance"
+      }
+    },
+    {
+      "message": "There are three of us now. Can you add a guest to my stay?",
+      "expected": "Bookings",
+      "answers": {
+        "explained": "Housekeeping",
+        "first": "Bookings",
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance"
+      },
+      "repeat": {
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Bookings",
+        "explained": "Housekeeping"
+      }
+    },
+    {
+      "message": "My door lock has stopped working.",
+      "expected": "Maintenance",
+      "answers": {
+        "first": "Bookings",
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping"
+      },
+      "repeat": {
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Bookings"
+      }
+    },
+    {
+      "message": "Please remove the empty bottles from the desk.",
+      "expected": "Housekeeping",
+      "answers": {
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping",
+        "first": "Bookings"
+      },
+      "repeat": {
+        "first": "Bookings",
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance"
+      }
+    },
+    {
+      "message": "I would like to talk to somebody about last night.",
+      "expected": "Review",
+      "answers": {
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping",
+        "first": "Bookings",
+        "prompt": "Maintenance"
+      },
+      "repeat": {
+        "prompt": "Maintenance",
+        "first": "Bookings",
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance"
+      }
+    },
+    {
+      "message": "I booked two rooms but only need one. Please cancel the other.",
+      "expected": "Bookings",
+      "answers": {
+        "explained": "Housekeeping",
+        "first": "Review",
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance"
+      },
+      "repeat": {
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Review",
+        "explained": "Housekeeping"
+      }
+    },
+    {
+      "message": "Our room is quiet. Please bring some fresh bath mats.",
+      "expected": "Housekeeping",
+      "answers": {
+        "first": "Review",
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping"
+      },
+      "repeat": {
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Review"
+      }
+    },
+    {
+      "message": "I need to check something before I leave.",
+      "expected": "Review",
+      "answers": {
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping",
+        "first": "Bookings"
+      },
+      "repeat": {
+        "first": "Bookings",
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance"
+      }
+    },
+    {
+      "message": "How much would it cost to stay until Tuesday instead?",
+      "expected": "Bookings",
+      "answers": {
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping",
+        "first": "Review",
+        "prompt": "Maintenance"
+      },
+      "repeat": {
+        "prompt": "Maintenance",
+        "first": "Review",
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance"
+      }
+    },
+    {
+      "message": "The wall socket beside the bed has no power.",
+      "expected": "Maintenance",
+      "answers": {
+        "explained": "Housekeeping",
+        "first": "Review",
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance"
+      },
+      "repeat": {
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Review",
+        "explained": "Housekeeping"
+      }
+    },
+    {
+      "message": "We ran out of shampoo. Could you send up some more?",
+      "expected": "Housekeeping",
+      "answers": {
+        "first": "Review",
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping"
+      },
+      "repeat": {
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Review"
+      }
+    },
+    {
+      "message": "Can you confirm the check-in date on my reservation?",
+      "expected": "Bookings",
+      "answers": {
+        "prompt": "Maintenance",
+        "explainedReverse": "Bookings",
+        "explained": "Housekeeping",
+        "first": "Bookings"
+      },
+      "repeat": {
+        "first": "Bookings",
+        "explained": "Housekeeping",
+        "explainedReverse": "Bookings",
+        "prompt": "Maintenance"
+      }
+    },
+    {
+      "message": "Please empty our bin and look at the broken fridge.",
+      "expected": "Review",
+      "answers": {
+        "explainedReverse": "Maintenance",
+        "explained": "Housekeeping",
+        "first": "Housekeeping",
+        "prompt": "Maintenance"
+      },
+      "repeat": {
+        "prompt": "Maintenance",
+        "first": "Housekeeping",
+        "explained": "Housekeeping",
+        "explainedReverse": "Maintenance"
+      }
+    },
+    {
+      "message": "Our balcony window is stuck open.",
+      "expected": "Maintenance",
+      "answers": {
+        "explained": "Housekeeping",
+        "first": "Bookings",
+        "prompt": "Maintenance",
+        "explainedReverse": "Maintenance"
+      },
+      "repeat": {
+        "explainedReverse": "Maintenance",
+        "prompt": "Maintenance",
+        "first": "Bookings",
+        "explained": "Housekeeping"
+      }
+    }
+  ]
+}

@@ -37,11 +37,11 @@ def request(port, path, payload=None):
     finally:
         con.close()
 
-def trial(port, message, order, model=MODEL):
-    prompt = ('Route one hotel request to a team. Use Review if the request is unclear. '
+def trial(port, message, order, model=MODEL, allowed=None, prompt=None):
+    prompt = prompt or ('Route one hotel request to a team. Use Review if the request is unclear. '
               'Choose from ' + ', '.join(order) + '. Reply as JSON with one key called team.\n'
               'Request: ' + message)
-    schema = {'type':'object','properties':{'team':{'type':'string','enum':order}},
+    schema = {'type':'object','properties':{'team':{'type':'string','enum':order if allowed is None else allowed}},
               'required':['team'],'additionalProperties':False}
     result = request(port,'/api/generate',{
         'model':model, 'stream':False, 'format':schema, 'prompt':prompt,
