@@ -11,6 +11,7 @@
 | What are you trying to do? | Try this |
 | --- | --- |
 | Why does the same animation feel different at 10 and 30 fps? | [Play Pixel Zeus Universe frame by frame](https://dineshb007.github.io/workroom-tools/pixel-animation/) |
+| Why does an English room number move in Arabic subtitles? | [Compare the same line in three formats](https://dineshb007.github.io/workroom-tools/caption-order/) |
 | My subtitles start one second early. By the end it’s three. | [Correct gradual drift with two lines](https://dineshb007.github.io/workroom-tools/subtitle-sync/) |
 | I have 14 booklet pages. Where do the blanks go? | [Turn the pages and save a numbered fold test](https://dineshb007.github.io/workroom-tools/library/booklet-page-pairs/) |
 | I want to try a local AI model without code. | [Check a fictional booking reference in your first chat](https://dineshb007.github.io/workroom-tools/first-chat/) |
@@ -99,6 +100,12 @@ To check your own **running** model, replace the tag and planned total in `pytho
 A missing row is ambiguous. Some channels remove cancelled stays or assign different IDs. A blocked night can also mean preparation time. [How Airbnb describes calendar blocks](https://www.airbnb.com/help/article/99).
 
 The [booking skill](https://dineshb007.github.io/workroom-tools/downloads/booking-overlap.zip) includes a fictional pair in `assets/cancellation.json`. From the extracted skill folder run `node scripts/run.mjs --stdin < assets/cancellation.json`. Expect one status check, zero overlaps and zero turnovers. From the source repository run `node --test tests/core.test.mjs` to check 512 combinations of dates, statuses and event IDs.
+
+## Test an Arabic caption
+
+Watch the label B-204 and the full stop. The [12-second comparison](https://dineshb007.github.io/workroom-tools/caption-order/) plays the same words as plain text, with a starting direction mark and inside a pair of marks. Use one sample line in your own editor. Keep the original file.
+
+[Download the files and rendered frames](https://dineshb007.github.io/workroom-tools/downloads/caption-order.zip) · [Repeat the test](docs/caption-order/) · [Try the bilingual studio demo](https://pixelzeus.com/branding-and-film/#night-desk)
 
 ## Spot a subtitle overlap
 

@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 BASE = Path(__file__).resolve().parent
 os.chdir(BASE)
 ALLOWED = {'.json', '.md', '.html', '.css', '.mjs', '.js', '.cjs', '.py', '.csv',
-           '.ics', '.srt', '.txt', '.png', '.webp', '.pdf', '.svg', '.xml', '.zip', '.yml', '.yaml', '.scad'}
+           '.ics', '.srt', '.txt', '.png', '.webp', '.pdf', '.svg', '.xml', '.zip', '.yml', '.yaml', '.scad', '.c'}
 SOURCES = ['.gitignore', '.gitattributes', 'LICENSE', 'CONTRIBUTING.md', 'README.md',
            'build.mjs', 'cli.mjs', 'package.py', 'package.json',
            'docs', 'examples', 'lib', 'library', 'site', 'tests', 'skills', 'templates']
@@ -88,6 +88,15 @@ def build(stage):
     pack(downloads/'svg-path-study.zip',{**group(Path('docs/svg-path'),'svg-path-study'),
                                         'svg-path-study/svg-path.mjs':Path('lib/svg-path.mjs'),
                                         'svg-path-study/LICENSE':Path('LICENSE')})
+    caption = Path('docs/caption-order')
+    samples = stage/'caption-examples'
+    subprocess.run(['node', caption/'samples.mjs', samples], check=True)
+    pack(downloads/'caption-order.zip', {
+        **group(caption, 'caption-order'),
+        **{'caption-order/samples/'+name: samples/name for name in
+           ('room-label.vtt', 'room-label.srt', 'room-label.ass', 'line-breaks.ass')},
+        'caption-order/LICENSE': Path('LICENSE')
+    })
     # Tool pages in the offline copy also provide individual skill and study downloads.
     for f in downloads.glob('*.zip'):
         if f.name == 'workroom-source.zip':

@@ -1,0 +1,10 @@
+available_width,automatic,hard_break,paired_per_line,auto_equals_hard,auto_equals_paired
+280,left,right,left,false,true
+320,left,right,left,false,true
+360,left,right,left,false,true
+400,left,right,left,false,true
+440,left,right,left,false,true
+480,left,right,left,false,true
+520,check frame,right,left,false,false
+560,check frame,right,left,false,false
+600,check frame,right,left,false,false

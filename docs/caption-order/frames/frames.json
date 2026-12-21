@@ -1,0 +1,86 @@
+[
+  {
+    "name": "ass1",
+    "left": 409,
+    "top": 335,
+    "width": 461,
+    "height": 57
+  },
+  {
+    "name": "ass2",
+    "left": 409,
+    "top": 335,
+    "width": 461,
+    "height": 57
+  },
+  {
+    "name": "ass3",
+    "left": 410,
+    "top": 335,
+    "width": 462,
+    "height": 57
+  },
+  {
+    "name": "wrap1",
+    "left": 511,
+    "top": 303,
+    "width": 260,
+    "height": 121
+  },
+  {
+    "name": "wrap2",
+    "left": 506,
+    "top": 303,
+    "width": 263,
+    "height": 121
+  },
+  {
+    "name": "wrap3",
+    "left": 511,
+    "top": 303,
+    "width": 260,
+    "height": 121
+  },
+  {
+    "name": "web1",
+    "left": 414,
+    "top": 663,
+    "width": 451,
+    "height": 56
+  },
+  {
+    "name": "web2",
+    "left": 415,
+    "top": 663,
+    "width": 452,
+    "height": 56
+  },
+  {
+    "name": "web3",
+    "left": 415,
+    "top": 663,
+    "width": 452,
+    "height": 56
+  },
+  {
+    "name": "vlc1",
+    "left": 458,
+    "top": 643,
+    "width": 364,
+    "height": 47
+  },
+  {
+    "name": "vlc2",
+    "left": 459,
+    "top": 643,
+    "width": 365,
+    "height": 47
+  },
+  {
+    "name": "vlc3",
+    "left": 459,
+    "top": 643,
+    "width": 365,
+    "height": 47
+  }
+]

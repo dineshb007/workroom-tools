@@ -131,6 +131,20 @@ if __name__=='__main__':
             assert z.testzip() is None
             assert len(set(z.namelist()))==len(z.namelist())
             assert all('..' not in Path(n).parts and not n.startswith('/') for n in z.namelist())
+    with ZipFile(downloads/'caption-order.zip') as z:
+        base='caption-order/'
+        for item in Path('docs/caption-order').rglob('*'):
+            if item.is_file() and item.name!='.DS_Store':
+                assert z.read(base+item.relative_to('docs/caption-order').as_posix())==item.read_bytes()
+        for name in ['room-label.srt','room-label.vtt','room-label.ass','line-breaks.ass']:
+            text=z.read(base+'samples/'+name).decode('utf-8')
+            if name.startswith('room-label'):
+                assert text.count('B-204')==3 and text.count(chr(0x200f))==1
+                assert text.count(chr(0x2067))==text.count(chr(0x2069))==1
+            else:
+                assert text.count('\\N')==2
+        assert (Path('ship/offline/Workroom/downloads/caption-order.zip').read_bytes()==
+                (downloads/'caption-order.zip').read_bytes())
     with ZipFile(downloads/'workroom-skills.zip') as z:
         slots={n.split('/')[0] for n in z.namelist() if n.endswith('/SKILL.md')}
         assert slots=={d.name for d in Path('ship/skills').iterdir()}
