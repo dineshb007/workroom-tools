@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Last Ferry · Practise subtitle timing | Creative Dinesh</title>
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/last-ferry/">
+<meta name="description" content="Fix two early subtitles in a short pixel film. Compare the timing, save the SRT and check your edit on your device. No account needed.">
+<meta property="og:url" content="https://dineshb007.github.io/workroom-tools/last-ferry/">
+<meta property="og:title" content="Last Ferry · Practise subtitle timing | Creative Dinesh">
+<meta property="og:description" content="Fix two early subtitles in a short pixel film. Compare the timing, save the SRT and check your edit on your device. No account needed.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/last-ferry.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Ferry — The bow lamp lights up on a pixel ferry crossing the harbour at sunset.">
+<meta property="og:site_name" content="Workroom by Creative Dinesh">
+<meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/last-ferry.png">
+<meta name="twitter:image:alt" content="Last Ferry — The bow lamp lights up on a pixel ferry crossing the harbour at sunset.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="ferry.css">
+</head>
+<body>
+<header><a href="https://creativedinesh.com/" target="_blank" rel="noopener" class="brand"><b aria-hidden="true">CD</b>creative<br>dinesh.</a>
+<a href="../subtitle-sync/?example=section" target="_blank" rel="noopener">Open the SRT tool ↗</a></header>
+<hgroup><h1>Last Ferry<span>.</span></h1><p>Two subtitles come in early. Each line should start when the bow lamp lights up and the bell rings.</p></hgroup>
+<main>
+<section aria-label="Compare subtitle timing">
+<video controls playsinline preload="metadata" poster="crossing.png" src="last-ferry.mp4" aria-label="A small ferry crosses the harbour at sunset. Five notes match five flashes of the lamp. There is no speech." aria-describedby="instruction">Open last-ferry.mp4 in a video player and load one SRT at a time.</video>
+<div class="meta"><span id="state">Before · Cue 3</span><span>46 seconds · 5 cues</span></div>
+<div class="buttons"><button id="before" class="pill active">Play before</button><button class="pill" id="after">Play after</button><button id="full">Full film</button></div>
+<p id="instruction" role="status">Try “Play before”, then “Play after”. Watch the small lamp at the front of the boat. Sound is optional.</p>
+</section>
+<section aria-labelledby="choose">
+<h2 id="choose">Pick a line.</h2>
+<div class="list"><div class="head"><span>Subtitle</span><span>Before</span><span>After</span></div><div id="lines"></div></div>
+<p class="try"><strong>Why just two lines?</strong>The first two and the last are already on time. Shifting the whole film would move three good lines out of sync.</p>
+</section>
+</main>
+<section class="guide" aria-label="Practice files">
+<div><h2>Try the edit.</h2><p>In the SRT tool, choose <strong>Selected cues</strong>. Move cues <strong>3</strong> to <strong>4</strong> two seconds <strong>later</strong>. Save the new SRT. The example is already filled in.</p>
+<div class="links"><a href="../downloads/last-ferry.zip" download>Offline exercise ↓</a><a href="01-before.srt" download="01-before.srt">Original SRT ↓</a><a href="02-after.srt" download="02-after.srt">Fixed SRT ↓</a><a href="last-ferry.mp4" target="_blank" rel="noopener">Open MP4 ↗</a></div></div>
+<div><h2>Did it work?</h2><p>Choose your edited SRT. This checks the five lines on your device. Your file stays here.</p>
+<label class="pick"><input type="file" id="file" accept=".srt,text/plain"><span class="pill">Check my SRT</span></label><p id="answer" role="status"></p></div>
+</section>
+<footer><span>Film by Pixel Zeus · A timing exercise</span><a href="https://pixelzeus.com/" target="_blank" rel="noopener">Pixel Zeus Universe ↗</a><a href="../" target="_blank" rel="noopener">All free tools ↗</a></footer>
+<script src="ferry.js" defer></script>
+</body>
+</html>
