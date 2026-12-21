@@ -97,6 +97,10 @@ def build(stage):
            ('room-label.vtt', 'room-label.srt', 'room-label.ass', 'line-breaks.ass')},
         'caption-order/LICENSE': Path('LICENSE')
     })
+    pack(downloads/'csv-rows.zip', {
+        **group(Path('docs/csv-rows'), 'csv-rows'),
+        'csv-rows/LICENSE': Path('LICENSE')
+    })
     # Tool pages in the offline copy also provide individual skill and study downloads.
     for f in downloads.glob('*.zip'):
         if f.name == 'workroom-source.zip':

@@ -131,6 +131,13 @@ if __name__=='__main__':
             assert z.testzip() is None
             assert len(set(z.namelist()))==len(z.namelist())
             assert all('..' not in Path(n).parts and not n.startswith('/') for n in z.namelist())
+    with ZipFile(downloads/'csv-rows.zip') as z:
+        for item in Path('docs/csv-rows').iterdir():
+            if item.is_file() and item.name!='.DS_Store':
+                assert z.read('csv-rows/'+item.name)==item.read_bytes()
+        assert z.read('csv-rows/LICENSE')==Path('LICENSE').read_bytes()
+        assert (Path('ship/offline/Workroom/downloads/csv-rows.zip').read_bytes()==
+                (downloads/'csv-rows.zip').read_bytes())
     with ZipFile(downloads/'caption-order.zip') as z:
         base='caption-order/'
         for item in Path('docs/caption-order').rglob('*'):

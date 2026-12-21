@@ -1,0 +1,67 @@
+{
+  "inputs": 144,
+  "modes": 13,
+  "scores": [
+    {
+      "file": "reference/papaparse.js",
+      "comparisons": 1872,
+      "passed": 368,
+      "dataChanges": 0,
+      "firstDifference": {
+        "input": "# A comment\n\n2,\"x\"y\",7,9\n3,desk,1",
+        "mode": "chunk",
+        "size": 1,
+        "options": {
+          "delimiter": ",",
+          "newline": "\n",
+          "header": false,
+          "skipEmptyLines": false,
+          "comments": "#"
+        },
+        "expected": [
+          [
+            "InvalidQuotes",
+            1
+          ]
+        ],
+        "actual": [
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "InvalidQuotes",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "file": "patched/papaparse.js",
+      "comparisons": 1872,
+      "passed": 1872,
+      "dataChanges": 0,
+      "firstDifference": null
+    }
+  ]
+}

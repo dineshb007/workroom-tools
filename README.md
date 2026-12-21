@@ -18,6 +18,7 @@
 | I’m new to AI. How does a sentence become tokens? | [Play through five steps](https://dineshb007.github.io/workroom-tools/learn/) |
 | My local AI gave a valid reply. Did it choose the right team? | [Run the same 12 requests in two orders](https://dineshb007.github.io/workroom-tools/local-lab/) |
 | My model says 8K. Why does my chat only have 2K? | [Compare the loaded context with your plan](https://dineshb007.github.io/workroom-tools/first-chat/#context) |
+| Two warnings on the same order. Which row do I fix? | [Try three reading modes](https://dineshb007.github.io/workroom-tools/csv-rows/) · [Download the local helper](https://dineshb007.github.io/workroom-tools/downloads/csv-rows.zip) |
 | Which CSV line is broken after a quoted line break? | [Find the line and data row](https://dineshb007.github.io/workroom-tools/csv-locator/) |
 | My sheet has two invoices and only one payment. | [Review matches and exceptions](https://dineshb007.github.io/workroom-tools/library/payment-match/) |
 
@@ -100,6 +101,10 @@ To check your own **running** model, replace the tag and planned total in `pytho
 A missing row is ambiguous. Some channels remove cancelled stays or assign different IDs. A blocked night can also mean preparation time. [How Airbnb describes calendar blocks](https://www.airbnb.com/help/article/99).
 
 The [booking skill](https://dineshb007.github.io/workroom-tools/downloads/booking-overlap.zip) includes a fictional pair in `assets/cancellation.json`. From the extracted skill folder run `node scripts/run.mjs --stdin < assets/cancellation.json`. Expect one status check, zero overlaps and zero turnovers. From the source repository run `node --test tests/core.test.mjs` to check 512 combinations of dates, statuses and event IDs.
+
+## Match a CSV warning to an imported order
+
+A hotel key is on file line 5 and imported row 2. The [interactive example](https://dineshb007.github.io/workroom-tools/csv-rows/) shows what happens when you remove an empty line or wrap the item above it. The [local helper](docs/csv-rows/) counts the rows that Papa Parse 5.7.2 returns. It works with the released library. The optional patch is a separate experiment with 144 deliberately malformed files.
 
 ## Test an Arabic caption
 

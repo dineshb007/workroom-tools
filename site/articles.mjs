@@ -6,6 +6,7 @@ import {motion} from './motion.mjs';
 import {precision} from './precision.mjs';
 import {firstChat} from './first-chat.mjs';
 import {sail} from './svg-path.mjs';
+import {csvRows} from './csv-rows.mjs';
 import {captionOrder} from './caption-order.mjs';
 const rows=JSON.parse(read('docs/hotel-test.json'));
 const paper=(id,label)=>`<a href="https://arxiv.org/abs/${id}">${label} ↗</a>`;
@@ -65,6 +66,7 @@ function csv(s){
  <p>Workroom starts each count at one. It marks the quote position and the separator before the extra field. It marks the count as tentative because a malformed quote can change how the entire line is read.</p>
  ${table(['Issue','Line','Column','Record','Data row','Field'],[['Unexpected quote',2,5,2,1,2],['Extra field',2,10,2,1,4]])}
  <p><a href="../csv-locator/${s}" class="solid">Find a CSV error →</a></p>
+ <p><a href="../csv-rows/${s}">Try three import modes and download a helper for Papa Parse →</a></p>
  <h2>When one record covers two lines</h2>
  <p>Add a line break inside a correctly quoted field before the problem row. Physical line numbers now move independently from record numbers. This is why subtracting one from every warning cannot work for every file. Blank lines and header settings matter too.</p>
  <p>The scanner reports positions only. It never rewrites ambiguous records. I tested it on quoted line breaks, doubled quotes, three separator types and short rows. See the <a href="${repo}/blob/main/tests/locations.test.mjs">reproduction cases</a> and the original reports <a href="https://github.com/mholt/PapaParse/issues/432">#432</a> and <a href="https://github.com/mholt/PapaParse/issues/929">#929</a>. This is a separate diagnostic, not a change to Papa Parse.</p>
@@ -102,8 +104,9 @@ function matrix(s){
 }
 function research(s){
  const links=JSON.parse(read('site/discussions.json'));
- return `<section class="opening"><small>Creative Dinesh / Research &amp; notes</small><h1>What I tested<span>.</span></h1><p>Nine field notes with examples you can try yourself.</p></section>
+ return `<section class="opening"><small>Creative Dinesh / Research &amp; notes</small><h1>What I tested<span>.</span></h1><p>Ten field notes with examples you can try yourself.</p></section>
  <div class="case-grid">
+ <article><small>Data / 10</small><h3>Which row do I fix?</h3><p>An order moves from line 3 to line 5. Read the same file three ways and find the right item in the import.</p><a href="../csv-rows/${s}">Try the row checker →</a></article>
  <article><small>Film / 09</small><h3>Which side is B-204 on?</h3><p>One Arabic caption, three playback setups. Check a room number and a full stop in 12 seconds.</p><a href="../caption-order/${s}">Compare the frames →</a></article>
  <article><small>Design / 08</small><h3>The sail that moved</h3><p>Closing a gap moved a sail 40 units. See why and check your own SVG path.</p><a href="../svg-path/${s}">Try the drawing →</a></article>
  <article><small>Local AI / 02</small><h3>It works. Is it right?</h3><p>24 valid JSON replies from a small model. Nine routing decisions changed when the labels moved.</p><a href="../local-lab/${s}">Try the experiment →</a></article>
@@ -126,7 +129,7 @@ function research(s){
  ${groups.map(g=>`<details><summary>${h(g.title)} · ${g.sources.length} references</summary><ul>${g.sources.map(v=>`<li><a href="${h(v.url)}">${h(v.label)} ↗</a><br>${h(v.note)}</li>`).join('')}</ul></details>`).join('')}</article>`;
 }
 export function editorial(ctx){
- const {page,put,s}=ctx;learn(ctx);firstChat(ctx);precision(ctx);motion(ctx);teams(ctx);sail(ctx);captionOrder(ctx);
+ const {page,put,s}=ctx;learn(ctx);firstChat(ctx);precision(ctx);motion(ctx);teams(ctx);sail(ctx);captionOrder(ctx);csvRows(ctx);
  put('experiments.js',read('site/experiments.js'));put('hotel-test.json',read('docs/hotel-test.json'));
  page('local-lab','How to run a local model and check its answers','Start with Ollama, read a local test report and compare the same hotel requests in two orders.',lab(s),null,{scripts:['experiments.js']});
  page('csv-notes','Why CSV errors can point to different rows','Reproduce two CSV warnings on one line, check malformed quotes and convert headerless files without losing the first record.',csv(s),null,{scripts:[]});

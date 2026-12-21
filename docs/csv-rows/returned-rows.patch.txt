@@ -1,0 +1,62 @@
+diff --git a/papaparse.js b/papaparse.js
+index 6e8f826..02f5ea9
+--- a/papaparse.js
++++ b/papaparse.js
+@@ -1140,8 +1140,42 @@ License: MIT
+ 			return false;
+ 		}
+ 
++		// The core parser counts records in this batch. Quote errors arrive in input order.
++		function rebaseQuoteErrors()
++		{
++			var header = needsHeaderRow() ? 1 : 0;
++			var scanned = 0, skipped = 0;
++
++			_results.errors = _results.errors.filter(function(error) {
++				if (error.type !== 'Quotes')
++					return true;
++
++				var row = error.row;
++				// A partial record is parsed again with the next chunk.
++				if (row >= _results.data.length)
++					return false;
++
++				if (_config.skipEmptyLines)
++				{
++					while (scanned < row)
++						if (testEmptyLine(_results.data[scanned++]))
++							skipped++;
++				}
++
++				var index = row - skipped - header;
++				if (index < 0 || (_config.skipEmptyLines && testEmptyLine(_results.data[row])))
++					delete error.row; // A header or discarded line has no data index.
++				else
++					error.row = _rowCounter + index;
++				return true;
++			});
++		}
++
+ 		function processResults()
+ 		{
++			if (_results && _results.errors.length)
++				rebaseQuoteErrors();
++
+ 			if (_results && _delimiterError)
+ 			{
+ 				addError('Delimiter', 'UndetectableDelimiter', 'Unable to auto-detect delimiting character; defaulted to \'' + Papa.DefaultDelimiter + '\'');
+@@ -1216,8 +1250,13 @@ License: MIT
+ 
+ 		function applyHeaderAndDynamicTypingAndTransformation()
+ 		{
+-			if (!_results || (!_config.header && !_config.dynamicTyping && !_config.transform))
++			if (!_results)
++				return _results;
++			if (!_config.header && !_config.dynamicTyping && !_config.transform)
++			{
++				_rowCounter += _results.data.length;
+ 				return _results;
++			}
+ 
+ 			function processRow(rowSource, i)
+ 			{

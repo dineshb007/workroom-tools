@@ -1,0 +1,322 @@
+[
+  {
+    "input": "id,item,qty\n1,\"Tea tray\",1\n2,\"Key\"x\",4,9\n3,Cup,2",
+    "split": false,
+    "blank": false,
+    "line": 3,
+    "modes": {
+      "whole": {
+        "original": [
+          [
+            "InvalidQuotes",
+            2
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ],
+        "proposal": [
+          [
+            "InvalidQuotes",
+            1
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ]
+      },
+      "chunk": {
+        "original": [
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ],
+        "proposal": [
+          [
+            "InvalidQuotes",
+            1
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ]
+      },
+      "step": {
+        "original": [
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ],
+        "proposal": [
+          [
+            "InvalidQuotes",
+            1
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "input": "id,item,qty\n1,\"Tea tray\",1\n\n2,\"Key\"x\",4,9\n3,Cup,2",
+    "split": false,
+    "blank": true,
+    "line": 4,
+    "modes": {
+      "whole": {
+        "original": [
+          [
+            "InvalidQuotes",
+            3
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ],
+        "proposal": [
+          [
+            "InvalidQuotes",
+            1
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ]
+      },
+      "chunk": {
+        "original": [
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ],
+        "proposal": [
+          [
+            "InvalidQuotes",
+            1
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ]
+      },
+      "step": {
+        "original": [
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ],
+        "proposal": [
+          [
+            "InvalidQuotes",
+            1
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "input": "id,item,qty\n1,\"Tea\ntray\",1\n2,\"Key\"x\",4,9\n3,Cup,2",
+    "split": true,
+    "blank": false,
+    "line": 4,
+    "modes": {
+      "whole": {
+        "original": [
+          [
+            "InvalidQuotes",
+            2
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ],
+        "proposal": [
+          [
+            "InvalidQuotes",
+            1
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ]
+      },
+      "chunk": {
+        "original": [
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ],
+        "proposal": [
+          [
+            "InvalidQuotes",
+            1
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ]
+      },
+      "step": {
+        "original": [
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ],
+        "proposal": [
+          [
+            "InvalidQuotes",
+            1
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "input": "id,item,qty\n1,\"Tea\ntray\",1\n\n2,\"Key\"x\",4,9\n3,Cup,2",
+    "split": true,
+    "blank": true,
+    "line": 5,
+    "modes": {
+      "whole": {
+        "original": [
+          [
+            "InvalidQuotes",
+            3
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ],
+        "proposal": [
+          [
+            "InvalidQuotes",
+            1
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ]
+      },
+      "chunk": {
+        "original": [
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ],
+        "proposal": [
+          [
+            "InvalidQuotes",
+            1
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ]
+      },
+      "step": {
+        "original": [
+          [
+            "InvalidQuotes",
+            0
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ],
+        "proposal": [
+          [
+            "InvalidQuotes",
+            1
+          ],
+          [
+            "TooManyFields",
+            1
+          ]
+        ]
+      }
+    }
+  }
+]
