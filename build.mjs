@@ -29,7 +29,7 @@ if(onPages){
 }
 const bundle=['lib/calendar.mjs','lib/locations.mjs','lib/subtitles.mjs','lib/tables.mjs','lib/meeting.mjs','lib/studio.mjs','lib/json.mjs','site/catalog.mjs','site/interface.js']
   .map(p=>load(p).replace(/^export /gm,'')).join('\n');
-write(root+'/workroom.js',"'use strict';\n(()=>{\n"+bundle+'\n})();\n');
+write(root+'/workroom.js',"'use strict';\n(()=>{\n"+bundle+'\n})();\n'+(full?load('site/share.js'):''));
 write(root+'/style.css',load('site/style.css')+tools.map(t=>`.tone-${t.icon}{--color:${t.color}}.page-${t.icon}{--tint:color-mix(in srgb,${t.color} 22%,white)}`).join('\n'));
 write(root+'/mark.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#ff5728"/><path d="M11 16L21 48L32 26L43 48L53 16" stroke="#151513" stroke-width="7" fill="none"/></svg>');
 const pages=[];

@@ -46,6 +46,10 @@ Open **dist/index.html** for the smaller 12-tool edition. Choose **Run example**
 
 For the complete release, run `python3 package.py` with Python 3.10+ and Node.js 20+. It builds `ship/pages/`, `ship/offline/Workroom/` and `ship/skills/`. Only put generated files in `ship/`. Rebuilding replaces that directory. The source is the input. No build step requires a hosted service.
 
+**Copy tool link** gives you the public page address. It leaves out your files, answers and URL parameters. You can use it in the offline edition too.
+
+To build the individual link previews, use Chrome and Playwright Core as in the browser tests below. Set `WORKROOM_CARDS=1` when running `python3 package.py`. This draws a 1200 × 630 PNG for each public page from the built-in examples. The ordinary build uses one directory image and needs no browser. Both builds keep the preview images out of the offline edition.
+
 The calendar example compares two channels for one property. One pair shares a night, the other is a same-day turnover.
 
 | Review | First file | Second file | From | Checkout | Nights |

@@ -109,7 +109,7 @@ export function expand({root,page,suffix:s,web}){
  for(const group of groups){
   css+=`.group-${group.slug}{--tint:color-mix(in srgb,${group.color} 24%,white)}`;
   const visual=group.slug==='design'?read('library/booklet.js'):'';
-  put('library/'+group.slug+'.js',"'use strict';\n(()=>{\n"+wrapped(group)+visual+read('library/interface.js')+'\n})();\n');
+  put('library/'+group.slug+'.js',"'use strict';\n(()=>{\n"+wrapped(group)+visual+read('library/interface.js')+'\n})();\n'+read('site/share.js'));
   group.list.forEach((t,i)=>page(t.path.slice(0,-1),t.title,t.summary,detail(t,group,i,s),t,{scripts:['library/'+group.slug+'.js'],css:t.id==='booklet-page-pairs'?'library/booklet.css':null}));
  }
  put('hub.css',css);

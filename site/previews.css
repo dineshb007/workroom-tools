@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f2;color:#151513;padding:46px 60px;width:1200px;height:630px;font:30px/1.23 "Helvetica Neue",Arial,sans-serif}
+header,.brand,main,aside>div{display:flex;align-items:center}
+header,main,aside>div{justify-content:space-between}
+header{padding-bottom:24px;border-bottom:2px solid;letter-spacing:-.065em;font-weight:800;font-size:40px}
+.brand{font-size:30px;font-weight:800;gap:12px;letter-spacing:-.064em;line-height:.9}
+.brand b{background:#ff5728;padding:.54em .35em;border-radius:13px;letter-spacing:-.08em}
+main{height:465px}
+article{width:637px}
+small{display:block;font:700 20px/1.13 Menlo,monospace;text-transform:uppercase;letter-spacing:.06em}
+h1,p{margin:0}
+h1{margin:25px 0 24px -4px;font-size:89px;line-height:.98;letter-spacing:-.068em;text-wrap:balance}
+p{letter-spacing:-.025em;max-width:616px;text-wrap:pretty}
+aside{width:369px;margin-right:13px;padding:30px;background:var(--tint);border:3px solid #151513;box-shadow:7px 8px #151513;border-radius:31px;transform:rotate(4deg);display:flex;flex-direction:column;height:343px}
+aside>div{border-bottom:2px solid;padding-bottom:19px;margin-bottom:auto}
+svg{display:block;width:68px;height:68px}
+aside strong{display:block;white-space:pre;letter-spacing:-.064em;font-size:100px;line-height:1.02;margin-bottom:12px}
+aside footer{font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+aside.book{background:#ffb9ce}
+.book strong{display:flex;justify-content:center;gap:0;margin:13px 0}
+.book b{display:grid;place-items:center;width:101px;height:116px;font-size:46px;border-radius:8px 0 0 8px;background:#ff5728;border:2px solid #151513}
+.book b+b{border-radius:0 8px 8px 0;border-left:0}
+.book footer{text-align:center}

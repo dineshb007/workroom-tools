@@ -23,6 +23,7 @@ class Audit(HTMLParser):
         self.links = []
         self.ids = set()
         self.canonical = None
+        self.meta = {}
         self.feed(path.read_text())
         self.close()
 
@@ -33,6 +34,8 @@ class Audit(HTMLParser):
             self.ids.add(attrs['id'])
         if attrs.get('rel') == 'canonical':
             self.canonical = attrs['href']
+        if tag == 'meta' and 'content' in attrs:
+            self.meta[attrs.get('property',attrs.get('name'))] = attrs['content']
         for k in ['src','href']:
             if k in attrs and attrs[k]:
                 self.links.append(attrs[k])
@@ -40,6 +43,21 @@ class Audit(HTMLParser):
 
 def check_links(root):
     pages = {p:Audit(p) for p in root.rglob('index.html')}
+    cards = root/'cards'
+    if cards.is_dir():
+        assert root==public
+        seen=set()
+        for page, doc in pages.items():
+            slug=page.parent.name if page.parent!=root else 'home'
+            png=cards/(slug+'.png')
+            raw=png.read_bytes()
+            assert raw[:8]==b'\x89PNG\r\n\x1a\n' and raw[16:24]==(1200).to_bytes(4,'big')+(630).to_bytes(4,'big')
+            seen.add(sha256(raw).digest())
+            assert doc.meta['og:image']==doc.meta['twitter:image']==site+'cards/'+png.name
+            assert doc.meta['og:image:alt']==doc.meta['twitter:image:alt'] and doc.meta['og:image:alt'].strip()
+            assert (doc.meta['og:image:width'],doc.meta['og:image:height'])==('1200','630')
+        assert len(seen)==len(pages)==len(list(cards.iterdir()))
+        print(len(seen),'unique social previews and matching descriptions')
     urls = set()
     n = 0
     for page,doc in pages.items():

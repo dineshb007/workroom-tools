@@ -51,6 +51,8 @@ def build(stage):
         subprocess.run(['node', *args], env=env, check=True)
     kits = stage/'skills'
     online, offline = stage/'pages', stage/'offline'/'Workroom'
+    if os.getenv('WORKROOM_CARDS') == '1':
+        subprocess.run(['node','site/previews.cjs',online.relative_to(BASE)],check=True)
     downloads = online/'downloads'
     for source in sorted(Path('skills').iterdir()):
         if source.is_dir() and (source/'SKILL.md').is_file():

@@ -117,6 +117,21 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
    }
    if(width!==390)for(const t of all){
     await go(t.path.slice(0,-1));
+    if(width===1280){
+     await p.evaluate(()=>{
+      history.replaceState(null,'','?draft=private#check');
+      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:text=>window.testLink=text}});
+     });
+     await p.click('#copy-link');
+     assert.equal(await p.evaluate(()=>window.testLink),'https://dineshb007.github.io/workroom-tools/'+t.path,t.id);
+     assert.match(await p.textContent('#link-status'),/copied/);
+    }
+    if(width===320&&['booking-overlap','booklet-page-pairs'].includes(t.id)){
+     await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:null}));
+     await p.click('#copy-link');
+     assert.equal(await p.inputValue('#link-status input'),'https://dineshb007.github.io/workroom-tools/'+t.path);
+     await layout(t.id+' blocked clipboard');
+    }
     const link=await p.locator('a.fieldbook').getAttribute('href');
     assert.equal(new URL(link,p.url()).href,new URL('workroom-fieldbook.pdf#page='+pageMap[t.id],base).href,t.id);
     if(!t.category){
