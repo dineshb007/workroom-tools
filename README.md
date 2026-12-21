@@ -129,6 +129,8 @@ Watch the label B-204 and the full stop. The [12-second comparison](https://dine
 
 ## Move captions after an edit
 
+[Watch Last Ferry](https://dineshb007.github.io/workroom-tools/last-ferry/) or [get the offline exercise](https://dineshb007.github.io/workroom-tools/downloads/last-ferry.zip). Choose “Look at the lights.” Play the original, then play the fix. The lamp flashes at 24 seconds. Can you make the words arrive with it? The bell is a timing signal. There is no speech. [Film source and test notes](docs/last-ferry/).
+
 [Try the ferry scene](https://dineshb007.github.io/workroom-tools/subtitle-sync/?example=section#after). Two lines come in too early. Move cues 3 and 4 two seconds later. Their starts change from 22 and 28 seconds to 24 and 30. The other three stay put.
 
 1. Load a copy of your SRT. Choose **Selected cues**.

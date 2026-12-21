@@ -295,6 +295,23 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
    }
    console.log('Checked width',width);
   }
+  await p.goto(new URL('last-ferry/index.html',base).href);
+  await p.waitForFunction(()=>document.querySelector('video').readyState>=1);
+  assert.equal(await p.locator('video').evaluate(v=>v.duration),46);
+  assert.equal(await p.locator('.cue').count(),5);
+  for(const [version,target] of [['before',22],['after',24]]){
+   await p.click('#'+version);
+   assert.deepEqual(await p.locator('video').evaluate(v=>{
+    v.pause();
+    const {startTime,endTime}=v.textTracks[0].cues[2];
+    return [startTime,endTime];
+   }),[target,target+2]);
+   const file='last-ferry/0'+(version==='before'?1:2)+'-'+version+'.srt';
+   await p.locator('#file').setInputFiles(path.resolve(__dirname,'../ship/offline/Workroom',file));
+   await p.waitForFunction(s=>document.getElementById('answer').textContent.includes(s),
+      version==='before'?'2 seconds early':'All five lines match');
+  }
+  await layout('last-ferry');
   assert.deepEqual(errors,[]);assert.deepEqual(unwanted,[]);assert.deepEqual(failures,[]);
   console.log('Verified',all.length,'tools including',small.length,'compact examples. No unintended network requests.');
  }finally{await browser.close()}

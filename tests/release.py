@@ -147,6 +147,19 @@ if __name__=='__main__':
             assert z.testzip() is None
             assert len(set(z.namelist()))==len(z.namelist())
             assert all('..' not in Path(n).parts and not n.startswith('/') for n in z.namelist())
+    with ZipFile(downloads/'last-ferry.zip') as z:
+        exercise=public/'last-ferry'
+        local=Path('ship/offline/Workroom/last-ferry')
+        sample=(public/'downloads/subtitle-sync.zip')
+        with ZipFile(sample) as kit:
+            fixture=kit.read('subtitle-sync/assets/section.json')
+        for item in ['01-before.srt','02-after.srt','crossing.png','last-ferry.mp4','ferry.js','ferry.css']:
+            assert z.read('Last-Ferry/'+item)==(exercise/item).read_bytes()==(local/item).read_bytes()
+        assert 'Last-Ferry/START-HERE.txt' in z.namelist()
+        assert b'https://dineshb007.github.io/workroom-tools/subtitle-sync/?example=section' in z.read('Last-Ferry/index.html')
+        assert b'../subtitle-sync/index.html?example=section' in (local/'index.html').read_bytes()
+        assert z.read('Last-Ferry/01-before.srt')==json.loads(fixture)['srt'].encode()
+        assert z.read('Last-Ferry/02-after.srt')==run(['node','cli.mjs','subtitle-sync','--stdin'],fixture)
     with ZipFile(downloads/'csv-rows.zip') as z:
         for item in Path('docs/csv-rows').iterdir():
             if item.is_file() and item.name!='.DS_Store':

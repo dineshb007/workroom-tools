@@ -100,6 +100,11 @@ ${table(['Case',...totals.map(t=>t[0])],detail.map(r=>[r.label,...r.outcomes]))}
 <p><a class="solid" href="../json-extract/${suffix}">Try the extractor →</a></p></article>`;
 if(full)page('json-study','JSON precision in Node.js with 28 test cases','See when a long ID changes by one. Run two checks in Node.js and compare three extraction methods on 28 examples, including duplicate keys and Markdown.',article);
 else page('json-study','When valid JSON changes your data','A reproducible comparison of three JSON extraction methods on 28 synthetic cases, with exact outputs, limitations and fixtures.',article);
-if(full)hub.expand({page,root,suffix,web});
+if(full){
+ hub.expand({page,root,suffix,web});
+ const {film}=await import('./site/ferry.mjs');
+ pages.push(film({root,stage,site,web,sample:tools.find(t=>t.id==='subtitle-sync').sectionExample,
+   standalone:process.argv.includes('--exercise')}));
+}
 write(root+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(p=>'<url><loc>'+p+'</loc></url>').join('\n')+'\n</urlset>\n');
 console.log('Built '+pages.length+' pages in '+root);

@@ -1,0 +1,25 @@
+LAST FERRY
+A 46-second subtitle exercise by Creative Dinesh and Pixel Zeus
+
+1. Unzip the folder and open index.html. Keep the files together.
+2. Pick “Look at the lights.” Play before, then play after.
+3. Watch the lamp at the front of the boat. The bell is optional.
+4. Open 01-before.srt in your editor. Move lines 3 and 4 two seconds later.
+   Save a separate SRT. Choose Check my SRT to see how you did.
+5. Compare your copy with 02-after.srt.
+
+The exercise and checker work offline. The link to the free SRT editor in
+this small pack opens a website. For an offline editor, download the full
+Workroom collection. The film has five chimes and no spoken dialogue.
+
+Use this fictional scene for practice, teaching and software tests.
+Please credit Pixel Zeus and Creative Dinesh when sharing it.
+
+Film and exercise
+https://dineshb007.github.io/workroom-tools/last-ferry/
+
+SRT tool
+https://dineshb007.github.io/workroom-tools/subtitle-sync/?example=section
+
+Full offline collection
+https://dineshb007.github.io/workroom-tools/downloads/workroom-offline.zip

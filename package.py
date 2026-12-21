@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 BASE = Path(__file__).resolve().parent
 os.chdir(BASE)
 ALLOWED = {'.json', '.md', '.html', '.css', '.mjs', '.js', '.cjs', '.py', '.csv',
-           '.ics', '.srt', '.txt', '.png', '.webp', '.pdf', '.svg', '.xml', '.zip', '.yml', '.yaml', '.scad', '.c'}
+           '.ics', '.srt', '.txt', '.png', '.webp', '.pdf', '.svg', '.xml', '.zip', '.yml', '.yaml', '.scad', '.c', '.mp4'}
 SOURCES = ['.gitignore', '.gitattributes', 'LICENSE', 'CONTRIBUTING.md', 'README.md',
            'build.mjs', 'cli.mjs', 'package.py', 'package.json',
            'docs', 'examples', 'lib', 'library', 'site', 'tests', 'skills', 'templates']
@@ -47,7 +47,7 @@ def group(root, prefix=''):
 
 def build(stage):
     env = dict(os.environ, WORKROOM_STAGE=stage.name)
-    for args in [['build.mjs', '--full', '--pages'], ['build.mjs','--full'], ['library/skills.mjs']]:
+    for args in [['build.mjs', '--full', '--pages'], ['build.mjs','--full','--exercise'], ['library/skills.mjs']]:
         subprocess.run(['node', *args], env=env, check=True)
     kits = stage/'skills'
     online, offline = stage/'pages', stage/'offline'/'Workroom'
@@ -101,9 +101,14 @@ def build(stage):
         **group(Path('docs/csv-rows'), 'csv-rows'),
         'csv-rows/LICENSE': Path('LICENSE')
     })
+    pack(downloads/'last-ferry.zip', {
+        **group(stage/'ferry', 'Last-Ferry'),
+        'Last-Ferry/START-HERE.txt': Path('docs/last-ferry/START-HERE.txt'),
+        'Last-Ferry/LICENSE': Path('LICENSE')
+    })
     # Tool pages in the offline copy also provide individual skill and study downloads.
     for f in downloads.glob('*.zip'):
-        if f.name == 'workroom-source.zip':
+        if f.name in {'workroom-source.zip','last-ferry.zip'}:
             continue
         (offline/'downloads').mkdir(exist_ok=True)
         shutil.copyfile(f,offline/'downloads'/f.name)

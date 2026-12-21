@@ -28,6 +28,7 @@ const notes=[
  ['srt-precision','Video / Field note','One millisecond too soon','Two captions look joined in the editor. Why do they overlap in the exported file? Move the marker to see.','subtitles','#cbb7ff','Timing','1 ms','Shared by two captions'],
  ['research','Research','What I tested','Get the examples, repeat the tests and see where the answers went wrong.','edit','#ffb9ce','Notes','10','Field notes'],
  ['csv-rows','Data / CSV imports','Which row do I fix?','One hotel order. Two warnings. See why a row in the import can have a different number in the file.','turn','#ffcf55','File line','5','Imported row 2'],
+ ['last-ferry','Film / Subtitle practice','Last Ferry','Two lines appear before the light comes on. Move them, watch again and check your SRT.','subtitles','#cbb7ff','Move','+2 s','Cues 3 and 4'],
  ['caption-order','Film / Arabic captions','Which side is B-204 on?','A room number and a full stop changed sides. See the frames and check a line in your own player.','subtitles','#ddcfff','One line','12s','Three ways to play it'],
  ['svg-path','Design / SVG','The sail that moved','Close a gap without moving the next shape. Try a sailboat or paste one path from your own drawing.','edit','#90d2e0','Shift','+40','Drawing units'],
  ['team-order','Local AI / Field note','Two votes for the wrong team','A guest asks about a date. Both answers say Maintenance. Would a second vote catch a mistake?','bell','#ffcf94','Test','512','Local replies'],
@@ -88,22 +89,23 @@ const notes=[
     ];
    });
    assert(check.every(Boolean),id+' '+check);
-   const motion=id==='pixel-animation';
-   if(motion){
-    const art=read(path.join(root,slug,'art','olympus-tall.webp')).toString('base64');
-    await page.evaluate(async data=>{
+   const motion=id==='pixel-animation',ferry=id==='last-ferry';
+   if(motion||ferry){
+    const art=read(path.join(root,slug,ferry?'crossing.png':'art/olympus-tall.webp')).toString('base64');
+    await page.evaluate(async ({data,ferry})=>{
      const img=document.createElement('img');
-     img.src='data:image/webp;base64,'+data;
+     img.src='data:image/'+(ferry?'png':'webp')+';base64,'+data;
      img.style.cssText='width:100%;height:100%;object-fit:cover;object-position:center 37%';
+     if(ferry){img.style.objectPosition='60% center';img.style.imageRendering='pixelated'}
      await img.decode();
      const aside=document.querySelector('aside');
      aside.style.cssText='padding:0;overflow:hidden;background:#0d1026';
      aside.replaceChildren(img);
-    },art);
+    },{data:art,ferry});
    }
    const bytes=await page.screenshot({path:path.join(root,picture),type:'png'});
    assert(bytes.readUInt32BE(16)===1200&&bytes.readUInt32BE(20)===630);
-   const alt=title+' — '+(motion?'Zeus holds a gold lightning bolt above a city in the clouds.':book?'Outside covers of a 14-page booklet, 14 on the left and 1 on the right.':badge+'. '+label+' · '+value.replace(/\s+/g,' '));
+   const alt=title+' — '+(ferry?'The bow lamp lights up on a pixel ferry crossing the harbour at sunset.':motion?'Zeus holds a gold lightning bolt above a city in the clouds.':book?'Outside covers of a 14-page booklet, 14 on the left and 1 on the right.':badge+'. '+label+' · '+value.replace(/\s+/g,' '));
    const metadata=[
     ['og:image',home+picture],['og:image:type','image/png'],['og:image:width','1200'],['og:image:height','630'],['og:image:alt',alt],
     ['og:site_name','Workroom by Creative Dinesh'],['twitter:image',home+picture],['twitter:image:alt',alt]
