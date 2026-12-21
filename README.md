@@ -118,6 +118,8 @@ Every tool accepts `--sample`, `--input-example` and `--stdin`. To customise the
 
 ## Inspect the evidence
 
+[The sail that moved](https://dineshb007.github.io/workroom-tools/svg-path/) shows why a harmless-looking SVG edit can move the next shape. Compare the outlines and try your own path. [Four small files and a repeatable OpenSCAD test](docs/svg-path/) show how two imports can have the same area and different widths.
+
 [Two votes for the wrong team](https://dineshb007.github.io/workroom-tools/team-order/) compares 512 replies from two small local models. Change the question, inspect the original answers and try the simple guest form. [Repeat the test](templates/local-lab.md) on your own computer.
 
 [Pixel Zeus Universe](https://dineshb007.github.io/workroom-tools/pixel-animation/) plays the same story at 10 and 30 frames a second. Choose **The strike**, step back to 4.100 seconds and advance once at each rate. The light bulb starts growing at 4.115. The first frame after that cue lands at 4.200 or about 4.133 seconds, depending on the rate. This is a calculation from the animation clock. Screen refresh and performance can change the timing you actually see.

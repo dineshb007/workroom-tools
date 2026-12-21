@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 BASE = Path(__file__).resolve().parent
 os.chdir(BASE)
 ALLOWED = {'.json', '.md', '.html', '.css', '.mjs', '.js', '.cjs', '.py', '.csv',
-           '.ics', '.srt', '.txt', '.png', '.webp', '.pdf', '.svg', '.xml', '.zip', '.yml', '.yaml'}
+           '.ics', '.srt', '.txt', '.png', '.webp', '.pdf', '.svg', '.xml', '.zip', '.yml', '.yaml', '.scad'}
 SOURCES = ['.gitignore', '.gitattributes', 'LICENSE', 'CONTRIBUTING.md', 'README.md',
            'build.mjs', 'cli.mjs', 'package.py', 'package.json',
            'docs', 'examples', 'lib', 'library', 'site', 'tests', 'skills', 'templates']
@@ -85,6 +85,9 @@ def build(stage):
         'local-lab/LICENSE':Path('LICENSE')})
     pack(downloads/'matrix-study.zip',{**group(Path('docs/triangle'),'matrix-study'),
                                     'matrix-study/LICENSE':Path('LICENSE')})
+    pack(downloads/'svg-path-study.zip',{**group(Path('docs/svg-path'),'svg-path-study'),
+                                        'svg-path-study/svg-path.mjs':Path('lib/svg-path.mjs'),
+                                        'svg-path-study/LICENSE':Path('LICENSE')})
     # Tool pages in the offline copy also provide individual skill and study downloads.
     for f in downloads.glob('*.zip'):
         if f.name == 'workroom-source.zip':

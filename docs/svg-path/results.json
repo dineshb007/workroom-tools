@@ -1,0 +1,42 @@
+{
+  "engine": "openscad-wasm 0.0.4",
+  "sameTrianglesIgnoringOrderAndWinding": true,
+  "rows": [
+    {
+      "name": "1-original.svg",
+      "version": "ECHO: [2025, 7, 18]",
+      "areaMm2": 712.6909390538458,
+      "widthMm": 80,
+      "minX": 5,
+      "maxX": 85,
+      "centroidX": 45.4138336953487
+    },
+    {
+      "name": "2-just-z.svg",
+      "version": "ECHO: [2025, 7, 18]",
+      "areaMm2": 1500,
+      "widthMm": 115,
+      "minX": 5,
+      "maxX": 120,
+      "centroidX": 52.680888888888894
+    },
+    {
+      "name": "3-keep-position.svg",
+      "version": "ECHO: [2025, 7, 18]",
+      "areaMm2": 1500,
+      "widthMm": 80,
+      "minX": 5,
+      "maxX": 85,
+      "centroidX": 45.000888888888895
+    },
+    {
+      "name": "4-reference.svg",
+      "version": "ECHO: [2025, 7, 18]",
+      "areaMm2": 1500,
+      "widthMm": 80,
+      "minX": 5,
+      "maxX": 85,
+      "centroidX": 45.000888888888895
+    }
+  ]
+}

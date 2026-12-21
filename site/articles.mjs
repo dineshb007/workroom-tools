@@ -5,6 +5,7 @@ import {teams} from './team.mjs';
 import {motion} from './motion.mjs';
 import {precision} from './precision.mjs';
 import {firstChat} from './first-chat.mjs';
+import {sail} from './svg-path.mjs';
 const rows=JSON.parse(read('docs/hotel-test.json'));
 const paper=(id,label)=>`<a href="https://arxiv.org/abs/${id}">${label} ↗</a>`;
 const references=[
@@ -100,8 +101,9 @@ function matrix(s){
 }
 function research(s){
  const links=JSON.parse(read('site/discussions.json'));
- return `<section class="opening"><small>Creative Dinesh / Research &amp; notes</small><h1>What I tested<span>.</span></h1><p>Seven field notes with examples you can try yourself.</p></section>
+ return `<section class="opening"><small>Creative Dinesh / Research &amp; notes</small><h1>What I tested<span>.</span></h1><p>Eight field notes with examples you can try yourself.</p></section>
  <div class="case-grid">
+ <article><small>Design / 08</small><h3>The sail that moved</h3><p>Closing a gap moved a sail 40 units. See why and check your own SVG path.</p><a href="../svg-path/${s}">Try the drawing →</a></article>
  <article><small>Local AI / 02</small><h3>It works. Is it right?</h3><p>24 valid JSON replies from a small model. Nine routing decisions changed when the labels moved.</p><a href="../local-lab/${s}">Try the experiment →</a></article>
  <article><small>Development / 03</small><h3>Two CSV warnings, one row</h3><p>Find the correct line, even when one cell contains a line break.</p><a href="../csv-notes/${s}">Read the walkthrough →</a></article>
  <article><small>Maths / 04</small><h3>The cost of checking for zero</h3><p>A short input check can take longer than the calculation it protects.</p><a href="../matrix-notes/${s}">Move the diagonal entry →</a></article>
@@ -122,7 +124,7 @@ function research(s){
  ${groups.map(g=>`<details><summary>${h(g.title)} · ${g.sources.length} references</summary><ul>${g.sources.map(v=>`<li><a href="${h(v.url)}">${h(v.label)} ↗</a><br>${h(v.note)}</li>`).join('')}</ul></details>`).join('')}</article>`;
 }
 export function editorial(ctx){
- const {page,put,s}=ctx;learn(ctx);firstChat(ctx);precision(ctx);motion(ctx);teams(ctx);
+ const {page,put,s}=ctx;learn(ctx);firstChat(ctx);precision(ctx);motion(ctx);teams(ctx);sail(ctx);
  put('experiments.js',read('site/experiments.js'));put('hotel-test.json',read('docs/hotel-test.json'));
  page('local-lab','How to run a local model and check its answers','Start with Ollama, read a local test report and compare the same hotel requests in two orders.',lab(s),null,{scripts:['experiments.js']});
  page('csv-notes','Why CSV errors can point to different rows','Reproduce two CSV warnings on one line, check malformed quotes and convert headerless files without losing the first record.',csv(s),null,{scripts:[]});

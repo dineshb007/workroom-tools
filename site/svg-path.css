@@ -1,0 +1,67 @@
+.sail{margin:clamp(2rem,4.5vw,4.5rem) 0 0}
+.sail p{font-size:clamp(1rem,1.32vw,1.22rem);line-height:1.46;letter-spacing:-.017em}
+.sail h2{font-size:clamp(1.65rem,2.65vw,2.8rem);line-height:1.03}
+.sail h3{font-size:1.5rem}
+.sail-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:clamp(1.5rem,3vw,3rem)}
+.sail-head h1{font-size:clamp(2.9rem,6.45vw,6.4rem);margin-bottom:0;line-height:.98}
+.sail-head p{max-width:32ch;margin-bottom:.25rem}
+.sail-stage{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(355px,1fr);border-radius:20px;border:var(--line);overflow:hidden;background:#fff;scroll-margin-top:1rem;position:relative}
+.sail-paper{display:flex;flex-direction:column;justify-content:space-between;border-right:var(--line);background:#daedf1;color:#112d39}
+.sail-ruler{display:flex;align-items:center;justify-content:space-between;font:700 clamp(10px,.9vw,14px)/1.3 ui-monospace,monospace;text-transform:uppercase;padding:.95rem 1.35rem;gap:1rem}
+.sail-ruler span:last-child{text-align:right}
+#sailboat{display:block;width:100%;aspect-ratio:136/79;overflow:hidden}
+.sail-notes{align-self:center;padding:clamp(1.25rem,3.1vw,3.25rem)}
+.sail-switch{display:grid;grid-template-columns:.83fr 1.05fr 1.32fr;gap:3px;background:#e9e9e5;border-radius:14px;padding:4px;margin:.8rem 0 clamp(1.2rem,2.3vw,2rem)}
+.sail-switch button{font-size:clamp(.885rem,1.1vw,1.1rem);font-weight:650;letter-spacing:-.025em;min-height:44px;padding:.55rem .18rem;border-radius:11px;line-height:1.16}
+.sail-switch [aria-pressed=true]{background:#151513;color:white}
+.sail-notes .outline{margin-top:1.45rem}
+.sail-notes p,.sail #try-path p{color:#474842;margin-top:.8rem;max-width:50ch}
+.sail-rule{display:block;margin-top:.9rem}
+.sail-rule select{padding:7px 8px;margin-left:7px}
+#try-path{margin:clamp(2.6rem,5vw,5.5rem) 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.3rem,7vw,7rem);scroll-margin-top:2rem}
+#try-path>div{min-width:0}
+#try-path label,#try-path summary{display:block;font-weight:650;margin:1.3rem 0 .6rem}
+#try-path summary{display:list-item;cursor:pointer;min-height:32px}
+#try-path textarea{display:block;resize:vertical;min-height:7.25rem;padding:1rem;width:100%;font:16px/1.46 ui-monospace,monospace;border:1px solid #565550}
+#path-out{background:#eaf1d3}
+#path-count{margin-top:6px}
+#inspect-drawing{display:inline-block;margin:.5rem 0}
+#try-path #path-limit,#try-path #copy-message,#path-export p{font-size:.98rem}
+#try-path #path-error{color:#902107;font-weight:600}
+.sail-table{overflow:auto;max-height:19rem;background:white;border:var(--line);border-radius:10px}
+.sail-table table{width:100%;font-size:.875rem;border-collapse:collapse;table-layout:fixed}
+.sail-table th,.sail-table td{padding:8px;border-bottom:1px solid #bcbcb7;text-align:left}
+.sail-table th{background:#eee;position:sticky;top:0;vertical-align:bottom}
+.sail-story{max-width:740px;margin:0 auto 5rem;border-top:var(--line);padding-top:2.4rem}
+.sail-story h2{margin-top:.5rem}
+.sail-story p,.sail-story h3{margin-top:1.35rem}
+.sail-results{border-collapse:collapse;width:100%;font-size:clamp(.875rem,2vw,1.12rem);margin:1.2rem 0;font-variant-numeric:tabular-nums}
+.sail-results caption{text-align:left;padding-bottom:.75rem;font-size:.9em}
+.sail-results th,.sail-results td{text-align:right;padding:.75rem clamp(.25rem,1.2vw,1rem);border-bottom:1px solid #bcbcb7}
+.sail-results th:first-child{text-align:left}
+.sail-results td{white-space:nowrap}
+.sail-results thead{background:#daedf1}
+.sail-results tbody tr:nth-child(3){background:#eaf1d3}
+.sail-table td,.sail-table th{overflow-wrap:anywhere}
+.sail-story .actions{align-items:center}
+.sail code{padding:.04em .19em;background:#e8e5de;border-radius:5px}
+.sail-stage.stale:after{content:'Choose “Check path” below to update the preview.';position:absolute;inset:0;display:grid;align-items:center;text-align:center;padding:20px 10%;background:#f8f7f2ec;font-size:clamp(18px,2vw,32px);font-weight:700;letter-spacing:-.04em}
+@media(max-width:880px){
+ .sail-head{display:grid;gap:1rem}.sail-head p{max-width:55ch}
+ .sail-stage{grid-template-columns:1fr}
+ .sail-paper{border-right:0;border-bottom:var(--line)}
+ .sail-ruler{padding:12px 14px}
+ .sail-notes{padding:1.2rem}
+ .sail-switch{margin:.55rem 0 1.1rem}
+ .sail-notes .outline{margin-top:1rem}
+ #try-path{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ .sail-head h1{font-size:clamp(2.3rem,10.2vw,3.2rem)}
+ .sail-notes{padding:1rem}
+ .sail-ruler{font-size:9px;padding:9px 12px}
+ .sail-switch button{font-size:13px}
+ #try-path .actions{gap:10px;margin-top:14px}
+ #try-path .solid,#try-path .outline{padding:10px 14px;font-size:15px}
+}
+@media print{.sail-stage{break-inside:avoid}.sail-notes a,.sail-switch,#try-path button{display:none}}
