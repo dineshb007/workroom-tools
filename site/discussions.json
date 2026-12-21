@@ -1,4 +1,6 @@
 {
+  "csv-locator": ["https://github.com/mholt/PapaParse/issues/432", "https://github.com/mholt/PapaParse/issues/929"],
+  "headerless-csv": ["https://github.com/mholt/PapaParse/issues/1089"],
   "booking-overlap": [
     "https://www.reddit.com/r/AirBnBHosts/comments/1kvcbf9",
     "https://www.reddit.com/r/AirBnB/comments/1lruy7v"

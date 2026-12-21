@@ -117,5 +117,25 @@ export const tools=[
  how:'Describe the original deliverable, then list only additional work. Use decimal hours, for example 1.5 for 90 minutes. Enter any extra working days and review the resulting message.',
  limit:'One currency and rate per request. Fees are calculated before tax. Review your existing agreement and obtain approval separately. No message is sent from this page.',
  service:'a client approval portal'
+},
+{
+ id:'csv-locator',run:'locateCSV',title:'CSV error locator',group:'Web & AI',color:'#ffcf5b',icon:'barcode',
+ summary:'Find a broken quote or an extra comma. See the file line, column, record, data row and field together.',
+ action:'Find CSV errors',example:'Two warnings point to different columns on the same line. See how a header changes the row count.',
+ fields:[area('csv','CSV or tab-separated text','Paste the original text here.','.csv,.tsv,.txt'),select('delimiter','Separator',['Comma','Semicolon','Tab']),select('header','Does the first row contain names?',['Yes','No'])],
+ sample:{csv:'a,b,c\n4,"5"5",6,7\n7,8,9',delimiter:'Comma',header:'Yes'},
+ how:'Use the same separator as your export. Count from one. Line and column locate the character in the text. Record counts rows including the header. Data row leaves out the header. A quoted line break can make a record span several lines.',
+ limit:'The first record sets the width. An extra field is marked at the separator before it. A short record is marked at its end. After an ambiguous quote, counts can be tentative. Blank lines count. Columns count Unicode code points in the loaded text. Review a copy before editing.',
+ service:'a safer file import'
+},
+{
+ id:'headerless-csv',run:'mapCSVColumns',title:'CSV without headers',group:'Web & AI',color:'#cbdb80',icon:'braces',
+ summary:'Give your CSV column names and download JSON without losing the first record or leading zeros.',
+ action:'Build JSON',example:'Keep both product codes, a comma in a size and a line break inside a quoted description.',
+ fields:[area('names','Column names, one per line','code\nlabel'),area('csv','Data without a header row','001,"Blue, XL"','.csv,.txt')],
+ sample:{names:'code\nlabel',csv:'001,"Blue, XL"\n002,"green\nfolded"'},
+ how:'Enter one unique name per column, in order. Paste only the data rows. The first value is matched to the first name. Check the first and last objects against your original file before using the JSON.',
+ limit:'Use comma-separated UTF-8 text with consistent row widths. All values stay strings. Empty lines are skipped. Line endings become LF. A malformed row stops the conversion. Keep a copy of your source.',
+ service:'a catalogue converter'
 }
 ];

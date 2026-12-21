@@ -1,0 +1,83 @@
+.lesson{max-width:1230px;margin:auto}
+.lesson-title{margin:clamp(34px,4vw,62px) 0 30px}
+.lesson-title h1{font-size:clamp(48px,7.3vw,100px);letter-spacing:-.065em}
+.lesson-title p{font-size:clamp(18px,1.75vw,25px);line-height:1.3;letter-spacing:-.025em;max-width:44em}
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border:2px solid;border-radius:24px;overflow:hidden;background:#f2efe5}
+.console,.explain,.experiment{padding:clamp(20px,2.5vw,38px);min-width:0}
+.console{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.stage-pills,.step-list,.stage-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.stage-pills button,.step-list button,.quiz button{font-size:15px;letter-spacing:-.01em;color:var(--ink);background:var(--paper);padding:10px 15px;border-radius:30px;border:1px solid}
+.step-list button{font:600 14px ui-monospace,monospace;padding:9px 10px}
+.lesson button[aria-pressed=true]{background:#191925;color:white;border-color:#191925}
+.flowchart{display:block;width:100%;max-height:403px;overflow:visible}
+.flowchart text{text-anchor:middle;fill:var(--ink)}
+.flowchart .word{font-weight:700;font-size:31px;letter-spacing:-1.2px}
+.flowchart .number{font:600 22px ui-monospace,monospace}
+.flowchart rect:not(:first-child),.piece rect,.choice rect{stroke:#161620;stroke-width:2}
+.wire{stroke:#77716a;stroke-width:3;fill:none}
+.piece rect{fill:#ffbe91}.token1 rect{fill:#c9baff}.token2 rect{fill:#d7ea96}
+.choice rect{fill:#fff}
+.flowchart g,.wire,.choice rect,.number{transition:opacity .18s,fill .18s,stroke .18s}
+.flowchart .unit{stroke:none!important}
+[data-stage="0"] .number{opacity:0}
+[data-stage="0"] .choice,[data-stage="1"] .choice,[data-stage="2"] .choice{opacity:.18}
+[data-stage="0"] .choice text,[data-stage="1"] .choice text,[data-stage="2"] .choice text{opacity:0}
+[data-stage="0"] .chip,[data-stage="0"] .wire,[data-stage="1"] .wire{opacity:.32}
+[data-stage="2"] .chip rect:nth-child(2),[data-stage="4"] .winner rect{fill:#d0ed89}
+[data-stage="3"] .choice rect{fill:#ffc466}
+[data-stage="2"] .wire,[data-stage="3"] .wire{stroke:#b74219;stroke-width:4}
+.sentence{font-weight:700;letter-spacing:-.045em;font-size:clamp(24px,2.4vw,34px)}
+.sentence b{background:#ffc866;padding:2px 8px;border-radius:7px}
+.explain{background:#d8cdfb;display:flex;flex-direction:column;justify-content:space-between;gap:25px;border-left:2px solid}
+.stage h2,.split h2{font-size:clamp(32px,3.4vw,55px);margin:14px 0;line-height:1.03;letter-spacing:-.05em}
+.stage p,.split p,.lesson .fold li{font-size:clamp(17px,1.4vw,21px);line-height:1.44;letter-spacing:-.015em}
+.stage-controls{margin-top:20px}
+#play{font-weight:700;text-decoration:underline;padding:10px;text-underline-offset:4px}
+.fine{font-size:14px;padding:12px 0 46px;color:#4d4b47}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:7%;padding:clamp(36px,5.5vw,80px) 0;border-top:var(--line)}
+.split p+p{margin-top:16px}
+.split p+a,.split .experiment a{display:inline-block;margin-top:22px;font-weight:bold}
+.experiment{background:#fff;border:var(--line);border-radius:20px}
+.experiment label{display:block;font-weight:600;font-size:18px}
+.experiment output{float:right}
+.experiment input,.experiment select{width:100%;margin:12px 0 22px;padding:10px 12px}
+.experiment input[type=range]{accent-color:#242133;padding-inline:0}
+.bars{margin-bottom:24px}
+.bars>div{display:grid;align-items:center;grid-template-columns:1fr 2fr 1fr;gap:12px;margin:9px auto}
+.bars progress{accent-color:#bc410e;width:100%;height:21px}.bars b{text-align:right;font-variant-numeric:tabular-nums}
+#sampled:not(:empty),#quiz-reply:not(:empty){margin-top:16px}
+#pieces{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+#pieces div{display:flex;flex-direction:column;gap:6px;align-items:center;padding:12px;background:#cbb7ff;font-size:22px;font-weight:bold;border-radius:10px;border:1px solid}
+#pieces div:nth-child(3n+2){background:#ffce5d}#pieces div:nth-child(3n){background:#d5ec91}
+#tile-grid{margin:22px 0;display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+#tile-grid i{background:#efece2;border-radius:4px;aspect-ratio:1.65;transition:background .16s}
+#tile-grid .done{background:#423284}
+.hardware .stage-pills button[aria-pressed=true]{background:#423284}
+.experiment .memory{font-size:clamp(22px,2.5vw,37px);font-weight:700;letter-spacing:-.05em}
+.rank{background:#f6de9c}
+.rank p{border-top:1px solid #847657;display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:10px;margin-top:12px;font-size:16px}
+.rank p b{font-size:29px}.rank small{letter-spacing:.015em}
+.quiz{background:#d2e6f9}.quiz button{display:block;margin:0 0 12px;text-align:left}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.less-motion) [data-stage="2"] .wire,html:not(.less-motion) [data-stage="3"] .wire{stroke-dasharray:9 7;animation:trace 1.15s ease-in-out 2}
+ html:not(.less-motion) [data-stage="4"] .winner{transform-origin:center;transform-box:fill-box;animation:signal .52s cubic-bezier(.2,.75,.2,1)}
+ html:not(.less-motion) .stage{animation:explain .28s ease-out}
+}
+@keyframes trace{from{stroke-dashoffset:64}to{stroke-dashoffset:0}}
+@keyframes signal{0%{transform:scale(.92)}60%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes explain{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+ .lab,.split{grid-template-columns:1fr}.split{gap:24px}
+ .explain{border-left:none;border-top:2px solid}.stage-controls{margin-top:14px}
+ .flowchart{max-height:305px}.stage-pills{gap:6px}
+}
+@media(max-width:520px){
+ .stage-pills button,.step-list button{font-size:13px;padding:9px}
+ .console,.explain,.experiment{padding:16px}
+ .stage-pills button{border-radius:10px;flex:1;min-width:0}
+ .stage-controls,.step-list{gap:7px}.stage-controls .solid,.stage-controls .outline{padding:10px 13px}
+ .flowchart .word{font-size:34px}.flowchart .number{font-size:27px}
+ .lesson-title h1{font-size:clamp(44px,11vw,57px)}
+ .stage h2,.split h2{font-size:30px}
+ .bars>div{grid-template-columns:1fr 1.25fr 1fr;gap:6px}
+}

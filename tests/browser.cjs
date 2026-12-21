@@ -7,6 +7,8 @@ const root=path.resolve(__dirname,'../dist');
 const url=name=>pathToFileURL(path.join(root,name)).href;
 const shots=process.env.SCREENSHOTS;
 const expected={
+ 'csv-locator':'2 issues · 3 records',
+ 'headerless-csv':'2 records · 2 columns',
  'booking-overlap':'1 overlapping pair · 1 turnover',
  'subtitle-sync':'3 cues retimed',
  'sku-audit':'1 collision group · 1 blank',
@@ -46,7 +48,7 @@ const expected={
    await p.fill('#search','invalid-keyword');
    assert.ok(await p.locator('#empty').isVisible());
    await p.click('#reset');
-   assert.equal(await p.locator('.tool:visible').count(),10);
+   assert.equal(await p.locator('.tool:visible').count(),tools.length);
    await p.goto(url('json-study/index.html'));
    await layout('json-study');
    for (const {id,fields,sample} of tools){
@@ -87,7 +89,7 @@ const expected={
    }
    assert.deepEqual(errors,[]);
    await p.close();
-   console.log(width+'px · 12 pages, 10 tools, no external requests or JS errors');
+   console.log(width+'px · 14 pages, 12 tools, no external requests or JS errors');
   }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

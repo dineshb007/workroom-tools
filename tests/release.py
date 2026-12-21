@@ -1,0 +1,122 @@
+"""Run python3 package.py first. Validate links, archives and examples offline."""
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+from html.parser import HTMLParser
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+from urllib.parse import urlsplit, unquote
+from zipfile import ZipFile
+
+os.chdir(Path(__file__).resolve().parents[1])
+site = 'https://dineshb007.github.io/workroom-tools/'
+public = Path('ship/pages').resolve()
+downloads = public/'downloads'
+
+
+class Audit(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        self.links = []
+        self.ids = set()
+        self.canonical = None
+        self.feed(path.read_text())
+        self.close()
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if 'id' in attrs:
+            assert attrs['id'] not in self.ids, (self.path,attrs['id'])
+            self.ids.add(attrs['id'])
+        if attrs.get('rel') == 'canonical':
+            self.canonical = attrs['href']
+        for k in ['src','href']:
+            if k in attrs and attrs[k]:
+                self.links.append(attrs[k])
+
+
+def check_links(root):
+    pages = {p:Audit(p) for p in root.rglob('index.html')}
+    urls = set()
+    n = 0
+    for page,doc in pages.items():
+        expected = site+str(page.relative_to(root))[:-10]
+        assert doc.canonical == expected, (page,doc.canonical,expected)
+        urls.add(expected)
+        for link in doc.links:
+            n += 1
+            u = urlsplit(link)
+            if u.scheme in {'https','mailto','data'}:
+                continue
+            assert not u.scheme and not u.netloc, (page,link)
+            dest = (page.parent/unquote(u.path)).resolve() if u.path else page
+            if dest.is_dir():
+                assert root==public, (page,link)
+                dest=dest/'index.html'
+            assert dest.is_relative_to(root) and dest.is_file(), (page,link)
+            if u.fragment and dest in pages:
+                assert unquote(u.fragment) in pages[dest].ids, (page,link)
+    from xml.etree import ElementTree
+    xml = ElementTree.parse(root/'sitemap.xml')
+    assert set(item.text for item in xml.findall('.//{*}loc'))==urls
+    print(len(pages),'pages and',n,'links under',root.name,flush=True)
+
+
+def run(args, inp=None):
+    p = subprocess.run(args, input=inp, stdout=subprocess.PIPE, stderr=subprocess.PIPE,timeout=20)
+    if p.returncode:
+        raise RuntimeError(str(args[1:])+' '+p.stderr.decode()[:300])
+    return p.stdout
+
+
+def check_tool(slot):
+    folder = Path('ship/skills')/slot
+    with ZipFile(downloads/(slot+'.zip')) as bundle:
+        assert set(bundle.namelist()) == {p.relative_to(folder.parent).as_posix() for p in folder.rglob('*') if p.is_file()}
+        for item in bundle.namelist():
+            assert bundle.read(item)==(folder.parent/item).read_bytes()
+    script = folder/'scripts/run.mjs'
+    if not script.exists():
+        return 0
+    example=(folder/'assets/example.json').read_bytes()
+    cli=['node','cli.mjs',slot]
+    assert json.loads(run([*cli,'--input-example']))==json.loads(example)
+    data=json.loads(run(['node',script,'--sample']))
+    assert data==json.loads(run(['node',script,'--stdin'],example))
+    if 'headline' in data:
+        assert data['headline'] in (folder/'SKILL.md').read_text()
+    else:
+        assert data==json.loads(run([*cli,'--stdin'],example))
+    assert data
+    return 1
+
+
+if __name__=='__main__':
+    check_links(public)
+    check_links(Path('ship/offline/Workroom').resolve())
+    sums=(downloads/'SHA256SUMS.txt').read_text().splitlines()
+    assert len(sums)==len(list(downloads.glob('*.zip')))
+    for line in sums:
+        digest,name=line.split('  ')
+        assert sha256((downloads/name).read_bytes()).hexdigest()==digest
+        with ZipFile(downloads/name) as z:
+            assert z.testzip() is None
+            assert len(set(z.namelist()))==len(z.namelist())
+            assert all('..' not in Path(n).parts and not n.startswith('/') for n in z.namelist())
+    with ZipFile(downloads/'workroom-skills.zip') as z:
+        slots={n.split('/')[0] for n in z.namelist() if n.endswith('/SKILL.md')}
+        assert slots=={d.name for d in Path('ship/skills').iterdir()}
+    with tempfile.TemporaryDirectory() as temp:
+        with ZipFile(downloads/'templates.zip') as templates:
+            templates.extractall(temp)
+        work=Path(temp)/'templates'
+        assert json.loads(run(['python3',work/'compare.py',work/'costs.csv']))['change']=='22.00'
+        assert json.loads(run(['python3',work/'check-site.py',work/'site','--base','/demo/']))['problems']==[]
+    print(len(sums),'archives verified. Running each tool skill…',flush=True)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        tested=sum(pool.map(check_tool,sorted(slots)))
+    assert tested+4==len(slots)
+    print(len(slots),'skill ZIPs match source.',tested,'Node tools passed sample and stdin tests.')

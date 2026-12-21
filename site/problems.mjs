@@ -1,0 +1,30 @@
+import {repo,read} from '../library/catalogue.mjs';
+export function board({page,put,s,web}){
+ put('problems.js',read('site/problems.js'));
+ const html=`<section class="opening"><small>Workroom / Community</small>
+ <h1>Open problems<span>.</span></h1><p>What still takes too long? Show me one small example. I’ll look for a way to make the job easier.</p>
+ <div class="actions"><a class="solid" href="#share">Share a problem ↓</a><a href="?type=project#share" class="outline">Discuss a project</a><a href="${repo}/issues">All public issues ↗</a></div></section>
+ <section class="board"><h2>From the workshop</h2><p>These are my research notes. A tool here can help with an issue while the original project still has it open.</p>
+ <div class="case-grid">
+ <article><small>Open / Local AI</small><h3>Why does the team change?</h3><p>A small model changed 9 of 12 answers when the choices were reversed. Can another local model handle both orders?</p><a href="../local-lab/${s}">Repeat the test →</a></article>
+ <article><small>Tested workaround / CSV</small><h3>Two warnings. Which line?</h3><p>Headers and quoted line breaks change the numbering. The locator reports the physical line and data row separately.</p><a href="../csv-notes/${s}">See the files and results →</a></article>
+ <article><small>Open / Maths</small><h3>Is this matrix valid?</h3><p>A triangular solver expects zeros below the diagonal. How much time would a check add?</p><a href="../matrix-notes/${s}">Read the benchmark →</a></article></div></section>
+ <section class="board" id="community"><h2>Community reports</h2><p>Read public issue titles from GitHub. Reports come from contributors and may still need checking.</p>
+ <div class="actions"><button id="fetch" class="outline">Load public issues</button><a href="${repo}/issues?q=is%3Aissue%20is%3Aclosed">Closed reports ↗</a></div>
+ <p id="load-state" role="status">This button contacts GitHub to fetch up to 30 open reports. Your form stays separate.</p><ul id="public-list"></ul></section>
+ <section class="workbench share" id="share">
+ <div><small>Start a conversation</small><h2>What’s getting in the way?</h2><p>Give me the smallest example you can share. A made-up example is ideal. For a project, tell me who needs it and what you’d like to change.</p>
+ <p>Keep names, patient details, private files, access links, account numbers, keys and passwords out. This board covers work processes and research. It cannot provide medical advice or urgent support.</p>
+ <p>Public reports appear on GitHub under your username. You can follow the discussion there. Project requests go to Dinesh by email.</p>
+ <p><a href="mailto:dineshbabariya007@gmail.com">Email Dinesh directly ↗</a></p></div>
+ <div><form id="ask" autocomplete="off"><div class="fields">
+ <div class="field wide"><label>What do you need?<select name="route"><option value="issue">Share an open problem on GitHub</option><option value="bug">Report a tool issue on GitHub</option><option value="private">Ask a question by email</option><option value="project">Discuss a project by email</option></select></label></div>
+ <div class="field wide"><label>Field<select name="field">${['Software development','AI and models','Design','Mathematics','Scientific research','Clinic administration','Hospitality','Architecture and engineering','Media and photography','Office and accounts','Something else'].map(v=>'<option>'+v+'</option>').join('')}</select></label></div>
+ <div class="field wide"><label>Short title<input name="subject" maxlength="86" required placeholder="Two CSV warnings point to different rows"></label></div>
+ <div class="field wide"><label>What happens now?<textarea name="detail" required maxlength="600" rows="4" placeholder="Describe the steps with a fictional example."></textarea></label></div>
+ <div class="field wide"><label>What should happen instead?<textarea name="expected" required maxlength="350" rows="3" placeholder="I need the exact file line before I can fix it."></textarea></label></div>
+ </div><p id="where" role="status"></p><div class="actions"><button class="solid" type="submit">Review message →</button><button type="reset" class="outline">Clear</button></div></form>
+ <div id="preview" class="out" hidden><h3 tabindex="-1" id="route-title"></h3><pre id="draft"></pre><p id="instructions"></p><div class="actions"><a class="solid" id="send" rel="noreferrer"></a><button id="copy-draft" class="outline">Copy text</button></div><p id="draft-message" role="status"></p></div>
+ </div></section>`;
+ page('problems','Open problems and project enquiries','Browse reports, share a reproducible problem on GitHub or discuss a project privately with Creative Dinesh.',html,null,{scripts:['problems.js'],type:'CollectionPage'});
+}

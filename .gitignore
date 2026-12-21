@@ -1,8 +1,13 @@
 dist/
 web/
+pages/
 node_modules/
 .DS_Store
 .env*
 *.local
 checks/
 private/
+ship/
+ship-*/
+__pycache__/
+*.pyc

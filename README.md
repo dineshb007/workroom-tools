@@ -1,19 +1,38 @@
 # Workroom
 
-**Ten tools for the jobs between projects.** Compare booking exports, repair subtitle timing, audit catalogue files and inspect AI JSON in a browser or terminal. No account, API key, remote processing or npm install is required for the core tools.
+**114 free tools for people who have a job to finish.** Fix drifting subtitles, match payments, find a broken CSV line or test a local model. The browser tools work without sign-in, API keys or uploads.
 
-![The Workroom directory with booking, subtitle, SKU and redirect tools](docs/workroom.png)
+[Open Workroom](https://dineshb007.github.io/workroom-tools/) · [Offline ZIP](https://dineshb007.github.io/workroom-tools/downloads/workroom-offline.zip) · [118 agent skills](https://dineshb007.github.io/workroom-tools/skills/) · [Share a problem](https://dineshb007.github.io/workroom-tools/problems/)
+
+## Start with one real question
+
+| What are you trying to do? | Try this |
+| --- | --- |
+| My subtitles start one second early. By the end it’s three. | [Correct gradual drift with two lines](https://dineshb007.github.io/workroom-tools/subtitle-sync/) |
+| I’m new to AI. How does a sentence become tokens? | [Play through five steps](https://dineshb007.github.io/workroom-tools/learn/) |
+| My local AI gave a valid reply. Did it choose the right team? | [Run the same 12 requests in two orders](https://dineshb007.github.io/workroom-tools/local-lab/) |
+| Which CSV line is broken after a quoted line break? | [Find the line and data row](https://dineshb007.github.io/workroom-tools/csv-locator/) |
+| My sheet has two invoices and only one payment. | [Review matches and exceptions](https://dineshb007.github.io/workroom-tools/library/payment-match/) |
+
+[Research notes and sources](https://dineshb007.github.io/workroom-tools/research/) · [Cloud templates](https://dineshb007.github.io/workroom-tools/downloads/templates.zip) · [Download checksums](https://dineshb007.github.io/workroom-tools/downloads/SHA256SUMS.txt)
+
+![Workroom with a searchable tool directory and links to experiments and skills](docs/workroom.png)
 
 ## Try it in a minute
 
-Download the repository ZIP and extract it, or clone it. From the project folder run these commands with Node.js 20 or newer.
+For the complete collection, extract the offline ZIP and open **Workroom/index.html**. The ZIP includes all 114 tools, an interactive AI guide, research notes and skill downloads. Internet is needed for external links, live issue listings and initial model downloads.
+
+Developers can clone the repository or extract its source ZIP. Use Node.js 20 or later. These commands need no npm packages.
 
 ```sh
 node build.mjs
 node cli.mjs booking-overlap --sample
+node cli.mjs context-budget --sample
 ```
 
-Open **dist/index.html** directly in your browser. Choose **Run example** inside any tool. Everything needed for processing sits in that folder. External references and contact links open only when you choose them.
+Open **dist/index.html** for the smaller 12-tool edition. Choose **Run example** inside a tool. All 114 tools are available in the command line with `node cli.mjs --help`.
+
+For the complete release, run `python3 package.py` with Python 3.10+ and Node.js 20+. It builds `ship/pages/`, `ship/offline/Workroom/` and `ship/skills/`. Only put generated files in `ship/`. Rebuilding replaces that directory. The source is the input. No build step requires a hosted service.
 
 The calendar example compares two channels for one property. One pair shares a night, the other is a same-day turnover.
 
@@ -24,7 +43,7 @@ The calendar example compares two channels for one property. One pair shares a n
 
 Date equality can also mean a mirrored event. Check both systems before taking action. There is no live sync or automatic cancellation.
 
-## Pick a tool
+## The 12 file and team tools
 
 | Command | Input | Primary export |
 | --- | --- | --- |
@@ -38,6 +57,10 @@ Date equality can also mean a mirrored event. Check both systems before taking a
 | `print-size` | Pixel count, trim size, bleed and PPI | Dimension report |
 | `utm-builder` | One destination and a list of placements | Tagged links |
 | `scope-change` | Additional hours, rate and timing | Change request draft |
+| `csv-locator` | A CSV with or without a header | Faults by physical line, field and record |
+| `headerless-csv` | First record through last, plus column names | Named JSON with leading zeros preserved |
+
+The other 102 tools cover web and AI, office work, hospitality, clinic administration, field service, architecture, engineering, design, photography, audio and video. [See the full list](https://dineshb007.github.io/workroom-tools/#directory).
 
 ## Use your own files
 
@@ -52,20 +75,25 @@ node cli.mjs json-extract examples/reply.txt
 node cli.mjs meeting-overlap --input-example | node cli.mjs meeting-overlap --stdin
 ```
 
-Every tool accepts `--sample`, `--input-example` and `--stdin`. To customise the parameters, save the output of `--input-example` as JSON, edit it, then pipe it to `--stdin`. Keep form values as strings. Output goes to stdout, status goes to stderr and invalid input returns a non-zero exit code.
+Every tool accepts `--sample`, `--input-example` and `--stdin`. To customise the parameters, save the output of `--input-example` as JSON, edit it, then pipe it to `--stdin`. Use the field names, units and data types from the example. Output goes to stdout, status goes to stderr and invalid input returns a non-zero exit code.
 
 ## Inspect the evidence
 
-- [Why these tools](docs/problems.md) links to the public discussions behind each use case. Examples are fictional.
+- [Original use cases](docs/problems.md) links to the first ten public discussions. [Research](https://dineshb007.github.io/workroom-tools/research/) includes further sources and eight reading suggestions. Example inputs are fictional.
+- [A triangular solver benchmark](docs/triangle/) includes code, two runs and limits. The [interactive example](https://dineshb007.github.io/workroom-tools/matrix-notes/) shows what a nonzero entry changes.
+- [The hotel routing experiment](docs/hotel-test.json) shows all 24 answers, including errors. [Run it again](skills/check-local-ai/).
+- [Two CSV problems](https://dineshb007.github.io/workroom-tools/csv-notes/) separates file line numbers from record numbers and shows how to keep the first row when a file has no headings.
+- [Agent skills](skills/) explains the standalone folders, scripts and examples.
 - [Field report (PDF)](docs/field-report.pdf) covers 441 booking comparisons and 28 synthetic replies. Run `node tests/intervals.mjs` for the booking results.
 - [When valid JSON changes your data](docs/json-study.md) records the experiment and failures. Reproduce it with `npm run benchmark`.
 - `npm test` runs the processing and CLI tests. The optional browser smoke suite uses Chrome and Playwright Core. In a development copy, run `npm install --no-save --package-lock=false playwright-core@1.56.1`, build, then run `node tests/browser.cjs`.
+- After packaging, `python3 tests/release.py` checks both editions and each skill archive. Run `node tests/hub.cjs` with Chrome and Playwright Core to check all browser examples, the interactive guide and both problem routes with simulated issue responses.
 - `node build.mjs --web` emits a static directory under `web/`. Change the canonical site, author metadata and links for another deployment. The default build uses explicit index filenames for offline use.
 
 ## Boundaries
 
 Files stay in the page’s memory while you work. Downloads, print jobs, clipboard copies, browser extensions and browser session recovery are outside the tool’s control. Use fictional or redacted data on shared devices. The browser limits files to 2 MiB. The CLI expects small trusted local inputs. It has a 4 MiB check after reading. Neither interface is a public upload server.
 
-Calendar checks skip cancelled and transparent events and reject timed or repeating stays. Subtitle correction is linear. CSVs need a header and comma separators. Formula-like cells receive a leading apostrophe on CSV export. Import identifiers as text. Redirect targets require independent verification. JSON is syntax-checked only. Always review output before committing a change.
+Calendar checks skip cancelled and transparent events and reject timed or repeating stays. Subtitle correction is linear. The SKU and redirect checks expect headers and commas. Use the locator or headerless mapper for other formats. Formula-like cells receive a leading apostrophe on CSV export. Import identifiers as text. Redirect targets require independent verification. JSON is syntax-checked only. Always review output before committing a change.
 
-[Contributions](CONTRIBUTING.md) · [MIT licence](LICENSE) · Built by [Dinesh Babariya, Creative Dinesh](https://creativedinesh.com/) in Dubai.
+[Discuss a project privately](https://dineshb007.github.io/workroom-tools/problems/?type=project#share) · [Contributions](CONTRIBUTING.md) · [MIT licence](LICENSE) · Built by [Dinesh Babariya, Creative Dinesh](https://creativedinesh.com/) in Dubai.

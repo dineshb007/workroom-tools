@@ -28,7 +28,7 @@ if (directory) {
 const form=pick('#inputs');
 if (form) {
   const config=tools.find(t=>t.id===form.dataset.tool);
-  const compute={booking,subtitles,inventory,redirects,extractJSON,handover,meeting,printSize,campaigns,scope}[config.run];
+  const compute={booking,subtitles,inventory,redirects,extractJSON,handover,meeting,printSize,campaigns,scope,locateCSV,mapCSVColumns}[config.run];
   const status=pick('#status'), empty=pick('#before'), output=pick('#after'), actions=pick('#actions');
   const feedback=pick('#feedback'), table=pick('#table'), raw=pick('#result');
   const limit=2*1024*1024;

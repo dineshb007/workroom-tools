@@ -1,0 +1,126 @@
+// Optional integration checks, after python3 package.py. Uses playwright-core and installed Chrome.
+const {chromium}=require('playwright-core');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const base=pathToFileURL(path.resolve(__dirname,'../ship/offline/Workroom')+'/');
+const shots=process.env.SCREENSHOTS;
+const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-test.json')));
+(async()=>{
+ const {all,small,skillTotal}=await import('../library/catalogue.mjs');
+ const browser=await chromium.launch({channel:'chrome',headless:true});
+ const errors=[],unwanted=[],failures=[];
+ try{
+  const p=await browser.newPage({viewport:{width:1280,height:900},acceptDownloads:true});
+  p.setDefaultTimeout(4600);
+  p.on('pageerror',e=>errors.push([p.url().split('/Workroom/').pop(),e.message]));
+  p.on('console',m=>{if(m.type()==='error'&&m.text().includes('Content Security'))errors.push(m.text().slice(0,180))});
+  await p.route(/^https?:/,route=>{unwanted.push(route.request().url());return route.abort()});
+  const go=async(slug='',query='')=>{await p.goto(new URL((slug?slug+'/':'')+'index.html'+query,base).href);assert.equal(await p.locator('h1').count(),1,slug)};
+  const layout=async slug=>{
+   const space=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+   if(space>1)failures.push([slug,p.viewportSize().width,space]);
+  };
+  const capture=async(name,selector)=>{
+   if(!shots)return;fs.mkdirSync(shots,{recursive:true});
+   await (selector?p.locator(selector):p).screenshot({path:path.join(shots,name+'-'+p.viewportSize().width+'.png'),animations:'disabled'});
+  };
+  for(const width of [1280,390,320]){
+   await p.setViewportSize({width,height:width>600?900:830});
+   for(const slug of ['','skills','learn','problems','local-lab','csv-notes','matrix-notes','research','json-study']){
+    await go(slug,slug==='learn'?'?t=11':'');await layout(slug);
+    if(width!==320)await capture(slug||'home');
+    if(!slug||slug==='skills'){
+     const count=slug?skillTotal:all.length;
+     assert.equal(await p.locator('[data-entry]:visible').count(),count);
+     await p.fill('#find','___noResult___');
+     assert(await p.isVisible('#no-results'));
+     await p.click('#no-results button');
+     assert.equal(await p.locator('[data-entry]:visible').count(),count);
+     await p.fill('#find','payment match');
+     assert(await p.locator('[data-key="payment-match"]').isVisible());
+     await p.fill('#find','');await p.selectOption('#sort-group',{index:1});
+     assert(await p.locator('[data-entry]:visible').count()<count);
+    }
+    if(slug==='learn'){
+     assert.equal(await p.getAttribute('#walk','data-stage'),'2');
+     await capture('walk','#walk');
+     await go('learn','?t=11&reduce=1');
+     assert(await p.evaluate(()=>document.documentElement.classList.contains('less-motion')));
+     await capture('still','#walk');
+     await p.click('[data-prompt="1"]');
+     await p.click('[data-step="4"]');
+     assert.match(await p.innerText('#sentence'),/delayed/);
+     await p.click('#advance');
+     assert.equal(await p.getAttribute('#walk','data-stage'),'0');
+     await p.locator('#temperature').press('End');await p.click('#another');
+     assert((await p.innerText('#sampled')).length>10);
+     await p.selectOption('#phrase','1');
+     assert.equal(await p.locator('#pieces bdi').count(),6);
+     await p.click('[data-lanes="16"]');
+     for(let j=0;j<4;j++)await p.click('#tick');
+     assert(await p.isDisabled('#tick'));await p.click('#reset-grid');
+     assert.equal(await p.locator('#tile-grid .done').count(),0);
+     await p.selectOption('#depth','16');assert.match(await p.innerText('#memory'),/16 GB/);
+     await p.click('[data-quiz="1"]');assert.match(await p.innerText('#quiz-reply'),/Exactly/);
+    }
+    if(slug==='local-lab'){
+     assert.match(await p.textContent('#lab-summary'),/4\/12.*0\/12/);
+     await p.selectOption('#mode','flip');assert.equal(await p.locator('#experiment-table tbody tr').count(),9);
+     await p.selectOption('#mode','both');assert.match(await p.innerText('#experiment-table'),/No requests/);
+     await p.selectOption('#platform','py');assert.match(await p.textContent('#commands'),/py check.py --test/);
+     const load=o=>p.setInputFiles('#lab-file',{name:'demo.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(o))});
+     await load({...report,model:'<img src=x>',rows:report.rows.map(r=>({...r,first:r.expected,reverse:r.expected}))});
+     await p.waitForFunction(()=>document.querySelector('#lab-summary').textContent.includes('12/12'));
+     assert.equal(await p.locator('#lab-summary img').count(),0);
+     await load({...report,rows:[]});
+     await p.waitForFunction(()=>document.querySelector('#lab-status').textContent.includes('original 12'));
+     await p.click('#reset-lab');assert.match(await p.innerText('#lab-summary'),/4\/12/);
+    }
+    if(slug==='matrix-notes'){
+     await p.click('#correct');assert.match(await p.textContent('#validity'),/upper triangular/);
+     await p.locator('#lower').press('Home');assert.match(await p.textContent('#validity'),/40 too low/);
+    }
+    if(slug==='problems'){
+     await p.fill('[name=subject]','Line in file');await p.fill('[name=detail]','user@example.org');
+     await p.fill('[name=expected]','Show line 4 & column 2');
+     await p.click('#ask [type=submit]');assert(await p.isHidden('#preview'));
+     await p.fill('[name=detail]','My <script> test file');await p.click('#ask [type=submit]');
+     const url=new URL(await p.getAttribute('#send','href'));
+     assert.equal(url.origin+url.pathname,'https://github.com/dineshb007/workroom-tools/issues/new');
+     assert.match(url.searchParams.get('body'),/line 4 & column 2/);assert.equal(await p.locator('#preview script').count(),0);
+     await p.selectOption('[name=route]','project');assert(await p.isHidden('#preview'));
+     await p.click('#ask [type=submit]');assert.match(await p.getAttribute('#send','href'),/^mailto:/);
+     await layout('mail draft');await go('problems','?type=project#share');assert.equal(await p.inputValue('[name=route]'),'project');
+     await p.route('https://api.github.com/**',r=>r.fulfill({json:[{title:'<b>Sample</b>',number:2},{pull_request:{},number:1,title:'Ignore'}],headers:{'access-control-allow-origin':'*'}}));
+     await p.click('#fetch');await p.waitForSelector('#public-list a');assert.equal(await p.locator('#public-list a').count(),1);
+     assert.equal(await p.locator('#public-list b').count(),0);
+     await p.route('https://api.github.com/**',r=>r.abort());
+     await p.click('#fetch');await p.waitForFunction(()=>document.querySelector('#load-state').textContent.includes('Couldn'));
+    }
+   }
+   if(width!==390)for(const t of all){
+    await go(t.path.slice(0,-1));
+    if(!t.category){
+     await p.click('#before [data-example]');assert(await p.isVisible('#headline'));
+    }else{
+     await p.click('#before-run [data-example]');
+     const results=await p.locator('#values dd').allTextContents();
+     assert.deepEqual(results,Object.values(t.result).map(String),t.id);
+     if(width===1280&&['payment-match','sheet-to-json','context-budget'].includes(t.id)){
+      const [download]=await Promise.all([p.waitForEvent('download'),p.click('#save-json')]);
+      const data=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
+      assert.deepEqual(data,t.id==='sheet-to-json'?JSON.parse(t.result.JSON):t.result);
+     }
+    }
+    await layout(t.id);
+    if(t.category){
+     await p.click('#clear');assert(await p.isHidden('#results'));
+    }
+   }
+   console.log('Checked width',width);
+  }
+  assert.deepEqual(errors,[]);assert.deepEqual(unwanted,[]);assert.deepEqual(failures,[]);
+  console.log('Verified',all.length,'tools including',small.length,'compact examples. No unintended network requests.');
+ }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

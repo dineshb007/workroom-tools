@@ -1,0 +1,39 @@
+{
+  "web-ai": [
+    {
+      "label": "Token counts and tool calls",
+      "url": "https://github.com/openai/tiktoken/issues/474",
+      "note": "A chat request can contain more tokens than the visible text."
+    },
+    {
+      "label": "A model that would not load",
+      "url": "https://github.com/ollama/ollama/issues/14557",
+      "note": "Memory headroom matters when a model file looks small enough."
+    },
+    {
+      "label": "Ollama generation metrics",
+      "url": "https://docs.ollama.com/api/generate",
+      "note": "Prompt and output timing fields use nanoseconds."
+    },
+    {
+      "label": "W3C heading structure",
+      "url": "https://www.w3.org/WAI/tutorials/page-structure/headings/",
+      "note": "A heading hierarchy expresses the relationship between sections."
+    },
+    {
+      "label": "Responsive images on MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images",
+      "note": "A browser combines width descriptors with the display size."
+    },
+    {
+      "label": "Clean links in Brave",
+      "url": "https://github.com/brave/brave-browser/wiki/Copy-clean-link",
+      "note": "Shared links can carry tracking parameters."
+    },
+    {
+      "label": "Paths on a project site",
+      "url": "https://github.com/orgs/community/discussions/188844",
+      "note": "A change to a site’s base path can leave local assets unreachable."
+    }
+  ]
+}

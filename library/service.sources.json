@@ -1,0 +1,68 @@
+{
+  "hospitality": [
+    {
+      "label": "Kitchen staff discuss prep counts on Reddit",
+      "url": "https://www.reddit.com/r/KitchenConfidential/comments/1tvnyni/do_you_guys_double_check_if_the_items_requested/",
+      "note": "Cooks describe how skipped stock counts lead to unnecessary prep. The batch list deducts counted portions before rounding."
+    },
+    {
+      "label": "Toast guidance on reservation limits",
+      "url": "https://support.toasttab.com/en/article/Get-Help-with-Toast-Tables-Online-Waitlist-Reservations",
+      "note": "The booking examples describe a cap on arriving diners per time interval. The pacing check groups arrivals by quarter hour."
+    },
+    {
+      "label": "Oracle room servicing categories",
+      "url": "https://docs.oracle.com/en/industries/hospitality/opera-cloud/26.2/ocsuh/t_rooms_managing_rooms.htm",
+      "note": "Separate departure and stayover effort settings informed the two time estimates in the cleaning workload tool."
+    },
+    {
+      "label": "Oracle group room allocations",
+      "url": "https://docs.oracle.com/en/industries/hospitality/opera-cloud/26.2/ocsuh/t_blocks_managing_room_and_rate_grid.htm",
+      "note": "The room grid distinguishes allocated and booked rooms. The group review compares the two on each night."
+    },
+    {
+      "label": "Oracle room inspection status",
+      "url": "https://docs.oracle.com/en/industries/hospitality/opera-cloud/26.5/ocsuh/t_getting_started_viewing_floor_plans.htm",
+      "note": "A separate inspection status informed the option to compare cleaned and inspected rooms where both lists are used."
+    }
+  ],
+  "clinic-office": [
+    {
+      "label": "Reddit discussion of same-day cancellations",
+      "url": "https://www.reddit.com/r/healthcare/comments/1t0k9ub/solution_for_no_shows_and_same_day_cancellations/",
+      "note": "A front desk discussion describes the difficulty of refilling cancellations from a waiting list. The slot review counts confirmed replacements by route."
+    },
+    {
+      "label": "NHS England guidance on appointment status",
+      "url": "https://digital.nhs.uk/data-and-information/data-tools-and-services/data-services/gp-appointments-data/data-quality-guidance-for-general-practices-using-emis-web/appointment-status",
+      "note": "Past appointments can have missing final outcomes. The attendance tool flags gaps for review and keeps them out of the rate."
+    },
+    {
+      "label": "NHS England notes on telephone queue data",
+      "url": "https://digital.nhs.uk/data-and-information/publications/statistical/cloud-based-telephony-data-in-general-practice/support-information",
+      "note": "Calls can end before or after joining the queue. Counts can include repeat callers, so the comparison uses calls entering the same queue."
+    }
+  ],
+  "field-service": [
+    {
+      "label": "A field technician asks about scheduling on Reddit",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1ubju19/im_a_field_technician_and_need_to_set_up_some/",
+      "note": "The discussion highlights narrow time windows, travel and parts availability. The route check and kit list address those separately."
+    },
+    {
+      "label": "Microsoft work order stages",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/field-service/work-order-status-booking-status",
+      "note": "The workflow separates service work from office review and distinguishes travel, work and breaks. These distinctions informed the closeout and time checks."
+    },
+    {
+      "label": "Microsoft field inventory transfers",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/field-service/inventory-purchasing-returns-overview",
+      "note": "The guidance describes transfers between technicians’ vehicles. The proposed movements pair each source van with a receiving van."
+    },
+    {
+      "label": "Microsoft recurring work order setup",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/field-service/set-up-agreements-work-orders",
+      "note": "Recurring bookings in service agreements informed the date list for repeated visits. The month-end rule is a local planning choice."
+    }
+  ]
+}

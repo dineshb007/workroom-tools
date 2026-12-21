@@ -3,13 +3,24 @@ import {readFileSync} from 'node:fs';
 import {tools} from './site/catalog.mjs';
 import {booking} from './lib/calendar.mjs';
 import {subtitles} from './lib/subtitles.mjs';
-import {redirects,inventory,toCSV} from './lib/tables.mjs';
+import {redirects,inventory,toCSV,mapCSVColumns} from './lib/tables.mjs';
+import {locateCSV} from './lib/locations.mjs';
 import {extractJSON} from './lib/json.mjs';
 import {meeting} from './lib/meeting.mjs';
 import {handover,campaigns,scope,printSize} from './lib/studio.mjs';
-const methods={booking,subtitles,redirects,inventory,extractJSON,meeting,handover,campaigns,scope,printSize};
+const methods={booking,subtitles,redirects,inventory,extractJSON,meeting,handover,campaigns,scope,printSize,locateCSV,mapCSVColumns};
 const [id,...args]=process.argv.slice(2);
-const selected=tools.find(t=>t.id===id);
+let selected=tools.find(t=>t.id===id);
+let detail;
+if(!selected) {
+  const {small}=await import('./library/catalogue.mjs');
+  const {sample,evaluate}=await import('./library/core.mjs');
+  const match=small.find(t=>t.id===id);
+  if(match){
+    selected={...match,sample:sample(match)};
+    detail=input=>evaluate(match,input);
+  }else if(!id||id==='--help') tools.push(...small);
+}
 function read(from) {
   const data=readFileSync(from);
   if (data.length>4*1024*1024) throw Error('Use inputs of 4 MiB or less.');
@@ -25,6 +36,8 @@ function params() {
     return obj;
   }
   if (id==='booking-overlap' && args.length===2) return {first:read(args[0]),second:read(args[1])};
+  if (id==='csv-locator' && args.length===1) return {csv:read(args[0])};
+  if (id==='headerless-csv' && args.length===2) return {csv:read(args[0]),names:read(args[1])};
   if (id==='subtitle-sync' && [3,5].includes(args.length)) {
     const [file,from1,to1,from2,to2]=args;
     return {srt:read(file),from1,to1,from2,to2};
@@ -38,6 +51,7 @@ if (!id || id==='--help') {
   console.log('Workroom · process local files\n'+tools.map(t=>'  '+t.id.padEnd(20)+t.title).join('\n')+
     '\n\nnode cli.mjs TOOL --sample | --input-example | --stdin\n'+
     'node cli.mjs booking-overlap first.ics second.ics\n'+
+    'node cli.mjs csv-locator file.csv\nnode cli.mjs headerless-csv file.csv names.txt\n'+
     'node cli.mjs subtitle-sync input.srt old1 new1 [old2 new2]\n'+
     'node cli.mjs sku-audit products.csv [header]\n'+
     'node cli.mjs redirect-map paths.csv\n'+
@@ -47,6 +61,8 @@ if (!id || id==='--help') {
     if (!selected) throw Error('Unknown tool. See --help.');
     if (args.length===1 && args[0]==='--input-example') {
       process.stdout.write(JSON.stringify(selected.sample,null,2)+'\n');
+    } else if(detail){
+      process.stdout.write(JSON.stringify(detail(params()),null,2)+'\n');
     } else {
       const result=methods[selected.run](params());
       const data=result.text??toCSV([result.cols,...result.rows]);

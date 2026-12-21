@@ -1,0 +1,6 @@
+service,previous,current,currency
+Storage,45.00,40.00,USD
+Database,72.50,100.00,USD
+Backups,0,12.50,USD
+Credits,-10.00,-15.00,USD
+Old test server,8,0,USD

@@ -1,0 +1,19 @@
+{
+  "office": [
+    {
+      "label": "Bank reconciliations using Excel",
+      "url": "https://www.reddit.com/r/Accounting/comments/1y428c3/bank_reconciliations_using_excel_gl_and_bank/",
+      "note": "A team needs to compare two exports and keep exceptions visible."
+    },
+    {
+      "label": "One transaction, many invoices",
+      "url": "https://www.reddit.com/r/Bookkeeping/comments/1hvyw06",
+      "note": "One-to-many payments require a separate review."
+    },
+    {
+      "label": "Repeated work after a handover",
+      "url": "https://github.com/openai/codex/issues/38931",
+      "note": "Keep explicit actions distinct from completed work and discussion."
+    }
+  ]
+}

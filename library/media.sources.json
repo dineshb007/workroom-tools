@@ -1,0 +1,73 @@
+{
+  "video": [
+    {
+      "label": "Gaps in numbered image renders",
+      "url": "https://github.com/ssoj13/scanseq-rs",
+      "note": "The sequence scanner shows why prefix, extension and frame number matter when locating missing renders. The checker also covers missing endpoints."
+    },
+    {
+      "label": "FFmpeg drop-frame numbering",
+      "url": "https://ffmpeg.org/doxygen/trunk/libavutil_2timecode_8c_source.html",
+      "note": "Used the ten-minute frame count and label adjustments to check drop-frame boundaries at 29.97 and 59.94 fps."
+    },
+    {
+      "label": "Adobe Premiere clip interpretation",
+      "url": "https://helpx.adobe.com/premiere/desktop/edit-projects/modify-clip-properties/change-the-frame-rate-of-a-clip.html",
+      "note": "Reinterpreting a clip changes its duration and can also change its sound. This informed the slow motion calculation and its audio check."
+    },
+    {
+      "label": "YouTube manual chapter timings",
+      "url": "https://support.google.com/youtube/answer/9884579?hl=en-GB",
+      "note": "The chapter check requires a zero start, at least three ordered entries and at least ten seconds per chapter, including the last one."
+    }
+  ],
+  "audio": [
+    {
+      "label": "A recording session with two reported sample rates",
+      "url": "https://www.reddit.com/r/audioengineering/comments/1obzjk9/",
+      "note": "A discussion about a session showing 48 kHz and an interface showing 44.1 kHz informed the warning to confirm the actual recording clock before changing anything."
+    },
+    {
+      "label": "Audacity track sample rates",
+      "url": "https://manual.audacityteam.org/man/audio_track_dropdown_menu.html",
+      "note": "Changing the rate assigned to existing samples changes their playback speed and pitch. That distinction underpins the wrong-rate estimate."
+    },
+    {
+      "label": "Audacity edits across labelled regions",
+      "url": "https://manual.audacityteam.org/man/edit_menu_labeled_audio.html",
+      "note": "Removing a region can shift the remaining audio left. The cut planner works from the end to preserve the original time references."
+    },
+    {
+      "label": "Apple Podcasts audio levels",
+      "url": "https://podcasters.apple.com/support/893-audio-requirements",
+      "note": "Apple discusses programme loudness and true peak together. The gain estimator treats them as separate constraints and lets the editor choose both targets."
+    },
+    {
+      "label": "UNSW musical note frequencies",
+      "url": "https://www.phys.unsw.edu.au/jw/notes.html",
+      "note": "The note and cents calculations use the equal-temperament frequency ratios and the A4 reference described by UNSW."
+    }
+  ],
+  "photography": [
+    {
+      "label": "Matching originals after a JPEG review",
+      "url": "https://www.reddit.com/r/photography/comments/1juayom/",
+      "note": "A photographer wanted to find RAW files with no corresponding JPEG. The checker reports missing and ambiguous pairs without changing the folder."
+    },
+    {
+      "label": "Lightroom Classic capture time adjustments",
+      "url": "https://helpx.adobe.com/in/lightroom-classic/desktop/organize-photos-in-lightroom-classic/metadata-basics-actions.html",
+      "note": "A capture time adjustment can move a group of photographs by the same offset. The preview tests that shift on a second image, including a change of date."
+    },
+    {
+      "label": "Nikon on neutral density filters",
+      "url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/the-joy-of-long-exposure-photography",
+      "note": "The moving-water example and fixed-aperture workflow reflect the use of a neutral density filter to lengthen exposures."
+    },
+    {
+      "label": "Depth of field and blur diameter",
+      "url": "https://www.kielia.de/photography/calculator/depth-of-field/",
+      "note": "The near and far limits use a chosen blur threshold and distances measured from the lens. The calculator identifies the distance reference explicitly."
+    }
+  ]
+}

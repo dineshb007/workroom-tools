@@ -1,0 +1,43 @@
+{
+  "architecture": [
+    {
+      "label": "FreeCAD discussion on choosing a drawing scale",
+      "url": "https://github.com/FreeCAD/FreeCAD/issues/8296",
+      "note": "A drafter could not change the view scale directly. The sheet planner gives a scale to look for in the drawing view settings."
+    },
+    {
+      "label": "Autodesk on plotting from model space",
+      "url": "https://help.autodesk.com/cloudhelp/2022/ENU/AutoCAD-Core/files/GUID-58CEA276-414D-4BE6-A878-C2AE054A399E.htm",
+      "note": "The worked examples relate plotted text heights to drawing units at each reduction ratio. This informs the model text table for fixed-height notes."
+    }
+  ],
+  "engineering": [
+    {
+      "label": "FreeCAD report on dimensions between offset circles",
+      "url": "https://github.com/freecad/freecad/issues/28223",
+      "note": "The report highlights confusion between horizontal or vertical dimensions and the direct distance. The point checker shows all three measurements."
+    },
+    {
+      "label": "NIST length units and the international inch",
+      "url": "https://www.nist.gov/pml/owm/si-units-length",
+      "note": "The exact 25.4 millimetres per inch conversion underpins both fractional and decimal workshop readings."
+    }
+  ],
+  "design": [
+    {
+      "label": "Stirling PDF discussion on booklet layout",
+      "url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/705",
+      "note": "The request describes how covers and inside pages share opposite faces of a sheet. The page pairing tool shows both faces and excludes creep correction."
+    },
+    {
+      "label": "Adobe guide to booklet types",
+      "url": "https://helpx.adobe.com/indesign/desktop/print/print-booklets/booklet-types.html",
+      "note": "For a single saddle-stitched booklet the page total is a multiple of four. Binding direction affects the order within each pair."
+    },
+    {
+      "label": "Adobe guide to margins and columns",
+      "url": "https://helpx.adobe.com/indesign/desktop/create-and-organize-pages/create-documents/change-document-setup.html",
+      "note": "The column planner reserves both page margins and puts each gutter between adjacent columns."
+    }
+  ]
+}

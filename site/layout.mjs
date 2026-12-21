@@ -17,10 +17,10 @@ const lead=(n=0)=>String(n+1).padStart(2,'0');
 export function directory(suffix) {
   return `<section class="hero"><div><span class="eyebrow">Creative Dinesh &nbsp; / &nbsp; Free tools</span>
   <h1>Workroom<span>.</span></h1>
-  <p>Ten small tools for the work between briefs. Check a booking, fix subtitles or clean up a CSV. Everything runs in your browser.</p></div>
+  <p>Twelve small tools for the work between briefs. Check a booking, fix subtitles or clean up a CSV. Everything runs in your browser.</p></div>
   <div class="deck" aria-hidden="true">${[1,2,0].map(i=>stamp(tools[i])).join('')}</div></section>
   <section id="directory" aria-label="Tool directory"><div class="bar"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input type="search" id="search" placeholder="Search the tools" aria-label="Search the tools"></label>
-  <div class="filters">${['',...new Set(tools.map(t=>t.group))].map(g=>`<button data-filter="${esc(g)}" aria-pressed="${!g}">${esc(g||'All')}</button>`).join('')}</div><span id="count" role="status">10 tools</span></div>
+  <div class="filters">${['',...new Set(tools.map(t=>t.group))].map(g=>`<button data-filter="${esc(g)}" aria-pressed="${!g}">${esc(g||'All')}</button>`).join('')}</div><span id="count" role="status">12 tools</span></div>
   <div class="cards">${tools.map((t,i)=>`<a class="tool" data-group="${esc(t.group)}" href="${t.id}/${suffix}">
     ${stamp(t)}<div><small>${lead(i)} / ${esc(t.group)}</small><h2>${esc(t.title)}</h2>
     <p>${esc(t.summary)}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`).join('')}</div>
@@ -61,7 +61,7 @@ export function toolPage(t,i,links,suffix) {
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
   <section class="notes"><div><h2>How to use it</h2><p>${esc(t.how)}</p></div>
   <div><h2>What to check</h2><p>${esc(t.limit)}</p></div></section>
-  <div class="resources"><span>Further reading</span> ${t.id==='booking-overlap'||t.id==='json-extract'?'<a href="../field-report.pdf">Field report (PDF) ↗</a>':''} ${links.map((url,n)=>`<a rel="noreferrer" href="${esc(url)}">${url.includes('shopify.com')?'Shopify Community':'r/'+url.split('/')[4]} ${n+1} ↗</a>`).join(' ')}
+  <div class="resources"><span>Further reading</span> ${t.id==='booking-overlap'||t.id==='json-extract'?'<a href="../field-report.pdf">Field report (PDF) ↗</a>':''} ${links.map((url,n)=>`<a rel="noreferrer" href="${esc(url)}">${url.includes('shopify.com')?'Shopify Community':url.includes('github.com')?'GitHub issue #'+url.split('/').pop():'r/'+url.split('/')[4]}${url.includes('github.com')?'':' '+(n+1)} ↗</a>`).join(' ')}
   ${t.ref?`<a href="${esc(t.ref[1])}" rel="noreferrer">${esc(t.ref[0])} ↗</a>`:''}
   ${t.id==='json-extract'?`<a href="../json-study/${suffix}">Read the test report →</a>`:''}</div>
   <div class="next"><a href="../${related.id}/${suffix}">Also try ${esc(related.title)} →</a>

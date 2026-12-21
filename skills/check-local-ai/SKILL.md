@@ -1,0 +1,40 @@
+---
+name: check-local-ai
+description: Check whether a local Ollama or LM Studio server answers and whether Ollama lists a requested local text model. Use for connection checks or an optional fictional task that tests sensitivity to answer order.
+---
+
+# Check local AI
+
+For a request such as “Is Ollama running here without downloading anything?”, start with the connection check only. Run the matching command from this skill folder using Python 3. Use the machine running the server. If the assistant runs elsewhere, explain that its loopback address belongs to that other environment.
+
+## Check the server
+
+For Ollama on port 11434, run
+
+```sh
+python3 scripts/check.py
+```
+
+For LM Studio on port 1234, run
+
+```sh
+python3 scripts/check.py --lm-studio
+```
+
+Add `--port` with a different port number only when the user has identified it. Leave services, network settings and downloads unchanged.
+
+- If Ollama answers but the requested model is missing, report both facts. Exit code 2 can mean the default tag was absent even when other models are available. For a known local text model, repeat with `--model` and its exact tag.
+- If LM Studio answers, give the model count. This check stops at the model list.
+- If there is no reply, report the port and the observed failure. Check the selected server and port before drawing conclusions about installation.
+
+## Test replies only when requested
+
+Confirm that the selected Ollama model runs locally. The trial makes 24 generation requests using 12 invented hotel messages, each with the choices in both orders. Tell the user the workload before running it. Use the following example only if this exact model is already present.
+
+```sh
+python3 scripts/check.py --model smollm2:135m-instruct-q4_K_M --test
+```
+
+For a requested saved report, add `--save` with a new JSON path. Keep real customer messages out of the trial.
+
+Report valid replies out of 24 and the first-order, reversed-order and both-correct counts out of 12. Report changed answers separately. Check the affected pairs for missing replies before attributing changes to order. Treat any failures as examples for review. This small exercise cannot establish reliability on other tasks.
