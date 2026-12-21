@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Pixel Zeus Universe — play an animation at 10 and 30 fps | Creative Dinesh</title><meta name="description" content="See how timing changes a pixel animation. Watch a courier catch a bolt of inspiration, then step through the moment the light comes on.">
+<link rel="canonical" href="https://dineshb007.github.io/workroom-tools/pixel-animation/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/pixel-animation/">
+<meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/pixel-animation.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel Zeus Universe — Zeus holds a gold lightning bolt above a city in the clouds.">
+<meta property="og:site_name" content="Workroom by Creative Dinesh">
+<meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/pixel-animation.png">
+<meta name="twitter:image:alt" content="Pixel Zeus Universe — Zeus holds a gold lightning bolt above a city in the clouds."><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Pixel Zeus Universe — play an animation at 10 and 30 fps"><meta property="og:description" content="See how timing changes a pixel animation. Watch a courier catch a bolt of inspiration, then step through the moment the light comes on."><meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../hub.css">
+<link rel="stylesheet" href="../pixel-animation/timing.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Pixel Zeus Universe — play an animation at 10 and 30 fps","url":"https://dineshb007.github.io/workroom-tools/pixel-animation/","description":"See how timing changes a pixel animation. Watch a courier catch a bolt of inspiration, then step through the moment the light comes on.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","headline":"Pixel Zeus Universe — play an animation at 10 and 30 fps","dateCreated":"2026-12-21"}</script>
+<script defer src="../pixel-animation/runner.js"></script><script defer src="../pixel-animation/film.js"></script><script defer src="../pixel-animation/sound.js"></script><script defer src="../pixel-animation/timing.js"></script></head>
+<body class="page-home "><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
+ <nav aria-label="Main"><a href="../#directory">Tools</a><a href="../skills/">Skills</a><a href="../learn/">Learn AI</a><a href="../research/">Research</a><a href="../problems/">Open problems</a></nav>
+ <a class="solid hire" href="../problems/?type=project#share">Work with me ↗</a></header>
+<main id="main"><noscript>Enable JavaScript to use the interactive controls.</noscript><article class="study">
+   <div class="study-title"><div><small>Animation / Field note 06</small>
+    <h1>Pixel Zeus Universe<span>.</span></h1></div>
+    <p>Can you spot the first spark? Play the scene, then step through the lightning one frame at a time.</p></div>
+   <div class="theatre">
+    <div class="scene">
+     <canvas id="scene" width="896" height="504" role="img" aria-label="A courier by the water at night. Zeus sends down a spark of inspiration." aria-describedby="action"></canvas>
+     <div class="zeus-title" hidden><img src="art/wordmark.svg" alt="Pixel Zeus"><b>Universe</b></div>
+     <button class="tap" type="button" id="tap" disabled>Play</button>
+     <p id="film-status" role="status">Loading the harbour…</p>
+    </div>
+    <div class="desk">
+     <div class="chapter"><small id="chapter">The strike</small><p id="action">A bolt crosses the sky. The bulb starts to light up.</p></div>
+     <div class="clock"><strong id="counter">4.200</strong><span> / 9.00 s</span></div>
+     <label class="sr" for="frame">Animation frame</label>
+     <input type="range" id="frame" min="0" max="270" value="126" step="1" disabled>
+     <div class="transport">
+      <button type="button" id="play" class="play" disabled>Play scene</button>
+      <button type="button" id="back" title="Previous frame" aria-label="Previous frame" disabled>‹</button>
+      <button type="button" id="step" title="Next frame" aria-label="Next frame" disabled>›</button>
+     </div>
+     <div class="sampling">
+      <div role="group" aria-label="Frames per second"><button type="button" data-fps="10" aria-pressed="false" disabled>10 fps</button><button type="button" data-fps="30" aria-pressed="true" disabled>30 fps</button></div>
+      <button type="button" id="sound" aria-pressed="false" disabled>Sound off</button>
+     </div>
+     <p class="current" id="interval">One step takes 33.3 milliseconds.</p>
+    </div>
+    <div class="cuts" role="group" aria-label="Jump to a scene"><button type="button" data-at="1.2" data-caption="A courier runs along the harbour, looking for an answer." aria-pressed="false" disabled><small>01</small> The search</button><button type="button" data-at="3.6" data-caption="Zeus sees the courier and draws back his arm." aria-pressed="false" disabled><small>02</small> The wind-up</button><button type="button" data-at="4.2" data-caption="A bolt crosses the sky. The bulb starts to light up." aria-pressed="true" disabled><small>03</small> The strike</button><button type="button" data-at="5.3" data-caption="The courier holds up a hand. Zeus smiles." aria-pressed="false" disabled><small>04</small> The idea</button><button type="button" data-at="8.2" data-caption="The city falls away. Zeus sits on his throne." aria-pressed="false" disabled><small>05</small> Olympus</button></div>
+   </div>
+   <div class="lesson">
+    <div><small>Try this / 10 seconds</small><h2>When does the bulb light up?</h2>
+     <p>Pick <b>The strike</b> at 10 fps. Step back once. Now step forward once. The bulb appears in a single jump. At 30 fps you can see it grow.</p>
+     <p>Both versions run for nine seconds. The difference is how often we draw a new picture. A slow device may skip some pictures during playback. The arrow buttons show each one.</p>
+     <button type="button" class="outline" id="compare" disabled>Try the strike at 10 fps ↗</button>
+    </div>
+    <div><small>Behind the scene</small><h2>The first frame after the cue</h2>
+     <p>The bulb starts growing at <b>4.115 seconds</b>. A frame can only show what has happened by the time we draw it.</p>
+     <table><caption class="sr">First scheduled picture after the bulb starts growing</caption>
+      <thead><tr><th scope="col">Rate</th><th scope="col">Frame time</th><th scope="col">Wait</th></tr></thead>
+      <tbody><tr><th scope="row">10 fps</th><td>4.200 s</td><td>85 ms</td></tr>
+       <tr><th scope="row">30 fps</th><td>4.133 s</td><td>18.3 ms</td></tr></tbody></table>
+     <p>Round 4.115 × the frame rate up to the next whole number. Divide by the rate to get the time. The table shows rounded values for this scene.</p>
+    </div>
+   </div>
+   <details class="credits"><summary>Read the story and see how we made it</summary>
+    <p>A courier runs out of ideas on a rainy night. From the clouds, Zeus spots the problem. His lightning turns into a light bulb. The courier looks up. Zeus smiles, the city fades and the throne comes into view. Every idea starts with a spark.</p>
+    <p>We drew the courier in pixels and wrote the rain, lightning and motion in JavaScript. The character and landscape illustrations were made with image generation for Pixel Zeus. Your browser plays our original music, <i>Last Ferry</i>, if you turn sound on.</p>
+    <p>The controls sample the same scene at two rates. The bolt changes shape as it travels. The times above come from the scene clock. Your screen and browser can introduce extra delay.</p>
+    <a href="https://github.com/dineshb007/workroom-tools/tree/main/site/motion">See the animation code on GitHub ↗</a>
+   </details>
+   <div class="next"><a href="../srt-precision/">Try a subtitle timing experiment →</a>
+    <a href="../problems/?type=project#share">Work with me on an animation ↗</a></div>
+  </article></main>
+<footer><span>Built by <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Dubai</span>
+ <a href="../local-lab/">Local AI Lab</a><a href="../problems/#share">Report a problem</a>
+ <a class="outline" download href="../downloads/workroom-source.zip">Source code ↓</a><a href="https://github.com/dineshb007/workroom-tools" rel="noreferrer">GitHub ↗</a><a href="https://pixelzeus.com/">Pixel Zeus ↗</a></footer>
+</div></body></html>

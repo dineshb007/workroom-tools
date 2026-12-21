@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 192 38" role="img" aria-label="Pixel Zeus">
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#fffde0"/><stop offset=".18" stop-color="#fff6bb"/><stop offset=".49" stop-color="#ffd371"/><stop offset=".5" stop-color="#e99241"/><stop offset=".78" stop-color="#ffc95b"/><stop offset="1" stop-color="#fff1a2"/>
+    </linearGradient>
+    <g id="name" fill-rule="evenodd" stroke-linejoin="miter">
+      <path d="M4 7H18V8H20V10H22V18H20V20H18V21H10V27H4ZM10 11V17H16V11Z"/>
+      <path d="M24 7H34V11H32V23H34V27H24V23H26V11H24Z"/>
+      <path d="M36 7H42V10H44V13H48V10H50V7H56V12H54V15H52V19H54V22H56V27H50V24H48V21H44V24H42V27H36V22H38V19H40V15H38V12H36Z"/>
+      <path id="e" d="M58 7H75V11H64V15H73V19H64V23H75V27H58Z"/>
+      <path d="M78 7H84V23H93V27H78Z"/>
+      <path d="M105 7H124V13H122V15H120V17H118V19H116V21H114V23H124V27H105V21H107V19H109V17H111V15H113V13H115V11H105Z"/>
+      <use xlink:href="#e" x="69"/>
+      <path d="M147 7H153V23H159V7H165V24H163V26H161V27H151V26H149V24H147Z"/>
+      <path d="M172 7H187V11H174V15H185V16H187V18H188V24H186V26H184V27H168V23H182V19H171V18H169V17H168V10H170V8H172Z"/>
+    </g>
+    <path id="flash" d="M99 3H105V6H103V10H101V14H104V17H102V20H100V23H98V27H96V31H94V26H95V21H96V18H92V15H94V11H96V7H98V3Z"/>
+    <path id="spark" d="M0 -4H1V-1H4V0H1V1H0V4H-1V1H-2V0H-4V-1H-1V-4Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <use xlink:href="#name" y="2.5" fill="#160f33" stroke="#160f33" stroke-width="3.5"/>
+    <use xlink:href="#name" y="2" fill="#b34053" stroke="#b34053" stroke-width=".84"/>
+    <use xlink:href="#name" y="1" fill="#673040" stroke="#673040" stroke-width="1.45"/>
+    <use xlink:href="#name" fill="url(#metal)" stroke="#ffefae" stroke-width=".32"/>
+    <use xlink:href="#flash" y="1" fill="#f27b57" stroke="#211039" stroke-width="2.2"/>
+    <use xlink:href="#flash" fill="#fff8cb" stroke="#ffcf56" stroke-width=".44"/>
+    <g fill="#fffefa"><use xlink:href="#spark" x="11" y="6"/><use xlink:href="#spark" x="173" y="26"/><use xlink:href="#spark" x="119" y="8"/></g>
+  </g>
+</svg>
