@@ -1,0 +1,37 @@
+diff --git a/libaegisub/include/libaegisub/ass/time.h b/libaegisub/include/libaegisub/ass/time.h
+index ef0a6c2..c942907 100644
+--- a/libaegisub/include/libaegisub/ass/time.h
++++ b/libaegisub/include/libaegisub/ass/time.h
+@@ -30,2 +30,4 @@ public:
+ 
++	int GetMilliseconds() const noexcept { return time; }
++
+ 	/// Get millisecond, rounded to centisecond precision
+diff --git a/src/audio_timing_dialogue.cpp b/src/audio_timing_dialogue.cpp
+index 873358d..1707ec1 100644
+--- a/src/audio_timing_dialogue.cpp
++++ b/src/audio_timing_dialogue.cpp
+@@ -263,4 +263,4 @@ public:
+ 			line = new_line;
+-			marker1.SetPosition(new_line->Start);
+-			marker2.SetPosition(new_line->End);
++			marker1.SetPosition(new_line->Start.GetMilliseconds());
++			marker2.SetPosition(new_line->End.GetMilliseconds());
+ 			return true;
+diff --git a/tests/tests/time.cpp b/tests/tests/time.cpp
+index 147a2d4..fa4a7bc 100644
+--- a/tests/tests/time.cpp
++++ b/tests/tests/time.cpp
+@@ -32,2 +32,12 @@ TEST(lagi_time, rounds_to_cs) {
+ 
++TEST(lagi_time, exact_ms_marker_round_trip) {
++	for (int ms = 2650; ms < 2660; ++ms) {
++		Time source(ms);
++		Time marker(source.GetMilliseconds());
++		EXPECT_EQ(ms, source.GetMilliseconds());
++		EXPECT_EQ(source.GetSrtFormatted(), marker.GetSrtFormatted());
++		EXPECT_EQ(ms < 2655 ? 2650 : 2660, int(source));
++	}
++}
++
+ TEST(lagi_time, cs_formatting) {

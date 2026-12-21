@@ -1,0 +1,18 @@
+.precision h1{font-size:clamp(46px,7vw,96px);line-height:.99;text-wrap:balance}
+.join{background:#e4daff;border:1.5px solid #151513;border-radius:23px;padding:clamp(18px,4vw,36px);margin:32px 0}
+.join svg{display:block;margin:16px 0;width:100%}
+.join .seconds,.join .ticks,.join .exact{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.join .seconds{font-size:clamp(17px,3vw,24px);letter-spacing:-.03em;margin-top:12px}
+.join strong{font-variant-numeric:tabular-nums}
+#boundary{appearance:auto;display:block;background:transparent;accent-color:#151513;width:calc(66.667% + 16px);height:44px;cursor:pointer;margin:0 auto;padding:0}
+.join .ticks{font-size:15px;font-weight:600;width:66.667%;margin:auto}
+.join .ticks span:first-child{transform:translateX(-50%)}
+.join .ticks span:last-child{transform:translateX(50%)}
+.join .exact{cursor:pointer;font-size:18px;font-weight:600;justify-content:start;flex-wrap:nowrap;min-height:44px}
+#exact{accent-color:#151513;margin:0 4px 0 0;width:23px;height:23px;flex:0 0 23px}
+.join output{display:block;font-size:clamp(36px,5vw,67px);font-weight:700;letter-spacing:-.058em;line-height:1;margin:18px 0}
+#hint{font-size:16px;line-height:1.42;color:#302640;margin-bottom:0}
+.precision details{margin-top:32px}
+.precision .tablebox td,.precision .tablebox th{min-width:0;text-align:left;padding:14px 10px;font-variant-numeric:tabular-nums}
+.precision tbody th{background:#e4daff;color:#151513;position:static}
+@media(max-width:460px){.precision .tablebox td,.precision .tablebox th{padding:11px 6px;font-size:14px}.precision .join small{letter-spacing:.035em}}

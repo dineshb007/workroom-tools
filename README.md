@@ -80,6 +80,8 @@ The other 102 tools cover web and AI, office work, hospitality, clinic administr
 
 ## Spot a subtitle overlap
 
+[Move a timing marker](https://dineshb007.github.io/workroom-tools/srt-precision/) to see why a caption can start a millisecond early. The [proposed change](docs/aegisub-448.patch.txt) joined all 200 synthetic pairs in the isolated test. It has not been tested in the full editor. With Python 3.10+, Git and a C++17 compiler, run `python3 tests/aegisub.py /path/to/Aegisub` against [the tested Aegisub revision](https://github.com/TypesettingTools/Aegisub/tree/c88144644c3d9f3aaa2a396f7fe5d5f832c6bf44). The test only patches temporary copies.
+
 [Try a 3 ms overlap](https://dineshb007.github.io/workroom-tools/subtitle-sync/?example=overlap). One cue ends at `00:00:02,003`. The next starts at `00:00:02,000`. The orange strip shows the three milliseconds they share. Cues that meet exactly have zero overlap.
 
 Choose **Check overlaps** to leave the original file alone. The CSV uses positions in the file and contains no dialogue. The checker counts every pair and lists the first 10,000. When you retime, it checks the new times too. A [reported timing issue](https://github.com/TypesettingTools/Aegisub/issues/448) prompted this check. [Two voices can also overlap on purpose](https://www.reddit.com/r/premiere/comments/1nfp8ok/overlapping_speech_in_an_srt_file/), so listen before you change anything.

@@ -1,6 +1,7 @@
 import {esc as h} from './layout.mjs';
 import {groups,primary,repo,read} from '../library/catalogue.mjs';
 import {learn} from './learn.mjs';
+import {precision} from './precision.mjs';
 import {firstChat} from './first-chat.mjs';
 const rows=JSON.parse(read('docs/hotel-test.json'));
 const paper=(id,label)=>`<a href="https://arxiv.org/abs/${id}">${label} ↗</a>`;
@@ -96,14 +97,15 @@ function matrix(s){
 }
 function research(s){
  const links=JSON.parse(read('site/discussions.json'));
- return `<section class="opening"><small>Creative Dinesh / Research &amp; notes</small><h1>What I tested<span>.</span></h1><p>Four short reports, the inputs behind them and the parts that still need work.</p></section>
+ return `<section class="opening"><small>Creative Dinesh / Research &amp; notes</small><h1>What I tested<span>.</span></h1><p>Five short reports, the inputs behind them and the parts that still need work.</p></section>
  <div class="case-grid">
  <article><small>Local AI / 02</small><h3>It works. Is it right?</h3><p>24 valid JSON replies from a small model. Nine routing decisions changed when the labels moved.</p><a href="../local-lab/${s}">Try the experiment →</a></article>
  <article><small>Development / 03</small><h3>Two CSV warnings, one row</h3><p>Find the correct line, even when one cell contains a line break.</p><a href="../csv-notes/${s}">Read the walkthrough →</a></article>
  <article><small>Maths / 04</small><h3>The cost of checking for zero</h3><p>A short input check can take longer than the calculation it protects.</p><a href="../matrix-notes/${s}">Move the diagonal entry →</a></article>
  <article><small>Data / 01</small><h3>When valid JSON changes your data</h3><p>Compare three ways of extracting an object from a reply. Inspect all 28 cases.</p><a href="../json-study/${s}">Read the study →</a></article>
  <article><small>Printable report</small><h3>Calendar and JSON checks</h3><p>441 pairs of stays, 28 synthetic model replies and the failures we found.</p><a href="../field-report.pdf">Field report (PDF) ↗</a></article>
- <article><small>Research requests</small><h3>What’s still open?</h3><p>Bring a small example or compare a different approach to the same problem.</p><a href="../problems/${s}">Open problems →</a></article></div>
+ <article><small>Video / 05</small><h3>One millisecond too soon</h3><p>Snap two captions together. See how an editor can leave an overlap or a gap, and try a proposed change.</p><a href="../srt-precision/${s}">Move the timing marker →</a></article></div>
+ <article class="report"><small>Research requests</small><h3>What’s still open?</h3><p>Bring a small example or compare a different approach to the same problem.</p><a href="../problems/${s}">Open problems →</a></article>
  <article class="report" id="papers"><h2>Eight papers worth reading</h2><p>These papers informed the questions below. Each suggestion is a way to test your own workflow. The authors have no connection with Workroom.</p>
  <ol>${references.map(([id,label,note])=>`<li>${paper(id,label)}<br>${h(note)}</li>`).join('')}</ol>
  <h2>Recent AI releases in plain English</h2>
@@ -115,7 +117,7 @@ function research(s){
  ${groups.map(g=>`<details><summary>${h(g.title)} · ${g.sources.length} references</summary><ul>${g.sources.map(v=>`<li><a href="${h(v.url)}">${h(v.label)} ↗</a><br>${h(v.note)}</li>`).join('')}</ul></details>`).join('')}</article>`;
 }
 export function editorial(ctx){
- const {page,put,s}=ctx;learn(ctx);firstChat(ctx);
+ const {page,put,s}=ctx;learn(ctx);firstChat(ctx);precision(ctx);
  put('experiments.js',read('site/experiments.js'));put('hotel-test.json',read('docs/hotel-test.json'));
  page('local-lab','How to run a local model and check its answers','Start with Ollama, read a local test report and compare the same hotel requests in two orders.',lab(s),null,{scripts:['experiments.js']});
  page('csv-notes','Why CSV errors can point to different rows','Reproduce two CSV warnings on one line, check malformed quotes and convert headerless files without losing the first record.',csv(s),null,{scripts:[]});

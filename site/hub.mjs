@@ -65,7 +65,7 @@ function skillsPage(s){
 }
 export function extendTool(html,t,base,s){
  const isCsv=['csv-locator','headerless-csv'].includes(t.id);
- return html.replace('<section class="notes">',`<div class="kit-line">${dl(base+'downloads/'+t.id+'.zip','Get the agent skill')}<a href="${base}skills/${s}">How to install</a>${fieldbook(t,base)}${isCsv?`<a href="${base}csv-notes/${s}">The original CSV reports →</a>`:''}</div><section class="notes">`)
+ return html.replace('<section class="notes">',`<div class="kit-line">${dl(base+'downloads/'+t.id+'.zip','Get the agent skill')}<a href="${base}skills/${s}">How to install</a>${fieldbook(t,base)}${t.id==='subtitle-sync'?`<a href="${base}srt-precision/${s}">The 1 ms timing test →</a>`:''}${isCsv?`<a href="${base}csv-notes/${s}">The original CSV reports →</a>`:''}</div><section class="notes">`)
  .replace('https://creativedinesh.com/#contact',base+'problems/'+s+'?type=project#share');
 }
 function field([name,label,type,value,low,high]){

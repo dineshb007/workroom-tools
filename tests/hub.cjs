@@ -30,9 +30,24 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
   };
   for(const width of [1280,390,320]){
    await p.setViewportSize({width,height:width>600?900:830});
-   for(const slug of ['','skills','learn','problems','first-chat','local-lab','csv-notes','matrix-notes','research','json-study']){
+   for(const slug of ['','skills','learn','problems','first-chat','srt-precision','local-lab','csv-notes','matrix-notes','research','json-study']){
     await go(slug,slug==='learn'?'?t=11':'');await layout(slug);
     if(width!==320)await capture(slug||'home');
+    if(slug==='srt-precision'){
+     assert.equal(await p.textContent('#join-result'),'1 ms overlap');
+     await p.focus('#boundary');
+     await p.keyboard.press('Home');
+     assert.match(await p.textContent('#join-result'),/exactly/);
+     for(let n=1;n<=10;n++){
+      await p.keyboard.press('ArrowRight');
+      const msg=n===10?'Both cues meet exactly.':n<5?n+' ms overlap':(10-n)+' ms gap';
+      assert.equal(await p.textContent('#join-result'),msg);
+      await p.check('#exact');
+      assert.equal(await p.textContent('#join-time'),await p.textContent('#end-time'));
+      await p.uncheck('#exact');await p.focus('#boundary');
+     }
+     await layout('precise subtitles');
+    }
     if(!slug||slug==='skills'){
      const count=slug?skillTotal:all.length;
      assert.equal(await p.locator('[data-entry]:visible').count(),count);
