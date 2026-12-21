@@ -21,14 +21,15 @@ export const tools=[
 },
 {
  id:'subtitle-sync',run:'subtitles',title:'SRT subtitle sync',group:'Creative',color:'#cbb7ff',icon:'subtitles',
- summary:'Correct a fixed delay or gradual subtitle drift with one or two lines of known timing. Download a new SRT.',
+ summary:'Find overlapping captions or fix a delay that changes as the video plays. Download a timing report or a new SRT.',
  action:'Retime subtitles',example:'Move the first line by one second and the last by three. See the middle line adjust by two.',
  fields:[area('srt','Subtitle file','Paste UTF-8 SRT text or choose a file.','.srt'),
  timing('from1','First subtitle time','00:00:10,000'),timing('to1','First spoken time','00:00:11,000'),
  timing('from2','Later subtitle (optional)','00:10:10,000'),timing('to2','Later speech (optional)','00:10:13,000')],
+ reviewExample:{srt:'1\n00:00:01,000 --> 00:00:02,003\nStill raining?\n\n2\n00:00:02,000 --> 00:00:03,000\nOnly a little.',reviewOnly:true},
  sample:{srt,from1:'00:00:10,000',to1:'00:00:11,000',from2:'00:10:10,000',to2:'00:10:13,000'},
- how:'Pick a line near the start, then enter its subtitle time and when you hear it. For drift, repeat with a line near the end. Leave the later pair blank to move every cue by the same amount.',
- limit:'Two points give a linear correction, rounded to milliseconds. This cannot recover missing scenes, translate dialogue or fix a jump caused by a cut. A cue that would start before zero stops the export.',
+ how:'Choose Check overlaps to review the original file. To change the timing, enter a cue time and when you hear it. For drift, add another pair near the end. Check the middle of the video too.',
+ limit:'The check compares all cue pairs after rounding to milliseconds. Two speakers can overlap on purpose. Review the flagged times before making changes. A shift cannot repair a cut or recover a missing scene.',
  service:'a media production workflow'
 },
 {

@@ -48,12 +48,14 @@ export function toolPage(t,i,links,suffix) {
   <form id="inputs" data-tool="${t.id}" autocomplete="off" spellcheck="false">
   <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
   ${t.id==='shift-handover'?'<p class="help">Leave out guest details. Use one date per sheet.</p>':''}
-  <div class="fields">${t.fields.map(field).join('')}</div>
+  <div class="fields">${t.fields.map(f=>field(f)+(t.id==='subtitle-sync' && f.name==='srt'?
+    '<div class="wide cue-check"><button type="button" class="outline" id="check-overlaps">Check overlaps</button><span>Use the original file. Leave the times below blank.</span></div>':'')).join('')}</div>
   ${t.id==='meeting-overlap'?'<datalist id="zones"></datalist>':''}
   <div class="submit"><button class="solid">${esc(t.action)} →</button><small>${t.fields.some(f=>f.accept)?'UTF-8 · 2 MiB per file':'Local processing'}</small></div>
   <p id="status" role="status" tabindex="-1"></p></form>
   <section class="out" aria-label="Result">
   <div id="before"><span class="eyebrow">Try it first</span><h2>${esc(t.example)}</h2><button data-example class="outline">Run example →</button>
+  ${t.id==='subtitle-sync'?'<button type="button" class="outline" id="try-overlaps">Try a 3 ms overlap</button>':''}
   <p>No uploads or accounts. Refreshing this page clears the workspace.</p></div>
   <div id="after" hidden><span class="eyebrow">Result</span><h2 id="headline" tabindex="-1"></h2><p id="note"></p>
   <div id="table" tabindex="0" role="region" aria-label="Result table"></div>

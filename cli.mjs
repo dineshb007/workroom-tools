@@ -38,6 +38,8 @@ function params() {
   if (id==='booking-overlap' && args.length===2) return {first:read(args[0]),second:read(args[1])};
   if (id==='csv-locator' && args.length===1) return {csv:read(args[0])};
   if (id==='headerless-csv' && args.length===2) return {csv:read(args[0]),names:read(args[1])};
+  if (id==='subtitle-sync' && args[0]==='--check' && args.length===2)
+    return {srt:read(args[1]),reviewOnly:true};
   if (id==='subtitle-sync' && [3,5].includes(args.length)) {
     const [file,from1,to1,from2,to2]=args;
     return {srt:read(file),from1,to1,from2,to2};
@@ -53,6 +55,7 @@ if (!id || id==='--help') {
     'node cli.mjs booking-overlap first.ics second.ics\n'+
     'node cli.mjs csv-locator file.csv\nnode cli.mjs headerless-csv file.csv names.txt\n'+
     'node cli.mjs subtitle-sync input.srt old1 new1 [old2 new2]\n'+
+    'node cli.mjs subtitle-sync --check input.srt  (overlap CSV only)\n'+
     'node cli.mjs sku-audit products.csv [header]\n'+
     'node cli.mjs redirect-map paths.csv\n'+
     'node cli.mjs json-extract reply.txt  (or - for standard input)');
@@ -68,6 +71,8 @@ if (!id || id==='--help') {
       const data=result.text??toCSV([result.cols,...result.rows]);
       process.stdout.write(data.endsWith('\n')?data:data+'\n');
       process.stderr.write(result.headline+'\n');
+      if(result.overlaps?.total || id==='subtitle-sync' && !result.text)
+        process.stderr.write(result.note+'\n');
     }
   } catch(err) {
     const msg=err instanceof SyntaxError || err instanceof TypeError?'Invalid parameters or encoding. Check --input-example and UTF-8.':err.message;

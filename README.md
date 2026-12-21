@@ -64,7 +64,7 @@ Date equality can also mean a mirrored event. Check both systems before taking a
 | Command | Input | Primary export |
 | --- | --- | --- |
 | `booking-overlap` | Two all-day .ics files for one unit | Overlap and turnover CSV |
-| `subtitle-sync` | SRT and one or two timing pairs | Retimed UTF-8 SRT |
+| `subtitle-sync` | SRT alone or with one or two timing pairs | Overlap report or retimed UTF-8 SRT |
 | `sku-audit` | Comma-delimited product table | CSV of suspect lines |
 | `redirect-map` | A from,to CSV of root-relative paths | CSV with chains, conflicts, loops and endpoints |
 | `json-extract` | One standalone object or array in a reply | JSON preserving original numeric tokens |
@@ -78,6 +78,12 @@ Date equality can also mean a mirrored event. Check both systems before taking a
 
 The other 102 tools cover web and AI, office work, hospitality, clinic administration, field service, architecture, engineering, design, photography, audio and video. [See the full list](https://dineshb007.github.io/workroom-tools/#directory).
 
+## Spot a subtitle overlap
+
+[Try a 3 ms overlap](https://dineshb007.github.io/workroom-tools/subtitle-sync/?example=overlap). One cue ends at `00:00:02,003`. The next starts at `00:00:02,000`. The orange strip shows the three milliseconds they share. Cues that meet exactly have zero overlap.
+
+Choose **Check overlaps** to leave the original file alone. The CSV uses positions in the file and contains no dialogue. The checker counts every pair and lists the first 10,000. When you retime, it checks the new times too. A [reported timing issue](https://github.com/TypesettingTools/Aegisub/issues/448) prompted this check. [Two voices can also overlap on purpose](https://www.reddit.com/r/premiere/comments/1nfp8ok/overlapping_speech_in_an_srt_file/), so listen before you change anything.
+
 ## Use your own files
 
 Use new output filenames. Your shell can truncate a file if you redirect the command to the same input path.
@@ -85,6 +91,7 @@ Use new output filenames. Your shell can truncate a file if you redirect the com
 ```sh
 node cli.mjs booking-overlap examples/channel-a.ics examples/channel-b.ics
 node cli.mjs subtitle-sync examples/sample.srt 00:00:10 00:00:11 00:10:10 00:10:13
+node cli.mjs subtitle-sync --check examples/sample.srt
 node cli.mjs sku-audit examples/catalogue.csv
 node cli.mjs redirect-map examples/redirects.csv
 node cli.mjs json-extract examples/reply.txt

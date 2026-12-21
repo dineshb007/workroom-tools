@@ -39,6 +39,7 @@ if (form) {
     }
   }
   function invalidate() {
+    output.querySelector('.cue-plot')?.remove();
     status.textContent='';feedback.textContent='';
     output.hidden=true;empty.hidden=false;table.replaceChildren();raw.value='';actions.replaceChildren();
     pick('#sheet').textContent='';
@@ -130,9 +131,30 @@ if (form) {
     setTimeout(()=>URL.revokeObjectURL(href),30000);
     feedback.textContent='Download requested · '+name;
   }
-  function display({headline,note,rows,cols,text,filename}) {
+  function drawOverlap([left,right]) {
+    const start=right.start,end=Math.min(left.end,right.end),duration=end-start;
+    const from=Math.max(0,start-duration),until=end+duration;
+    const x=t=>Math.max(0,Math.min(420,420*(t-from)/(until-from)));
+    const figure=document.createElement('figure');figure.className='cue-plot';
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 420 86');svg.setAttribute('aria-hidden','true');
+    function bar(a,b,y,height,fill){
+      const rect=document.createElementNS(svg.namespaceURI,'rect');
+      for(const [k,v] of Object.entries({x:x(a),y,width:x(b)-x(a),height,fill}))rect.setAttribute(k,v);
+      svg.append(rect);
+    }
+    bar(from,until,9,28,'#f1f0eb');bar(from,until,49,28,'#f1f0eb');
+    bar(left.start,left.end,9,28,'#151513');bar(right.start,right.end,49,28,'#151513');
+    bar(start,end,0,86,'#ffdfcc');
+    bar(start,end,9,28,'#ff5728');bar(start,end,49,28,'#ff5728');
+    figure.append(element('figcaption','Cues '+left.number+' and '+right.number+' · '+duration+' ms together'),svg,
+      element('small','Zoomed in · '+(until-from)+' ms window. Shared time in orange, from '+stamp(start)+' to '+stamp(end)+'.'));
+    table.before(figure);
+  }
+  function display({headline,note,rows,cols,text,filename,first,overlaps},focus=true) {
     const csv=cols?toCSV([cols,...rows]):null;
     const value=text??csv;
+    if(first||overlaps?.first)drawOverlap(first||overlaps.first);
     if (rows?.length) {
       const grid=document.createElement('table');
       const group=grid.createTHead().insertRow();
@@ -151,26 +173,39 @@ if (form) {
     raw.value=value;
     pick('#sheet').textContent=text??'';
     action('Download '+filename.split('.').pop().toUpperCase(),()=>save(value,filename),true);
-    if (text && csv) action('Save CSV',()=>save(csv,filename.replace(/\.[^.]+$/,'.csv')));
+    if(overlaps?.total)action('Overlap CSV',()=>save(toCSV([overlaps.cols,...overlaps.rows]),'subtitle-overlaps.csv'));
+    if (text && csv) action(overlaps?.total?'All timings CSV':'Save CSV',()=>save(csv,filename.replace(/\.[^.]+$/,'.csv')));
     action('Copy',async()=>{
       try {await navigator.clipboard.writeText(value);feedback.textContent='Copied to clipboard.';}
       catch {raw.hidden=false;raw.focus();raw.select();feedback.textContent='Text selected. Press ⌘C or Ctrl+C.';}
     });
     if (config.id==='shift-handover' || config.id==='scope-change') action('Print',()=>window.print());
     output.hidden=false;empty.hidden=true;
+    if(!focus)return;
     pick('#headline').focus({preventScroll:true});
     if (matchMedia('(max-width: 850px)').matches || output.getBoundingClientRect().top<0) output.scrollIntoView({block:'start'});
   }
-  function run(sample=false) {
+  function run(sample=false,reviewOnly=false,focus=true) {
     invalidate();
-    if (!form.reportValidity()) return;
+    if (!(reviewOnly?pick('[name=srt]',form):form).reportValidity()) return;
     try {
-      display(compute(readInputs()));
+      const inputs=readInputs();
+      if(reviewOnly)inputs.reviewOnly=true;
+      display(compute(inputs),focus);
       status.textContent=sample?'Sample loaded. Edit any field to try your own data.':'Done. Your results are ready.';
     } catch(err) {status.textContent=err.message;status.focus();}
   }
   form.onsubmit=e=>{e.preventDefault();run();};
+  setValues();
+  if(config.id==='subtitle-sync'){
+    pick('#check-overlaps').onclick=()=>run(false,true);
+    const example=focus=>{
+      setValues(config.reviewExample);
+      run(true,true,focus);
+    };
+    pick('#try-overlaps').onclick=()=>example(true);
+    if(new URLSearchParams(location.search).get('example')==='overlap')example(false);
+  }
   for (const button of all('[data-example]')) button.onclick=()=>{setValues(config.sample);run(true);};
   pick('#clear').onclick=()=>{setValues();pick('textarea,input:not([type=file]),select',form).focus();};
-  setValues();
 }

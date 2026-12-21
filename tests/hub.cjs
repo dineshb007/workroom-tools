@@ -115,6 +115,12 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
      await p.click('#fetch');await p.waitForFunction(()=>document.querySelector('#load-state').textContent.includes('Couldn'));
     }
    }
+   await go('subtitle-sync','?example=overlap');
+   assert.equal(await p.textContent('#headline'),'1 overlap to review');
+   assert.equal(await p.locator('#table').evaluate(el=>el.scrollHeight-el.clientHeight),0);
+   assert.equal(await p.locator('#table td').last().textContent(),'3');
+   await p.click('#clear');
+   assert.equal(await p.locator('.cue-plot').count(),0);
    if(width!==390)for(const t of all){
     await go(t.path.slice(0,-1));
     if(width===1280){

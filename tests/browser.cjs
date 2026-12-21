@@ -76,6 +76,30 @@ const expected={
       await p.click('.add');assert.equal(await p.locator('.entry').count(),before+1);
       await p.locator('.remove').last().click();assert.equal(await p.locator('.entry').count(),before);
      }
+     if(id==='subtitle-sync'){
+      await p.click('#clear');
+      await p.click('#try-overlaps');
+      assert.equal(await p.textContent('#headline'),'1 overlap to review');
+      assert.match(await p.textContent('.cue-plot'),/3 ms together/);
+      const [report]=await Promise.all([p.waitForEvent('download'),p.click('#actions button')]);
+      assert.equal(report.suggestedFilename(),'subtitle-overlaps.csv');
+      const csv=fs.readFileSync(await report.path(),'utf8');
+      assert.match(csv,/"00:00:02,000","00:00:02,003","3"/);
+      assert.doesNotMatch(csv,/raining/);
+      await p.fill('[name=from1]','0:00:00');
+      await p.fill('[name=to1]','0:00:01');
+      await p.click('.submit button');
+      await layout(id+' shifted');
+      assert.match(await p.textContent('.cue-plot'),/00:00:03,000/);
+      assert.match(await p.inputValue('#result'),/raining/);
+      assert.equal(await p.getByText('Overlap CSV',{exact:true}).count(),1);
+      await p.click('#check-overlaps');
+      assert.match(await p.textContent('.cue-plot'),/00:00:02,000/);
+      await p.fill('[name=srt]',sample.srt);
+      await p.click('#check-overlaps');
+      assert.equal(await p.textContent('#headline'),'No overlaps found');
+      assert.equal(await p.locator('.cue-plot').count(),0);
+     }
      if(id==='json-extract'){
       await p.fill('#response','{"x":"<img src=x onerror=alert(1)>"}');
       await p.click('.submit button');assert.equal(await p.locator('#after img').count(),0);
