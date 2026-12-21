@@ -35,6 +35,7 @@
  <button class="solid" id="save">Save text ↓</button><button class="outline" id="copy">Copy</button><button class="outline" id="save-json">JSON ↓</button><button class="outline" id="print">Print</button></div>
  <textarea id="copy-output" aria-label="Copy result" hidden readonly></textarea><p role="status" id="result-status"></p></div></section></div>
  <div class="kit-line"><a class="outline" download href="../../downloads/audio-transient-offset.zip">Get the agent skill ↓</a><a href="../../skills/">How to install</a><a class="fieldbook" href="../../workroom-fieldbook.pdf#page=53">Worked example · PDF p. 53</a><a href="https://github.com/dineshb007/workroom-tools/blob/main/library/audio.mjs">Source code ↗</a></div>
+ 
  <section class="notes"><div><h2>How to use it</h2><ol><li>Find the same transient on both tracks and read its sample position from a shared timeline origin.</li><li>Subtract the second position from the reference. A negative result means moving the second track earlier.</li><li>Nudge the second track, then compare another transient near the end and listen to the mix in mono.</li></ol></div>
  <div><h2>Check your example</h2><p>Move second track &nbsp;·&nbsp; <strong class="sample-check">720 samples earlier</strong></p><p>A single shift cannot correct changing clock drift. Check the start of the track before moving it earlier.</p></div></section>
  <div class="next"><a href="../audio-stem-lengths/">Also try Mix stem length check →</a><a href="../../problems/?type=project#share">Need this in your workflow? ↗</a></div></main>

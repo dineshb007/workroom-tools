@@ -28,5 +28,25 @@
  }
  get('copy-question').onclick=()=>copy('question','copy-note','Prompt');
  get('copy-model').onclick=()=>copy('model-name','model-note','Model name');
- window.addEventListener('pageshow',()=>form.reset());
+ get('copy-ctx').onclick=()=>copy('ctx-cmd','ctx-note','Command');
+ const plan=get('planned-tokens'),readout=get('room-left');
+ const sizes=document.querySelectorAll('.ctx-choices button');
+ const tokens=n=>n.toLocaleString('en-US');
+ let loaded=2048;
+ function updateContext(){
+  const total=plan.valueAsNumber,remaining=loaded-total;
+  sizes.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.size)===loaded)));
+  get('active-bar').setAttribute('width',loaded);
+  get('loaded-count').textContent=tokens(loaded);
+  get('plan-bar').setAttribute('width',total);
+  get('planned-count').textContent=tokens(total);
+  get('ctx-cmd').textContent=get('ctx-cmd').textContent.replace(/\d+$/,String(total));
+  get('ctx-note').textContent='';
+  readout.dataset.fit=String(remaining>=0);
+  readout.textContent=remaining<0?'Short by '+tokens(-remaining)+' tokens.':
+    remaining===0?'Exact fit. No room for extras.':tokens(remaining)+' tokens spare.';
+ }
+ sizes.forEach(b=>b.onclick=()=>{loaded=Number(b.dataset.size);updateContext()});
+ plan.oninput=updateContext;
+ window.addEventListener('pageshow',()=>{form.reset();updateContext()});
 })();
