@@ -17,6 +17,7 @@ export function film({root,stage,site,web,sample,standalone}) {
   '<meta property="og:url" content="'+canonical+'">','<meta property="og:title" content="'+title+'">',
   '<meta property="og:description" content="'+description+'">','<meta property="og:type" content="website">',
   '<meta property="og:image" content="'+site+'workroom.png">','<meta name="twitter:card" content="summary_large_image">'];
+ if(web)meta.push('<link rel="icon" href="../mark.svg">');
  const make=(target,single)=>{
   mkdirSync(target,{recursive:true});
   for(const file of ['crossing.png','last-ferry.mp4'])copyFileSync(from+file,target+file);

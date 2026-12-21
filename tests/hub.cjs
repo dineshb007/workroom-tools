@@ -312,6 +312,15 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
       version==='before'?'2 seconds early':'All five lines match');
   }
   await layout('last-ferry');
+  // The web player has a ZIP link before the subtitle links. Keep each file independent.
+  const webFerry=path.resolve(__dirname,'../ship/pages/last-ferry');
+  await p.goto(pathToFileURL(path.join(webFerry,'index.html')).href);
+  assert.equal(await p.getByText('Offline exercise ↓',{exact:true}).getAttribute('href'),'../downloads/last-ferry.zip');
+  for(const name of ['01-before.srt','02-after.srt']){
+   const [file]=await Promise.all([p.waitForEvent('download'),p.click('a[download="'+name+'"]')]);
+   assert.equal(file.suggestedFilename(),name);
+   assert.deepEqual(fs.readFileSync(await file.path()),fs.readFileSync(path.join(webFerry,name)));
+  }
   assert.deepEqual(errors,[]);assert.deepEqual(unwanted,[]);assert.deepEqual(failures,[]);
   console.log('Verified',all.length,'tools including',small.length,'compact examples. No unintended network requests.');
  }finally{await browser.close()}

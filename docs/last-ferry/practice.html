@@ -76,9 +76,12 @@ hgroup{padding:21px 0}hgroup p{font-size:1rem}.buttons{gap:7px}.buttons .pill{pa
 <script>
 const cues=%%CUES%%;
 // Local file links can navigate away even when they have a download attribute.
-document.querySelectorAll('a[download]').forEach((a,i)=>{
- a.href=URL.createObjectURL(new Blob([cues.files[i]],{type:'application/x-subrip;charset=utf-8'}))
-});
+if(location.protocol==='file:'){
+ ['01-before.srt','02-after.srt'].forEach((name,i)=>{
+  const link=document.querySelector('a[download="'+name+'"]');
+  link.href=URL.createObjectURL(new Blob([cues.files[i]],{type:'application/x-subrip;charset=utf-8'}));
+ });
+}
 const $=s=>document.querySelector(s);
 const movie=$('video'),state=$('#state'),help=$('#instruction');
 let version='before',selected=2,stop=null,whole=false;
