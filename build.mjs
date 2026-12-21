@@ -36,7 +36,10 @@ const pages=[];
 function page(slug,title,description,main,t,options={}) {
  const base=slug?'../'.repeat(slug.split('/').length):'',home=base+suffix;
  const scripts=options.scripts??(slug==='json-study'?[]:full&&!slug?['directory.js']:['workroom.js']);
- if(full&&t&&!t.category)main=hub.extendTool(main,t,base,suffix);
+ if(full&&t&&!t.category){
+  ({title,description}=hub.checks[slug]);
+  main=hub.extendTool(main,t,base,suffix);
+ }
  const canonical=site+(slug?slug+'/':'');
  pages.push(canonical);
  const json={'@context':'https://schema.org','@type':options.type||(t?'WebApplication':slug?'TechArticle':'CollectionPage'),
@@ -78,10 +81,10 @@ write(root+'/field-report.pdf',read('docs/field-report.pdf'));
 if(full)write(root+'/workroom-fieldbook.pdf',read('docs/workroom-fieldbook.pdf'));
 write(root+'/fixtures.json',JSON.stringify(detail,null,2)+'\n');
 const article=`<article class="report"><span class="eyebrow">Technical note 01 &nbsp; / &nbsp; 21 Dec 2026</span>
-<h1>When valid JSON changes your data<span>.</span></h1>
+<h1>${full?'Where does a JSON ID lose its last digit?':'When valid JSON changes your data<span>.</span>'}</h1>
 <p>By <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Workroom</p>
 <p>A customer ID should survive a copy and paste. Pass <code>{"id":9007199254740993}</code> through JavaScript’s ordinary parse and serialise sequence and the result contains <code>9007199254740992</code>. The file is valid. The ID has changed.</p>
-<h2>What did we test?</h2>
+${full?hub.numberCheck(suffix):''}<h2>What did we test?</h2>
 <p>Can a browser extract one intended object or array from a model reply without changing its tokens? This small engineering experiment uses ${detail.length} hand-written inputs. Half have a target and half should produce no output. They cover plain data, Markdown, extra prose, long numbers, malformed syntax and duplicate keys. No model or user data was sampled.</p>
 <p>The first method parses the entire reply and serialises it again. The second strips a single outer Markdown fence first. Workroom slices from the first opening delimiter to the last closing one, requires standalone lines, validates syntax, rejects duplicate names and formats the original tokens.</p>
 <h2>Results on the example set</h2>
@@ -95,7 +98,8 @@ ${table(['Method','Exact','Changed','Missed','Withheld','Unexpected output'],tot
 ${table(['Case',...totals.map(t=>t[0])],detail.map(r=>[r.label,...r.outcomes]))}
 <p>Reference · <a href="https://www.rfc-editor.org/rfc/rfc8259#section-6">RFC 8259 on number interoperability</a></p>
 <p><a class="solid" href="../json-extract/${suffix}">Try the extractor →</a></p></article>`;
-page('json-study','When valid JSON changes your data','A reproducible comparison of three JSON extraction methods on 28 synthetic cases, with exact outputs, limitations and fixtures.',article);
+if(full)page('json-study','JSON precision in Node.js with 28 test cases','See when a long ID changes by one. Run two checks in Node.js and compare three extraction methods on 28 examples, including duplicate keys and Markdown.',article);
+else page('json-study','When valid JSON changes your data','A reproducible comparison of three JSON extraction methods on 28 synthetic cases, with exact outputs, limitations and fixtures.',article);
 if(full)hub.expand({page,root,suffix,web});
 write(root+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(p=>'<url><loc>'+p+'</loc></url>').join('\n')+'\n</urlset>\n');
 console.log('Built '+pages.length+' pages in '+root);

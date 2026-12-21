@@ -2,6 +2,7 @@
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {all,home,read,groups} from './catalogue.mjs';
 import {sample} from './core.mjs';
+import {checks,checkCommand} from '../site/checks.mjs';
 const stage=process.env.WORKROOM_STAGE||'ship';
 if(!/^ship(?:-[a-zA-Z0-9_-]+)?$/.test(stage))throw Error('Invalid output folder');
 const byMethod={
@@ -64,6 +65,8 @@ for(const tool of all){
   answer=result.headline;
  }
  const exercise=local?tool.prompt:tool.example;
+ const check=checks[tool.id];
+ if(check)put('assets/check.json',encode(check.input,null,2));
  const description=tool.title+'. '+tool.summary+' Use when a request matches this task. Includes a local Node.js calculator and an example.';
  put('SKILL.md',`---
 name: ${tool.id}
@@ -98,7 +101,17 @@ Look for **${answer}**. For the user's values, pass one JSON object through stan
 
 Lead with the main finding and units. Include details needed to check it and one practical next action. Avoid repeating private inputs. Ask before writing a file or making a change.
 
-## Limits
+${check?`## ${check.question}
+
+Use the fictional data from ${mark('assets/check.json')}. In Terminal or Command Prompt, from this folder, run
+
+    ${checkCommand}
+
+Look for **${check.headline}**. ${check.answer}
+
+[Try the same example in Workroom](${home}${tool.path}?example=check#after).
+
+`:''}## Limits
 
 ${tool.limit}
 `);

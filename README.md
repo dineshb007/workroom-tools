@@ -26,6 +26,20 @@
 
 ![Workroom with a searchable tool directory and links to experiments and skills](docs/workroom.png)
 
+## Check the browser and the local script against each other
+
+Open the [print example](https://dineshb007.github.io/workroom-tools/print-size/#check). A photo fits a 6 × 4 inch print at 300 PPI. With bleed, it needs 75 more pixels on each axis. Choose **Try in a new tab** to see the numbers and keep your own work open.
+
+Download [print-size.zip](https://dineshb007.github.io/workroom-tools/downloads/print-size.zip), unzip it and open the folder containing `SKILL.md` in Terminal or Command Prompt. With Node.js 20 or newer, run
+
+```sh
+node scripts/run.mjs --stdin < assets/check.json
+```
+
+In PowerShell, use `cmd /c "node scripts/run.mjs --stdin < assets/check.json"`. Look for **282.353 PPI · below target** and a required size of 1,875 × 1,275 pixels. No AI service or extra package is needed.
+
+Each of the [12 file and team tools](#the-12-file-and-team-tools) includes a second example in its skill ZIP. The command stays the same. Try the [midnight meeting](https://dineshb007.github.io/workroom-tools/meeting-overlap/#check), the [redirect loop](https://dineshb007.github.io/workroom-tools/redirect-map/#check) or the [hotel checkout](https://dineshb007.github.io/workroom-tools/booking-overlap/#check).
+
 ## Check a booklet before you print
 
 In the [booklet planner](https://dineshb007.github.io/workroom-tools/library/booklet-page-pairs/), run the 14-page example. Choose the arrows under the orange covers to turn the pages. The two blanks go just before page 14, so the back cover stays on the outside. For a book that opens from the other side, select **Right** and get the result again.

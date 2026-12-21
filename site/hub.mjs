@@ -3,7 +3,8 @@ import {esc as h,stamp} from './layout.mjs';
 import {repo,home,groups,all,extras,primary,skillTotal,wrapped,read} from '../library/catalogue.mjs';
 import {board} from './problems.mjs';
 import {editorial} from './articles.mjs';
-export {all};
+import {checks,checkCommand} from './checks.mjs';
+export {all,checks};
 const pages=JSON.parse(read('docs/fieldbook-pages.json'));
 function fieldbook(t,base){
  const n=pages[t.id];
@@ -63,9 +64,33 @@ function skillsPage(s){
  <details class="fold"><summary>Try one example and check the answer</summary><p>Extract <strong>payment-match.zip</strong>. From its folder run <code>node scripts/run.mjs --sample</code>. The example matches one payment. Ask your assistant to explain the other rows without editing the ledger. For the full collection, unpack it first and choose individual skills. Review scripts before running them and use fictional data with cloud assistants.</p></details>
  ${directory(s,true)}`;
 }
+export function numberCheck(s){
+ return `<h2 id="check">Try it with a stock count</h2>
+ <p>The batch on the label is <strong>9007199254740995</strong>. With Node.js 20 or newer, run these commands one at a time. The first prints the label as text. The second reads those same digits as a JSON number.</p>
+ <pre><code>node -p "'9007199254740995'"
+node -p "JSON.parse('9007199254740995')"</code></pre>
+ <p>The first ends in <strong>995</strong>. The second ends in <strong>996</strong>. The number has already changed before you save or send the reply. Two nearby integers can share one JavaScript number at this size.</p>
+ <p><a href="../json-extract/${s}?example=check#after">Try the original stock count →</a> Check the text of the output. Keeping the original digits in the file helps, but the next app can still round them. When you control the format, send the batch as a quoted string and read it as text.</p>`;
+}
+function practice(t,base,s){
+ const c=checks[t.id];
+ const line=checkCommand.split(' ').map(word=>'<span>'+h(word)+'</span>').join(' ');
+ return `<section class="practice" id="check" aria-labelledby="check-title">
+ <div><span class="eyebrow">Second example</span><h2 id="check-title">${h(c.question)}</h2>
+ <p>${h(c.answer)}</p>
+ <a hidden id="try-check" class="outline" data-case="${h(JSON.stringify(c.input))}" href="${s}?example=check#after" target="_blank" rel="noopener">Try in a new tab ↗</a></div>
+ <div class="local-check"><h2>Run the same check locally</h2>
+ <p>Unzip <a download href="${base}downloads/${t.id}.zip">${t.id}.zip</a>. Open the folder containing <code>SKILL.md</code> in Terminal or Command Prompt. Use Node.js 20 or newer.</p>
+ <div class="check-command"><code id="check-command">${line}</code><button type="button" hidden id="copy-command">Copy command</button></div>
+ <span class="sr" role="status" id="command-status"></span>
+ <p>Look for <strong>${h(c.headline)}</strong> in the result.</p>
+ <details><summary>Using PowerShell?</summary><code>cmd /c "${line}"</code></details>
+ </div></section>`;
+}
 export function extendTool(html,t,base,s){
  const isCsv=['csv-locator','headerless-csv'].includes(t.id);
  return html.replace('<section class="notes">',`<div class="kit-line">${dl(base+'downloads/'+t.id+'.zip','Get the agent skill')}<a href="${base}skills/${s}">How to install</a>${fieldbook(t,base)}${t.id==='subtitle-sync'?`<a href="${base}srt-precision/${s}">The 1 ms timing test →</a><a href="${base}caption-order/${s}">Check Arabic caption order →</a>`:''}${t.id==='csv-locator'?`<a href="${base}csv-rows/${s}">Which row do I fix? →</a>`:''}${isCsv?`<a href="${base}csv-notes/${s}">The original CSV reports →</a>`:''}</div><section class="notes">`)
+ .replace('<div class="resources">',practice(t,base,s)+'<div class="resources">')
  .replace('https://creativedinesh.com/#contact',base+'problems/'+s+'?type=project#share');
 }
 function field([name,label,type,value,low,high]){

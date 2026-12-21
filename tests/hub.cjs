@@ -8,6 +8,7 @@ const shots=process.env.SCREENSHOTS;
 const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-test.json')));
 (async()=>{
  const {all,small,skillTotal}=await import('../library/catalogue.mjs');
+ const {checks,checkCommand}=await import('../site/checks.mjs');
  const pageMap=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/fieldbook-pages.json')));
  assert.equal(Object.keys(pageMap).length,114);
  assert.deepEqual(fs.readFileSync(new URL('workroom-fieldbook.pdf',base)),fs.readFileSync(path.resolve(__dirname,'../docs/workroom-fieldbook.pdf')));
@@ -237,6 +238,17 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
    assert.equal(await p.locator('#table td').last().textContent(),'3');
    await p.click('#clear');
    assert.equal(await p.locator('.cue-plot').count(),0);
+   for(const [id,c] of Object.entries(checks)){
+    await go(id,'?example=check#after');
+    assert.equal(await p.textContent('#headline'),c.headline,id);
+    assert.equal(await p.textContent('#check-command'),checkCommand,id);
+    assert.equal(await p.textContent('#check-title'),c.question);
+    assert.equal(await p.locator('#try-check').getAttribute('target'),'_blank');
+    assert.deepEqual(JSON.parse(await p.locator('#try-check').getAttribute('data-case')),c.input);
+    assert.deepEqual(JSON.parse(fs.readFileSync(new URL('../../skills/'+id+'/assets/check.json',base))),c.input);
+    await p.locator('#check summary').click();
+    await layout(id+' second example');
+   }
    if(width!==390)for(const t of all){
     await go(t.path.slice(0,-1));
     if(width===1280){
@@ -247,12 +259,20 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
      await p.click('#copy-link');
      assert.equal(await p.evaluate(()=>window.testLink),'https://dineshb007.github.io/workroom-tools/'+t.path,t.id);
      assert.match(await p.textContent('#link-status'),/copied/);
+     if(checks[t.id]){
+      await p.click('#copy-command');
+      assert.equal(await p.evaluate(()=>window.testLink),checkCommand);
+     }
     }
     if(width===320&&['booking-overlap','booklet-page-pairs'].includes(t.id)){
      await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:null}));
      await p.click('#copy-link');
      assert.equal(await p.inputValue('#link-status input'),'https://dineshb007.github.io/workroom-tools/'+t.path);
      await layout(t.id+' blocked clipboard');
+     if(checks[t.id]){
+      await p.click('#copy-command');
+      assert.equal(await p.evaluate(()=>window.getSelection().toString()),checkCommand);
+     }
     }
     const link=await p.locator('a.fieldbook').getAttribute('href');
     assert.equal(new URL(link,p.url()).href,new URL('workroom-fieldbook.pdf#page='+pageMap[t.id],base).href,t.id);

@@ -104,6 +104,15 @@ def check_tool(slot):
     assert json.loads(run([*cli,'--input-example']))==json.loads(example)
     data=json.loads(run(['node',script,'--sample']))
     assert data==json.loads(run(['node',script,'--stdin'],example))
+    second=folder/'assets/check.json'
+    if 'headline' in data:
+        fixture=second.read_bytes()
+        assert json.loads(fixture)!=json.loads(example), slot
+        check=json.loads(run(['node',script,'--stdin'],fixture))
+        assert check['headline'] in (folder/'SKILL.md').read_text(), slot
+        assert check['headline'] in (public/slot/'index.html').read_text(), slot
+        assert 'assets/check.json' in (folder/'SKILL.md').read_text(), slot
+        assert run([*cli,'--stdin'],fixture), slot
     if slot=='booking-overlap':
         cancel=(folder/'assets/cancellation.json').read_bytes()
         report=run(['node',script,'--stdin'],cancel)
