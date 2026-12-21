@@ -9,6 +9,9 @@ body{overflow-wrap:anywhere}
 #before-run h2{font-size:clamp(24px,2.25vw,36px);line-height:1.13}
 #before-run .outline,#before-run p{margin-top:14px}
 .kit-line{padding-top:16px}
+#link-status{font-size:15px;font-weight:500;min-width:0;max-width:100%}
+#link-status:empty{display:none}
+#link-status input{width:min(100%,24em);font:inherit}
 .main-hero{padding:clamp(28px,4vw,64px) 0}
 .portals,.guides,.case-grid,.kits,.entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .portals{gap:0;border:var(--line);border-radius:18px;overflow:hidden;margin:0 0 32px}
