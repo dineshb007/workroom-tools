@@ -1025,6 +1025,31 @@ if (form) {
   }
   form.onsubmit=e=>{e.preventDefault();run();};
   setValues();
+  const practice=pick('#try-check');
+  if(practice){
+    practice.hidden=false;
+    const copy = pick('#copy-command');
+    const code = pick('#check-command');
+    const commandStatus = pick('#command-status');
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copy.textContent = 'Copied';
+        commandStatus.textContent = 'Command copied.';
+      } catch {
+        window.getSelection().selectAllChildren(code);
+        copy.textContent = 'Select Copy on your device';
+        commandStatus.textContent = 'Command selected. Choose Copy on your device.';
+      }
+    });
+    copy.addEventListener('blur', () => { copy.textContent = 'Copy command'; });
+    // The URL selects the built-in case. Values never come from the query string.
+    if(new URLSearchParams(location.search).get('example')==='check'){
+      setValues(JSON.parse(practice.dataset.case));
+      run(true,false,false);
+    }
+  }
   if(config.id==='booking-overlap'){
     for (const name of ['moved','cancelled']) {
       const example=focus=>{setValues(config[name+'Example']);run(true,false,focus);};

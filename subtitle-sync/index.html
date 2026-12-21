@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Free SRT subtitle sync | Creative Dinesh</title><meta name="description" content="Find overlapping captions or fix a delay that changes as the video plays. Download a timing report or a new SRT.">
+<title>Move SRT subtitles 750 ms earlier | Creative Dinesh</title><meta name="description" content="Try a fixed 750 ms correction on two subtitle cues. See both start times, check the durations and repeat the test locally with Node.js.">
 <link rel="canonical" href="https://dineshb007.github.io/workroom-tools/subtitle-sync/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/subtitle-sync/">
 <meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/subtitle-sync.png">
 <meta property="og:image:type" content="image/png">
@@ -12,12 +12,12 @@
 <meta property="og:site_name" content="Workroom by Creative Dinesh">
 <meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/subtitle-sync.png">
 <meta name="twitter:image:alt" content="SRT subtitle sync — Example. Middle cue · 05:12"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Free SRT subtitle sync"><meta property="og:description" content="Find overlapping captions or fix a delay that changes as the video plays. Download a timing report or a new SRT."><meta property="og:type" content="website">
+<meta property="og:title" content="Move SRT subtitles 750 ms earlier"><meta property="og:description" content="Try a fixed 750 ms correction on two subtitle cues. See both start times, check the durations and repeat the test locally with Node.js."><meta property="og:type" content="website">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../hub.css">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free SRT subtitle sync","url":"https://dineshb007.github.io/workroom-tools/subtitle-sync/","description":"Find overlapping captions or fix a delay that changes as the video plays. Download a timing report or a new SRT.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Move SRT subtitles 750 ms earlier","url":"https://dineshb007.github.io/workroom-tools/subtitle-sync/","description":"Try a fixed 750 ms correction on two subtitle cues. See both start times, check the durations and repeat the test locally with Node.js.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
 <script defer src="../workroom.js"></script></head>
 <body class="page-subtitles "><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
@@ -48,7 +48,17 @@
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
   <div class="kit-line"><a class="outline" download href="../downloads/subtitle-sync.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a class="fieldbook" href="../workroom-fieldbook.pdf#page=3">Worked example · PDF p. 3</a><a href="../srt-precision/">The 1 ms timing test →</a><a href="../caption-order/">Check Arabic caption order →</a></div><section class="notes"><div><h2>How to use it</h2><p>Choose Check overlaps to review the original file. To change the timing, enter a cue time and when you hear it. For drift, add another pair near the end. Check the middle of the video too.</p></div>
   <div><h2>What to check</h2><p>The check compares all cue pairs after rounding to milliseconds. Two speakers can overlap on purpose. Review the flagged times before making changes. A shift cannot repair a cut or recover a missing scene.</p></div></section>
-  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://github.com/TypesettingTools/Aegisub/issues/448">GitHub issue #448 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/premiere/comments/1nfp8ok/overlapping_speech_in_an_srt_file/">r/premiere 2 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/youtubedl/comments/1segduw/subtitle_timestamps_drift_out_of_sync_on_long/">r/youtubedl 3 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/VLC/comments/1ym3vne/took_me_years_to_realise_my_subtitles_werent_late/">r/VLC 4 ↗</a>
+  <section class="practice" id="check" aria-labelledby="check-title">
+ <div><span class="eyebrow">Second example</span><h2 id="check-title">What if the sound comes first?</h2>
+ <p>“Keys, please” appears at 5 seconds. You hear it at 4.25 seconds. Move both cues 750 ms earlier. The second now starts at 19.5 seconds. Each still lasts 1.25 seconds.</p>
+ <a hidden id="try-check" class="outline" data-case="{&quot;srt&quot;:&quot;1\n00:00:05,000 --&gt; 00:00:06,250\nKeys, please.\n\n2\n00:00:20,250 --&gt; 00:00:21,500\nAt the night desk.\n&quot;,&quot;from1&quot;:&quot;00:00:05,000&quot;,&quot;to1&quot;:&quot;00:00:04,250&quot;,&quot;from2&quot;:&quot;&quot;,&quot;to2&quot;:&quot;&quot;}" href="?example=check#after" target="_blank" rel="noopener">Try in a new tab ↗</a></div>
+ <div class="local-check"><h2>Run the same check locally</h2>
+ <p>Unzip <a download href="../downloads/subtitle-sync.zip">subtitle-sync.zip</a>. Open the folder containing <code>SKILL.md</code> in Terminal or Command Prompt. Use Node.js 20 or newer.</p>
+ <div class="check-command"><code id="check-command"><span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span></code><button type="button" hidden id="copy-command">Copy command</button></div>
+ <span class="sr" role="status" id="command-status"></span>
+ <p>Look for <strong>2 cues retimed</strong> in the result.</p>
+ <details><summary>Using PowerShell?</summary><code>cmd /c "<span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span>"</code></details>
+ </div></section><div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://github.com/TypesettingTools/Aegisub/issues/448">GitHub issue #448 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/premiere/comments/1nfp8ok/overlapping_speech_in_an_srt_file/">r/premiere 2 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/youtubedl/comments/1segduw/subtitle_timestamps_drift_out_of_sync_on_long/">r/youtubedl 3 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/VLC/comments/1ym3vne/took_me_years_to_realise_my_subtitles_werent_late/">r/VLC 4 ↗</a>
   
   </div>
   <div class="next"><a href="../print-size/">Also try Print size &amp; PPI →</a>

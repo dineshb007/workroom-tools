@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Free Redirect map checker | Creative Dinesh</title><meta name="description" content="Find redirect chains, loops and conflicting targets in a migration spreadsheet before launch.">
+<title>Find the pages that lead into a redirect loop | Creative Dinesh</title><meta name="description" content="Trace four website redirects in a CSV. Check which pages get trapped in a loop and which one reaches its destination. Run the same example in Node.js.">
 <link rel="canonical" href="https://dineshb007.github.io/workroom-tools/redirect-map/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/redirect-map/">
 <meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/redirect-map.png">
 <meta property="og:image:type" content="image/png">
@@ -12,12 +12,12 @@
 <meta property="og:site_name" content="Workroom by Creative Dinesh">
 <meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/redirect-map.png">
 <meta name="twitter:image:alt" content="Redirect map checker — Example. Blocked rows · 4"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Free Redirect map checker"><meta property="og:description" content="Find redirect chains, loops and conflicting targets in a migration spreadsheet before launch."><meta property="og:type" content="website">
+<meta property="og:title" content="Find the pages that lead into a redirect loop"><meta property="og:description" content="Trace four website redirects in a CSV. Check which pages get trapped in a loop and which one reaches its destination. Run the same example in Node.js."><meta property="og:type" content="website">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../hub.css">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Redirect map checker","url":"https://dineshb007.github.io/workroom-tools/redirect-map/","description":"Find redirect chains, loops and conflicting targets in a migration spreadsheet before launch.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Find the pages that lead into a redirect loop","url":"https://dineshb007.github.io/workroom-tools/redirect-map/","description":"Trace four website redirects in a CSV. Check which pages get trapped in a loop and which one reaches its destination. Run the same example in Node.js.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
 <script defer src="../workroom.js"></script></head>
 <body class="page-turn "><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
@@ -46,7 +46,17 @@
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
   <div class="kit-line"><a class="outline" download href="../downloads/redirect-map.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a class="fieldbook" href="../workroom-fieldbook.pdf#page=4">Worked example · PDF p. 4</a></div><section class="notes"><div><h2>How to use it</h2><p>Use two columns named from and to. Enter root-relative paths from one host, such as /shop and /store. Review the suggested final path and test it on your staging site.</p></div>
   <div><h2>What to check</h2><p>The check follows exact paths, including case and trailing slashes. It cannot verify HTTP status, page content, pattern rules, parameters or targets outside the supplied map. A blank suggestion means the route is unsafe to flatten.</p></div></section>
-  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/TechSEO/comments/1i4g45z">r/TechSEO 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/TechSEO/comments/1c1ok0y">r/TechSEO 2 ↗</a>
+  <section class="practice" id="check" aria-labelledby="check-title">
+ <div><span class="eyebrow">Second example</span><h2 id="check-title">Why are three pages stuck in a two-page loop?</h2>
+ <p>The menus and dinner pages send visitors back to each other. The food page points into that loop too. Only /rooms reaches its destination, /stay.</p>
+ <a hidden id="try-check" class="outline" data-case="{&quot;csv&quot;:&quot;from,to\n/food,/menus\n/menus,/dinner\n/dinner,/menus\n/rooms,/stay&quot;}" href="?example=check#after" target="_blank" rel="noopener">Try in a new tab ↗</a></div>
+ <div class="local-check"><h2>Run the same check locally</h2>
+ <p>Unzip <a download href="../downloads/redirect-map.zip">redirect-map.zip</a>. Open the folder containing <code>SKILL.md</code> in Terminal or Command Prompt. Use Node.js 20 or newer.</p>
+ <div class="check-command"><code id="check-command"><span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span></code><button type="button" hidden id="copy-command">Copy command</button></div>
+ <span class="sr" role="status" id="command-status"></span>
+ <p>Look for <strong>3 blocked rows · 0 chains</strong> in the result.</p>
+ <details><summary>Using PowerShell?</summary><code>cmd /c "<span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span>"</code></details>
+ </div></section><div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/TechSEO/comments/1i4g45z">r/TechSEO 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/TechSEO/comments/1c1ok0y">r/TechSEO 2 ↗</a>
   <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" rel="noreferrer">Google’s site migration guide ↗</a>
   </div>
   <div class="next"><a href="../json-extract/">Also try AI JSON extractor →</a>

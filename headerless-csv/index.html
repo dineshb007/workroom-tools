@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Free CSV without headers | Creative Dinesh</title><meta name="description" content="Give your CSV column names and download JSON without losing the first record or leading zeros.">
+<title>Convert a headerless CSV with empty fields to JSON | Creative Dinesh</title><meta name="description" content="Map route, stop and code from a CSV with no headings. Keep the first record, quoted commas, blanks and zeros. Includes a Node.js test.">
 <link rel="canonical" href="https://dineshb007.github.io/workroom-tools/headerless-csv/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/headerless-csv/">
 <meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/headerless-csv.png">
 <meta property="og:image:type" content="image/png">
@@ -12,12 +12,12 @@
 <meta property="og:site_name" content="Workroom by Creative Dinesh">
 <meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/headerless-csv.png">
 <meta name="twitter:image:alt" content="CSV without headers — Example. Codes preserved · 001, 002"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Free CSV without headers"><meta property="og:description" content="Give your CSV column names and download JSON without losing the first record or leading zeros."><meta property="og:type" content="website">
+<meta property="og:title" content="Convert a headerless CSV with empty fields to JSON"><meta property="og:description" content="Map route, stop and code from a CSV with no headings. Keep the first record, quoted commas, blanks and zeros. Includes a Node.js test."><meta property="og:type" content="website">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../hub.css">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free CSV without headers","url":"https://dineshb007.github.io/workroom-tools/headerless-csv/","description":"Give your CSV column names and download JSON without losing the first record or leading zeros.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Convert a headerless CSV with empty fields to JSON","url":"https://dineshb007.github.io/workroom-tools/headerless-csv/","description":"Map route, stop and code from a CSV with no headings. Keep the first record, quoted commas, blanks and zeros. Includes a Node.js test.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
 <script defer src="../workroom.js"></script></head>
 <body class="page-braces "><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
@@ -46,7 +46,17 @@ label" spellcheck="false" rows="5"></textarea></label>
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
   <div class="kit-line"><a class="outline" download href="../downloads/headerless-csv.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a class="fieldbook" href="../workroom-fieldbook.pdf#page=8">Worked example · PDF p. 8</a><a href="../csv-notes/">The original CSV reports →</a></div><section class="notes"><div><h2>How to use it</h2><p>Enter one unique name per column, in order. Paste only the data rows. The first value is matched to the first name. Check the first and last objects against your original file before using the JSON.</p></div>
   <div><h2>What to check</h2><p>Use comma-separated UTF-8 text with consistent row widths. All values stay strings. Empty lines are skipped. Line endings become LF. A malformed row stops the conversion. Keep a copy of your source.</p></div></section>
-  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://github.com/mholt/PapaParse/issues/1089">GitHub issue #1089 ↗</a>
+  <section class="practice" id="check" aria-labelledby="check-title">
+ <div><span class="eyebrow">Second example</span><h2 id="check-title">Is an empty code the same as zero?</h2>
+ <p>The first code stays “0004”. The second is an empty string. The last is “0”. The comma in “Gate, East” stays inside the stop name.</p>
+ <a hidden id="try-check" class="outline" data-case="{&quot;names&quot;:&quot;route\nstop\ncode&quot;,&quot;csv&quot;:&quot;09,\&quot;Gate, East\&quot;,0004\n10,West,\n11,South,0&quot;}" href="?example=check#after" target="_blank" rel="noopener">Try in a new tab ↗</a></div>
+ <div class="local-check"><h2>Run the same check locally</h2>
+ <p>Unzip <a download href="../downloads/headerless-csv.zip">headerless-csv.zip</a>. Open the folder containing <code>SKILL.md</code> in Terminal or Command Prompt. Use Node.js 20 or newer.</p>
+ <div class="check-command"><code id="check-command"><span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span></code><button type="button" hidden id="copy-command">Copy command</button></div>
+ <span class="sr" role="status" id="command-status"></span>
+ <p>Look for <strong>3 records · 3 columns</strong> in the result.</p>
+ <details><summary>Using PowerShell?</summary><code>cmd /c "<span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span>"</code></details>
+ </div></section><div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://github.com/mholt/PapaParse/issues/1089">GitHub issue #1089 ↗</a>
   
   </div>
   <div class="next"><a href="../redirect-map/">Also try Redirect map checker →</a>

@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>When valid JSON changes your data | Creative Dinesh</title><meta name="description" content="A reproducible comparison of three JSON extraction methods on 28 synthetic cases, with exact outputs, limitations and fixtures.">
+<title>JSON precision in Node.js with 28 test cases | Creative Dinesh</title><meta name="description" content="See when a long ID changes by one. Run two checks in Node.js and compare three extraction methods on 28 examples, including duplicate keys and Markdown.">
 <link rel="canonical" href="https://dineshb007.github.io/workroom-tools/json-study/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/json-study/">
 <meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/json-study.png">
 <meta property="og:image:type" content="image/png">
@@ -12,22 +12,27 @@
 <meta property="og:site_name" content="Workroom by Creative Dinesh">
 <meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/json-study.png">
 <meta name="twitter:image:alt" content="When valid JSON changes your data — Before. Original customer ID · 9007199254740993"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="When valid JSON changes your data"><meta property="og:description" content="A reproducible comparison of three JSON extraction methods on 28 synthetic cases, with exact outputs, limitations and fixtures."><meta property="og:type" content="article">
+<meta property="og:title" content="JSON precision in Node.js with 28 test cases"><meta property="og:description" content="See when a long ID changes by one. Run two checks in Node.js and compare three extraction methods on 28 examples, including duplicate keys and Markdown."><meta property="og:type" content="article">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../hub.css">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"When valid JSON changes your data","url":"https://dineshb007.github.io/workroom-tools/json-study/","description":"A reproducible comparison of three JSON extraction methods on 28 synthetic cases, with exact outputs, limitations and fixtures.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","headline":"When valid JSON changes your data","dateCreated":"2026-12-21"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"JSON precision in Node.js with 28 test cases","url":"https://dineshb007.github.io/workroom-tools/json-study/","description":"See when a long ID changes by one. Run two checks in Node.js and compare three extraction methods on 28 examples, including duplicate keys and Markdown.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","headline":"JSON precision in Node.js with 28 test cases","dateCreated":"2026-12-21"}</script>
 </head>
 <body class="page-home "><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
  <nav aria-label="Main"><a href="../#directory">Tools</a><a href="../skills/">Skills</a><a href="../learn/">Learn AI</a><a href="../research/">Research</a><a href="../problems/">Open problems</a></nav>
  <a class="solid hire" href="../problems/?type=project#share">Work with me ↗</a></header>
 <main id="main"><article class="report"><span class="eyebrow">Technical note 01 &nbsp; / &nbsp; 21 Dec 2026</span>
-<h1>When valid JSON changes your data<span>.</span></h1>
+<h1>Where does a JSON ID lose its last digit?</h1>
 <p>By <a href="https://creativedinesh.com/">Dinesh Babariya</a> · Workroom</p>
 <p>A customer ID should survive a copy and paste. Pass <code>{"id":9007199254740993}</code> through JavaScript’s ordinary parse and serialise sequence and the result contains <code>9007199254740992</code>. The file is valid. The ID has changed.</p>
-<h2>What did we test?</h2>
+<h2 id="check">Try it with a stock count</h2>
+ <p>The batch on the label is <strong>9007199254740995</strong>. With Node.js 20 or newer, run these commands one at a time. The first prints the label as text. The second reads those same digits as a JSON number.</p>
+ <pre><code>node -p "'9007199254740995'"
+node -p "JSON.parse('9007199254740995')"</code></pre>
+ <p>The first ends in <strong>995</strong>. The second ends in <strong>996</strong>. The number has already changed before you save or send the reply. Two nearby integers can share one JavaScript number at this size.</p>
+ <p><a href="../json-extract/?example=check#after">Try the original stock count →</a> Check the text of the output. Keeping the original digits in the file helps, but the next app can still round them. When you control the format, send the batch as a quoted string and read it as text.</p><h2>What did we test?</h2>
 <p>Can a browser extract one intended object or array from a model reply without changing its tokens? This small engineering experiment uses 28 hand-written inputs. Half have a target and half should produce no output. They cover plain data, Markdown, extra prose, long numbers, malformed syntax and duplicate keys. No model or user data was sampled.</p>
 <p>The first method parses the entire reply and serialises it again. The second strips a single outer Markdown fence first. Workroom slices from the first opening delimiter to the last closing one, requires standalone lines, validates syntax, rejects duplicate names and formats the original tokens.</p>
 <h2>Results on the example set</h2>

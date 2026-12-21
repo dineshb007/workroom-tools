@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Free Meeting time finder | Creative Dinesh</title><meta name="description" content="Find meeting slots that fit local hours across Dubai, London, New York, Toronto or any supported time zone.">
+<title>Find a meeting across two calendar dates | Creative Dinesh</title><meta name="description" content="Compare Dubai, London and Toronto across midnight. Check the date in each city for one 30-minute slot and repeat the time-zone test locally with Node.js.">
 <link rel="canonical" href="https://dineshb007.github.io/workroom-tools/meeting-overlap/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/meeting-overlap/">
 <meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/meeting-overlap.png">
 <meta property="og:image:type" content="image/png">
@@ -12,12 +12,12 @@
 <meta property="og:site_name" content="Workroom by Creative Dinesh">
 <meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/meeting-overlap.png">
 <meta name="twitter:image:alt" content="Meeting time finder — Example. Possible starts · 3"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Free Meeting time finder"><meta property="og:description" content="Find meeting slots that fit local hours across Dubai, London, New York, Toronto or any supported time zone."><meta property="og:type" content="website">
+<meta property="og:title" content="Find a meeting across two calendar dates"><meta property="og:description" content="Compare Dubai, London and Toronto across midnight. Check the date in each city for one 30-minute slot and repeat the time-zone test locally with Node.js."><meta property="og:type" content="website">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../hub.css">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Meeting time finder","url":"https://dineshb007.github.io/workroom-tools/meeting-overlap/","description":"Find meeting slots that fit local hours across Dubai, London, New York, Toronto or any supported time zone.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Find a meeting across two calendar dates","url":"https://dineshb007.github.io/workroom-tools/meeting-overlap/","description":"Compare Dubai, London and Toronto across midnight. Check the date in each city for one 30-minute slot and repeat the time-zone test locally with Node.js.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
 <script defer src="../workroom.js"></script></head>
 <body class="page-clock "><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
@@ -50,7 +50,17 @@
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
   <div class="kit-line"><a class="outline" download href="../downloads/meeting-overlap.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a class="fieldbook" href="../workroom-fieldbook.pdf#page=6">Worked example · PDF p. 6</a></div><section class="notes"><div><h2>How to use it</h2><p>Pick a date in the first location. Add two to eight IANA city zones and their local windows. An end earlier than the start means an overnight shift. Times are in the 24-hour clock.</p></div>
   <div><h2>What to check</h2><p>The tool checks every elapsed minute in each slot, with possible starts every 15 minutes in UTC. It uses your browser’s time zone data. Local days can differ. Weekends, holidays and calendar events are not checked.</p></div></section>
-  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/ExperiencedDevs/comments/1jaijcq">r/ExperiencedDevs 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/ExperiencedDevs/comments/wg91y8">r/ExperiencedDevs 2 ↗</a>
+  <section class="practice" id="check" aria-labelledby="check-title">
+ <div><span class="eyebrow">Second example</span><h2 id="check-title">Which day goes in the invitation?</h2>
+ <p>In Dubai the call starts at 00:15 on 14 January 2027. London sees 20:15 and Toronto sees 15:15, both on 13 January. Use the UTC start when you send the invitation.</p>
+ <a hidden id="try-check" class="outline" data-case="{&quot;date&quot;:&quot;2027-01-14&quot;,&quot;duration&quot;:&quot;30&quot;,&quot;people&quot;:[{&quot;zone&quot;:&quot;Asia/Dubai&quot;,&quot;start&quot;:&quot;00:15&quot;,&quot;end&quot;:&quot;00:45&quot;},{&quot;zone&quot;:&quot;Europe/London&quot;,&quot;start&quot;:&quot;19:30&quot;,&quot;end&quot;:&quot;21:00&quot;},{&quot;zone&quot;:&quot;America/Toronto&quot;,&quot;start&quot;:&quot;15:00&quot;,&quot;end&quot;:&quot;16:00&quot;}]}" href="?example=check#after" target="_blank" rel="noopener">Try in a new tab ↗</a></div>
+ <div class="local-check"><h2>Run the same check locally</h2>
+ <p>Unzip <a download href="../downloads/meeting-overlap.zip">meeting-overlap.zip</a>. Open the folder containing <code>SKILL.md</code> in Terminal or Command Prompt. Use Node.js 20 or newer.</p>
+ <div class="check-command"><code id="check-command"><span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span></code><button type="button" hidden id="copy-command">Copy command</button></div>
+ <span class="sr" role="status" id="command-status"></span>
+ <p>Look for <strong>1 shared start time</strong> in the result.</p>
+ <details><summary>Using PowerShell?</summary><code>cmd /c "<span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span>"</code></details>
+ </div></section><div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/ExperiencedDevs/comments/1jaijcq">r/ExperiencedDevs 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/ExperiencedDevs/comments/wg91y8">r/ExperiencedDevs 2 ↗</a>
   <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" rel="noreferrer">Time zones in Intl.DateTimeFormat ↗</a>
   </div>
   <div class="next"><a href="../scope-change/">Also try Change request writer →</a>

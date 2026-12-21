@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Free CSV error locator | Creative Dinesh</title><meta name="description" content="Find a broken quote or an extra comma. See the file line, column, record, data row and field together.">
+<title>Locate an extra semicolon after a multiline cell | Creative Dinesh</title><meta name="description" content="Find a fourth field in a three-column file. Check the line, column and data row after a quoted line break in the browser or with Node.js.">
 <link rel="canonical" href="https://dineshb007.github.io/workroom-tools/csv-locator/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/csv-locator/">
 <meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/csv-locator.png">
 <meta property="og:image:type" content="image/png">
@@ -12,12 +12,12 @@
 <meta property="og:site_name" content="Workroom by Creative Dinesh">
 <meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/csv-locator.png">
 <meta name="twitter:image:alt" content="CSV error locator — Example. Line to check · 2"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Free CSV error locator"><meta property="og:description" content="Find a broken quote or an extra comma. See the file line, column, record, data row and field together."><meta property="og:type" content="website">
+<meta property="og:title" content="Locate an extra semicolon after a multiline cell"><meta property="og:description" content="Find a fourth field in a three-column file. Check the line, column and data row after a quoted line break in the browser or with Node.js."><meta property="og:type" content="website">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../hub.css">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free CSV error locator","url":"https://dineshb007.github.io/workroom-tools/csv-locator/","description":"Find a broken quote or an extra comma. See the file line, column, record, data row and field together.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Locate an extra semicolon after a multiline cell","url":"https://dineshb007.github.io/workroom-tools/csv-locator/","description":"Find a fourth field in a three-column file. Check the line, column and data row after a quoted line break in the browser or with Node.js.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
 <script defer src="../workroom.js"></script></head>
 <body class="page-barcode "><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
@@ -46,7 +46,17 @@
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
   <div class="kit-line"><a class="outline" download href="../downloads/csv-locator.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a class="fieldbook" href="../workroom-fieldbook.pdf#page=8">Worked example · PDF p. 8</a><a href="../csv-rows/">Which row do I fix? →</a><a href="../csv-notes/">The original CSV reports →</a></div><section class="notes"><div><h2>How to use it</h2><p>Use the same separator as your export. Count from one. Line and column locate the character in the text. Record counts rows including the header. Data row leaves out the header. A quoted line break can make a record span several lines.</p></div>
   <div><h2>What to check</h2><p>The first record sets the width. An extra field is marked at the separator before it. A short record is marked at its end. After an ambiguous quote, counts can be tentative. Blank lines count. Columns count Unicode code points in the loaded text. Review a copy before editing.</p></div></section>
-  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://github.com/mholt/PapaParse/issues/432">GitHub issue #432 ↗</a> <a rel="noreferrer" href="https://github.com/mholt/PapaParse/issues/929">GitHub issue #929 ↗</a>
+  <section class="practice" id="check" aria-labelledby="check-title">
+ <div><span class="eyebrow">Second example</span><h2 id="check-title">Why does row 2 start on line 4?</h2>
+ <p>The heading takes one line. The note “upper shelf” wraps across two more. Look on line 4 at column 11. The separator just before red adds an extra field.</p>
+ <a hidden id="try-check" class="outline" data-case="{&quot;csv&quot;:&quot;id;note;qty\n001;\&quot;upper\nshelf\&quot;;2\n002;tray;3;red&quot;,&quot;delimiter&quot;:&quot;Semicolon&quot;,&quot;header&quot;:&quot;Yes&quot;}" href="?example=check#after" target="_blank" rel="noopener">Try in a new tab ↗</a></div>
+ <div class="local-check"><h2>Run the same check locally</h2>
+ <p>Unzip <a download href="../downloads/csv-locator.zip">csv-locator.zip</a>. Open the folder containing <code>SKILL.md</code> in Terminal or Command Prompt. Use Node.js 20 or newer.</p>
+ <div class="check-command"><code id="check-command"><span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span></code><button type="button" hidden id="copy-command">Copy command</button></div>
+ <span class="sr" role="status" id="command-status"></span>
+ <p>Look for <strong>1 issue · 3 records</strong> in the result.</p>
+ <details><summary>Using PowerShell?</summary><code>cmd /c "<span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span>"</code></details>
+ </div></section><div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://github.com/mholt/PapaParse/issues/432">GitHub issue #432 ↗</a> <a rel="noreferrer" href="https://github.com/mholt/PapaParse/issues/929">GitHub issue #929 ↗</a>
   
   </div>
   <div class="next"><a href="../redirect-map/">Also try Redirect map checker →</a>

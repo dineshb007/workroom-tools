@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Free Print size &amp; PPI | Creative Dinesh</title><meta name="description" content="Check whether an image has enough pixels for your print size, including bleed and cropping.">
+<title>Check the pixels for a 6 × 4 print with bleed | Creative Dinesh</title><meta name="description" content="Try a 1,800 × 1,200 photo at 300 PPI. See how an eighth of an inch of bleed changes the required pixels. Includes a repeatable Node.js example.">
 <link rel="canonical" href="https://dineshb007.github.io/workroom-tools/print-size/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/print-size/">
 <meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/print-size.png">
 <meta property="og:image:type" content="image/png">
@@ -12,12 +12,12 @@
 <meta property="og:site_name" content="Workroom by Creative Dinesh">
 <meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/print-size.png">
 <meta name="twitter:image:alt" content="Print size &amp; PPI — Example. Photo cropped · 33.3%"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Free Print size &amp; PPI"><meta property="og:description" content="Check whether an image has enough pixels for your print size, including bleed and cropping."><meta property="og:type" content="website">
+<meta property="og:title" content="Check the pixels for a 6 × 4 print with bleed"><meta property="og:description" content="Try a 1,800 × 1,200 photo at 300 PPI. See how an eighth of an inch of bleed changes the required pixels. Includes a repeatable Node.js example."><meta property="og:type" content="website">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../hub.css">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Print size & PPI","url":"https://dineshb007.github.io/workroom-tools/print-size/","description":"Check whether an image has enough pixels for your print size, including bleed and cropping.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Check the pixels for a 6 × 4 print with bleed","url":"https://dineshb007.github.io/workroom-tools/print-size/","description":"Try a 1,800 × 1,200 photo at 300 PPI. See how an eighth of an inch of bleed changes the required pixels. Includes a repeatable Node.js example.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
 <script defer src="../workroom.js"></script></head>
 <body class="page-crop "><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
@@ -50,7 +50,17 @@
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
   <div class="kit-line"><a class="outline" download href="../downloads/print-size.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a class="fieldbook" href="../workroom-fieldbook.pdf#page=6">Worked example · PDF p. 6</a></div><section class="notes"><div><h2>How to use it</h2><p>Use the actual raster dimensions and your printer’s requested resolution. Enter the finished size, then the bleed on one edge. The calculator adds that bleed twice to each axis.</p></div>
   <div><h2>What to check</h2><p>The result assumes a centre crop that fills the sheet without stretching. Effective PPI is the lower of the two pixel-to-inch ratios. A higher resolution tag cannot add missing detail. Confirm colour, margins and sharpness on a proof.</p></div></section>
-  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/graphic_design/comments/1idoesg/dpi_ppi_and_megabytes_for_printing/">r/graphic_design 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/graphic_design/comments/1i8xqd9">r/graphic_design 2 ↗</a>
+  <section class="practice" id="check" aria-labelledby="check-title">
+ <div><span class="eyebrow">Second example</span><h2 id="check-title">The photo is 300 PPI. Why is it short?</h2>
+ <p>An eighth of an inch on every edge makes the artwork 6.25 × 4.25 inches. At 300 PPI you need 1,875 × 1,275 pixels. The original photo is 75 pixels short in each direction.</p>
+ <a hidden id="try-check" class="outline" data-case="{&quot;px&quot;:&quot;1800&quot;,&quot;py&quot;:&quot;1200&quot;,&quot;width&quot;:&quot;6&quot;,&quot;height&quot;:&quot;4&quot;,&quot;unit&quot;:&quot;in&quot;,&quot;bleed&quot;:&quot;0.125&quot;,&quot;goal&quot;:&quot;300&quot;}" href="?example=check#after" target="_blank" rel="noopener">Try in a new tab ↗</a></div>
+ <div class="local-check"><h2>Run the same check locally</h2>
+ <p>Unzip <a download href="../downloads/print-size.zip">print-size.zip</a>. Open the folder containing <code>SKILL.md</code> in Terminal or Command Prompt. Use Node.js 20 or newer.</p>
+ <div class="check-command"><code id="check-command"><span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span></code><button type="button" hidden id="copy-command">Copy command</button></div>
+ <span class="sr" role="status" id="command-status"></span>
+ <p>Look for <strong>282.353 PPI · below target</strong> in the result.</p>
+ <details><summary>Using PowerShell?</summary><code>cmd /c "<span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span>"</code></details>
+ </div></section><div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/graphic_design/comments/1idoesg/dpi_ppi_and_megabytes_for_printing/">r/graphic_design 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/graphic_design/comments/1i8xqd9">r/graphic_design 2 ↗</a>
   <a href="https://helpx.adobe.com/photoshop/using/image-size-resolution.html" rel="noreferrer">Adobe’s print resolution guide ↗</a>
   </div>
   <div class="next"><a href="../subtitle-sync/">Also try SRT subtitle sync →</a>

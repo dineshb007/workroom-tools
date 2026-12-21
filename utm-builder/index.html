@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Free Bulk UTM builder | Creative Dinesh</title><meta name="description" content="Create a consistent set of campaign URLs for email, social posts and partner links in one go.">
+<title>Make distinct UTM links for two QR placements | Creative Dinesh</title><meta name="description" content="Tag a welcome card and a lift sign for one hotel campaign. Keep the page language and section link, replace old tags and compare the URLs in Node.js.">
 <link rel="canonical" href="https://dineshb007.github.io/workroom-tools/utm-builder/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/utm-builder/">
 <meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/utm-builder.png">
 <meta property="og:image:type" content="image/png">
@@ -12,12 +12,12 @@
 <meta property="og:site_name" content="Workroom by Creative Dinesh">
 <meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/utm-builder.png">
 <meta name="twitter:image:alt" content="Bulk UTM builder — Example. Link anchor kept · #gift"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Free Bulk UTM builder"><meta property="og:description" content="Create a consistent set of campaign URLs for email, social posts and partner links in one go."><meta property="og:type" content="website">
+<meta property="og:title" content="Make distinct UTM links for two QR placements"><meta property="og:description" content="Tag a welcome card and a lift sign for one hotel campaign. Keep the page language and section link, replace old tags and compare the URLs in Node.js."><meta property="og:type" content="website">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../hub.css">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Bulk UTM builder","url":"https://dineshb007.github.io/workroom-tools/utm-builder/","description":"Create a consistent set of campaign URLs for email, social posts and partner links in one go.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Make distinct UTM links for two QR placements","url":"https://dineshb007.github.io/workroom-tools/utm-builder/","description":"Tag a welcome card and a lift sign for one hotel campaign. Keep the page language and section link, replace old tags and compare the URLs in Node.js.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
 <script defer src="../workroom.js"></script></head>
 <body class="page-links "><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
@@ -50,7 +50,17 @@
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
   <div class="kit-line"><a class="outline" download href="../downloads/utm-builder.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a class="fieldbook" href="../workroom-fieldbook.pdf#page=7">Worked example · PDF p. 7</a></div><section class="notes"><div><h2>How to use it</h2><p>Supply the final destination once. Enter a source and medium for each placement. Add content to distinguish different links in the same message. The tool lowercases tags and replaces spaces with hyphens.</p></div>
   <div><h2>What to check</h2><p>All existing utm_ parameters are replaced. Other parameters may be re-encoded. Avoid signed URLs, internal navigation and personal information. Verify that the naming convention matches your reports before sharing.</p></div></section>
-  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/GoogleAnalytics/comments/1va6k30/how_are_you_enforcing_consistent_utm_naming_or/">r/GoogleAnalytics 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/GoogleAnalytics/comments/1sjp3xg/how_do_you_deal_with_inconsistent_utm_naming_in/">r/GoogleAnalytics 2 ↗</a>
+  <section class="practice" id="check" aria-labelledby="check-title">
+ <div><span class="eyebrow">Second example</span><h2 id="check-title">Which QR code brought the visitor?</h2>
+ <p>The two links share a campaign. Look for welcome-card or lift-sign in utm_content. Both keep lang=ar and #suites. A scan only shows up if the destination records the tags.</p>
+ <a hidden id="try-check" class="outline" data-case="{&quot;url&quot;:&quot;https://example.org/stay?lang=ar&amp;utm_source=old#suites&quot;,&quot;campaign&quot;:&quot;Garden Suites&quot;,&quot;channels&quot;:[{&quot;source&quot;:&quot;Lobby&quot;,&quot;medium&quot;:&quot;QR&quot;,&quot;content&quot;:&quot;Welcome card&quot;},{&quot;source&quot;:&quot;Lobby&quot;,&quot;medium&quot;:&quot;QR&quot;,&quot;content&quot;:&quot;Lift sign&quot;}]}" href="?example=check#after" target="_blank" rel="noopener">Try in a new tab ↗</a></div>
+ <div class="local-check"><h2>Run the same check locally</h2>
+ <p>Unzip <a download href="../downloads/utm-builder.zip">utm-builder.zip</a>. Open the folder containing <code>SKILL.md</code> in Terminal or Command Prompt. Use Node.js 20 or newer.</p>
+ <div class="check-command"><code id="check-command"><span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span></code><button type="button" hidden id="copy-command">Copy command</button></div>
+ <span class="sr" role="status" id="command-status"></span>
+ <p>Look for <strong>2 tagged links</strong> in the result.</p>
+ <details><summary>Using PowerShell?</summary><code>cmd /c "<span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span>"</code></details>
+ </div></section><div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/GoogleAnalytics/comments/1va6k30/how_are_you_enforcing_consistent_utm_naming_or/">r/GoogleAnalytics 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/GoogleAnalytics/comments/1sjp3xg/how_do_you_deal_with_inconsistent_utm_naming_in/">r/GoogleAnalytics 2 ↗</a>
   <a href="https://support.google.com/analytics/answer/10917952?hl=en" rel="noreferrer">Google Analytics campaign conventions ↗</a>
   </div>
   <div class="next"><a href="../sku-audit/">Also try Duplicate SKU finder →</a>

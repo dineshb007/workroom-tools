@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Free Change request writer | Creative Dinesh</title><meta name="description" content="Price extra revision requests and draft a clear note for your client to approve before work starts.">
+<title>Estimate design changes in quarter hours | Creative Dinesh</title><meta name="description" content="Work out the cost of two portrait crops and a new menu cover at AED 180 an hour. Review the draft estimate or reproduce it in Node.js.">
 <link rel="canonical" href="https://dineshb007.github.io/workroom-tools/scope-change/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/scope-change/">
 <meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/scope-change.png">
 <meta property="og:image:type" content="image/png">
@@ -12,12 +12,12 @@
 <meta property="og:site_name" content="Workroom by Creative Dinesh">
 <meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/scope-change.png">
 <meta name="twitter:image:alt" content="Change request writer — Example. Extra cost · AED 450"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Free Change request writer"><meta property="og:description" content="Price extra revision requests and draft a clear note for your client to approve before work starts."><meta property="og:type" content="website">
+<meta property="og:title" content="Estimate design changes in quarter hours"><meta property="og:description" content="Work out the cost of two portrait crops and a new menu cover at AED 180 an hour. Review the draft estimate or reproduce it in Node.js."><meta property="og:type" content="website">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../hub.css">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Change request writer","url":"https://dineshb007.github.io/workroom-tools/scope-change/","description":"Price extra revision requests and draft a clear note for your client to approve before work starts.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Estimate design changes in quarter hours","url":"https://dineshb007.github.io/workroom-tools/scope-change/","description":"Work out the cost of two portrait crops and a new menu cover at AED 180 an hour. Review the draft estimate or reproduce it in Node.js.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
 <script defer src="../workroom.js"></script></head>
 <body class="page-edit "><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
@@ -52,7 +52,17 @@
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
   <div class="kit-line"><a class="outline" download href="../downloads/scope-change.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a class="fieldbook" href="../workroom-fieldbook.pdf#page=7">Worked example · PDF p. 7</a></div><section class="notes"><div><h2>How to use it</h2><p>Describe the original deliverable, then list only additional work. Use decimal hours, for example 1.5 for 90 minutes. Enter any extra working days and review the resulting message.</p></div>
   <div><h2>What to check</h2><p>One currency and rate per request. Fees are calculated before tax. Review your existing agreement and obtain approval separately. No message is sent from this page.</p></div></section>
-  <div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/freelanceWriters/comments/1qps17l/how_do_you_handle_clients_asking_for_just_one/">r/freelanceWriters 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/freelancing/comments/1ymevjw/whats_your_cleanest_way_of_enforcing_revision/">r/freelancing 2 ↗</a>
+  <section class="practice" id="check" aria-labelledby="check-title">
+ <div><span class="eyebrow">Second example</span><h2 id="check-title">How much is 45 minutes of extra work?</h2>
+ <p>At AED 180 an hour, 0.75 hours costs AED 135. Add 1.5 hours for a cover at AED 270. The sample asks for one extra working day. Review the draft before sharing it.</p>
+ <a hidden id="try-check" class="outline" data-case="{&quot;project&quot;:&quot;Menu photography&quot;,&quot;request&quot;:&quot;six edited photographs&quot;,&quot;currency&quot;:&quot;AED&quot;,&quot;rate&quot;:&quot;180&quot;,&quot;delay&quot;:&quot;1&quot;,&quot;items&quot;:[{&quot;item&quot;:&quot;Two portrait crops&quot;,&quot;hours&quot;:&quot;0.75&quot;},{&quot;item&quot;:&quot;One menu cover&quot;,&quot;hours&quot;:&quot;1.5&quot;}]}" href="?example=check#after" target="_blank" rel="noopener">Try in a new tab ↗</a></div>
+ <div class="local-check"><h2>Run the same check locally</h2>
+ <p>Unzip <a download href="../downloads/scope-change.zip">scope-change.zip</a>. Open the folder containing <code>SKILL.md</code> in Terminal or Command Prompt. Use Node.js 20 or newer.</p>
+ <div class="check-command"><code id="check-command"><span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span></code><button type="button" hidden id="copy-command">Copy command</button></div>
+ <span class="sr" role="status" id="command-status"></span>
+ <p>Look for <strong>AED 405.00 extra</strong> in the result.</p>
+ <details><summary>Using PowerShell?</summary><code>cmd /c "<span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span>"</code></details>
+ </div></section><div class="resources"><span>Further reading</span>  <a rel="noreferrer" href="https://www.reddit.com/r/freelanceWriters/comments/1qps17l/how_do_you_handle_clients_asking_for_just_one/">r/freelanceWriters 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/freelancing/comments/1ymevjw/whats_your_cleanest_way_of_enforcing_revision/">r/freelancing 2 ↗</a>
   
   </div>
   <div class="next"><a href="../meeting-overlap/">Also try Meeting time finder →</a>

@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Free Booking overlap checker | Creative Dinesh</title><meta name="description" content="Compare two iCal exports for the same property. Spot overlapping nights and plan same-day turnovers.">
+<title>Check iCal bookings across two months | Creative Dinesh</title><meta name="description" content="Compare bookings across January and February. Try the browser calendar check or run the same two fictional stays with Node.js.">
 <link rel="canonical" href="https://dineshb007.github.io/workroom-tools/booking-overlap/"><meta property="og:url" content="https://dineshb007.github.io/workroom-tools/booking-overlap/">
 <meta property="og:image" content="https://dineshb007.github.io/workroom-tools/cards/booking-overlap.png">
 <meta property="og:image:type" content="image/png">
@@ -12,12 +12,12 @@
 <meta property="og:site_name" content="Workroom by Creative Dinesh">
 <meta name="twitter:image" content="https://dineshb007.github.io/workroom-tools/cards/booking-overlap.png">
 <meta name="twitter:image:alt" content="Booking overlap checker — Example. Same-day turnover · 1"><meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Free Booking overlap checker"><meta property="og:description" content="Compare two iCal exports for the same property. Spot overlapping nights and plan same-day turnovers."><meta property="og:type" content="website">
+<meta property="og:title" content="Check iCal bookings across two months"><meta property="og:description" content="Compare bookings across January and February. Try the browser calendar check or run the same two fictional stays with Node.js."><meta property="og:type" content="website">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../hub.css">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Booking overlap checker","url":"https://dineshb007.github.io/workroom-tools/booking-overlap/","description":"Compare two iCal exports for the same property. Spot overlapping nights and plan same-day turnovers.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Check iCal bookings across two months","url":"https://dineshb007.github.io/workroom-tools/booking-overlap/","description":"Compare bookings across January and February. Try the browser calendar check or run the same two fictional stays with Node.js.","author":{"@type":"Person","name":"Dinesh Babariya","url":"https://creativedinesh.com/","sameAs":["https://github.com/dineshb007"]},"inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"JavaScript enabled"}</script>
 <script defer src="../workroom.js"></script></head>
 <body class="page-calendar "><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="hub-nav"><a href=".././" class="brand"><b>CD</b> <span>creative<br>dinesh.</span><i class="sr"> Workroom home</i></a>
@@ -45,7 +45,17 @@
   <div id="actions"></div><p id="feedback" role="status"></p></div></section></div>
   <div class="kit-line"><a class="outline" download href="../downloads/booking-overlap.zip">Get the agent skill ↓</a><a href="../skills/">How to install</a><a class="fieldbook" href="../workroom-fieldbook.pdf#page=3">Worked example · PDF p. 3</a></div><section class="notes"><div><h2>How to use it</h2><p>Export one .ics file per booking channel. Use files, not private feed URLs. Match A1 or B2 to event order in that file, including skipped entries. Guest names never appear in the report.</p></div>
   <div><h2>What to check</h2><p>The 4th to the 8th covers four nights. An arrival on the 8th is a turnover. An exact event ID can flag changed dates or a cancellation in only one file. A missing entry alone tells us little. Channels may change IDs. Check the original reservation before reopening dates. Use full all-day exports. This tool cannot sync calendars.</p></div></section>
-  <div class="resources"><span>Further reading</span> <a href="../field-report.pdf">Field report (PDF) ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/AirBnBHosts/comments/1kvcbf9">r/AirBnBHosts 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/AirBnB/comments/1lruy7v">r/AirBnB 2 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/airbnb_hosts/comments/1krbix4/calendar_syncing_between_airbnb_and_vrbo_goes/">r/airbnb_hosts 3 ↗</a>
+  <section class="practice" id="check" aria-labelledby="check-title">
+ <div><span class="eyebrow">Second example</span><h2 id="check-title">Do these two stays overlap on 1 February?</h2>
+ <p>One guest leaves on 1 February and the next arrives that day. They share no nights. Check that there’s time to clean the room before confirming the new arrival.</p>
+ <a hidden id="try-check" class="outline" data-case="{&quot;first&quot;:&quot;BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Creative Dinesh//Sample stay//EN\r\nBEGIN:VEVENT\r\nUID:garden-a@example.org\r\nDTSTAMP:20261215T120000Z\r\nDTSTART;VALUE=DATE:20270130\r\nDTEND;VALUE=DATE:20270201\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n&quot;,&quot;second&quot;:&quot;BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Creative Dinesh//Sample stay//EN\r\nBEGIN:VEVENT\r\nUID:garden-b@example.org\r\nDTSTAMP:20261215T120000Z\r\nDTSTART;VALUE=DATE:20270201\r\nDTEND;VALUE=DATE:20270204\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n&quot;}" href="?example=check#after" target="_blank" rel="noopener">Try in a new tab ↗</a></div>
+ <div class="local-check"><h2>Run the same check locally</h2>
+ <p>Unzip <a download href="../downloads/booking-overlap.zip">booking-overlap.zip</a>. Open the folder containing <code>SKILL.md</code> in Terminal or Command Prompt. Use Node.js 20 or newer.</p>
+ <div class="check-command"><code id="check-command"><span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span></code><button type="button" hidden id="copy-command">Copy command</button></div>
+ <span class="sr" role="status" id="command-status"></span>
+ <p>Look for <strong>0 overlapping pairs · 1 turnover</strong> in the result.</p>
+ <details><summary>Using PowerShell?</summary><code>cmd /c "<span>node</span> <span>scripts/run.mjs</span> <span>--stdin</span> <span>&lt;</span> <span>assets/check.json</span>"</code></details>
+ </div></section><div class="resources"><span>Further reading</span> <a href="../field-report.pdf">Field report (PDF) ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/AirBnBHosts/comments/1kvcbf9">r/AirBnBHosts 1 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/AirBnB/comments/1lruy7v">r/AirBnB 2 ↗</a> <a rel="noreferrer" href="https://www.reddit.com/r/airbnb_hosts/comments/1krbix4/calendar_syncing_between_airbnb_and_vrbo_goes/">r/airbnb_hosts 3 ↗</a>
   <a href="https://www.rfc-editor.org/rfc/rfc5545#section-3.6.1" rel="noreferrer">iCalendar event dates ↗</a>
   </div>
   <div class="next"><a href="../shift-handover/">Also try Hotel shift handover →</a>
