@@ -17,6 +17,71 @@ test('stays use exclusive checkout and preserve turnovers',()=>{
 test('identical dates are flagged, never silently reconciled',()=>{
  assert.equal(booking({first,second:first}).rows[0][0],'Same dates');
 });
+const stay=(a,b,id='stay-17@example.invalid',extra='')=>cal(event(a,b,'UID:'+id+'\n'+extra));
+test('a moved stay with no shared nights is visible without exposing the identifier',()=>{
+ const a=stay(20270102,20270105,'stay-17@ex\n ample.invalid','SEQUENCE:1');
+ const b=stay(20270108,20270111,undefined,'SEQUENCE:2');
+ for(const [first,second] of [[a,b],[b,a]]){
+  const r=booking({first,second});
+  assert.equal(r.headline,'0 overlapping pairs · 0 turnovers · 1 date mismatch');
+  assert.deepEqual(r.rows[0].slice(0,6),['Separate dates','A1','B1','','',0]);
+  assert.match(r.rows[0][6],/2027-01-02 to 2027-01-05 \(revision 1\)/);
+  assert.match(r.rows[0][6],/2027-01-08 to 2027-01-11 \(revision 2\)/);
+  assert.equal(r.comparison.length,2);
+  assert.doesNotMatch(JSON.stringify([r,readCalendar(first)]),/Private|stay-17|example.invalid/);
+ }
+});
+test('a shared ID never hides an overlap, turnover or a second reservation',()=>{
+ const first=cal(event(20270102,20270105,'UID:X'),event(20270101,20270104));
+ const r=booking({first,second:stay(20270103,20270106,'X')});
+ assert.equal(r.headline,'2 overlapping pairs · 0 turnovers · 1 date mismatch');
+ assert.deepEqual(r.rows.map(row=>row[5]),[2,1]);
+ assert.ok(r.rows.every(row=>row.length===r.cols.length));
+ assert.equal(booking({first,second:stay(20270105,20270107,'X')}).headline,'0 overlapping pairs · 1 turnover · 1 date mismatch');
+ const same=stay(20270102,20270105,'X');
+ const check=booking({first:same,second:same});
+ assert.equal(check.headline,'1 overlapping pair · 0 turnovers');
+ assert.match(check.rows[0][6],/Same ID and dates/);
+ assert.equal(check.comparison,undefined);
+});
+test('empty, missing, case-different, alarm and inactive IDs do not link stays',()=>{
+ const second=stay(20270108,20270111,'abc');
+ for (const extra of ['','UID:','UID:ABC','BEGIN:VALARM\nUID:abc\nEND:VALARM','UID:abc\nSTATUS:CANCELLED','UID:abc\nTRANSP:TRANSPARENT']){
+  const first=cal(event(20270102,20270105,extra));
+  assert.equal(booking({first,second}).rows.length,0);
+ }
+ const blank=stay(20270102,20270105,'');
+ assert.equal(booking({first:blank,second:stay(20270108,20270111,'')}).rows.length,0);
+});
+test('malformed revision metadata is never echoed and duplicate identifiers are rejected',()=>{
+ const second=stay(20270108,20270111,'abc','SEQUENCE:0');
+ for (const value of ['-1','=4+2','2147483648','1e2','secret']){
+  const first=stay(20270102,20270105,'abc','SEQUENCE:'+value);
+  const result=booking({first,second});
+  assert.doesNotMatch(result.comparison[0].label,/revision/);
+  assert.match(result.comparison[1].label,/revision 0/);
+ }
+ assert.throws(()=>booking({first:stay(20270102,20270105,'abc','UID:abc'),second}),/repeats/);
+});
+test('all 22,050 pairs in two weeks agree with counting the occupied nights by hand',()=>{
+ const spans=[];
+ for(let i=0;i<14;i++) for(let j=i+1;j<=14;j++) {
+  const block=id=>stay(20270101+i,20270101+j,id);
+  spans.push({i,j,nights:Array.from({length:j-i},(_,n)=>i+n),same:block('X'),other:block('x')});
+ }
+ for(const a of spans) for(const b of spans) for(const shared of [false,true]){
+  const r=booking({first:a.same,second:shared?b.same:b.other});
+  const n=a.nights.filter(t=>b.nights.includes(t)).length;
+  const turn=a.j===b.i||b.j===a.i;
+  const moved=shared&&(a.i!==b.i||a.j!==b.j);
+  assert.equal(r.rows.length,n||turn||moved?1:0);
+  assert.equal(r.rows[0]?.[5]??0,n);
+  assert.equal(Boolean(r.comparison),moved);
+  assert.equal(/date mismatch/.test(r.headline),moved);
+  assert.equal(r.rows[0]?.[0]==='Turnover',turn);
+  assert.equal(r.cols.length,shared?7:6);
+ }
+});
 test('cancelled and transparent entries are ignored',()=>{
  assert.equal(readCalendar(cal(event(20261224,0,'STATUS:CANCELLED'),event(20261224,0,'TRANSP:TRANSPARENT'))).skipped,2);
 });

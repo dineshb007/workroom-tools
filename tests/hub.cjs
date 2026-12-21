@@ -161,6 +161,18 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
      await p.click('#fetch');await p.waitForFunction(()=>document.querySelector('#load-state').textContent.includes('Couldn'));
     }
    }
+   await go('booking-overlap','?example=moved');
+   assert.equal(await p.textContent('#headline'),'0 overlapping pairs · 0 turnovers · 1 date mismatch');
+   assert.equal(await p.locator('.stay-plot svg rect').count(),2);
+   assert.match(await p.textContent('.stay-plot'),/2027-01-08 to 2027-01-11/);
+   assert.doesNotMatch(await p.inputValue('#result'),/stay-17|example.org/);
+   await layout('moved booking');
+   await p.click('#clear');
+   assert.equal(await p.locator('.stay-plot').count(),0);
+   await p.click('#try-moved');
+   assert.equal(await p.locator('.stay-plot').count(),1);
+   await p.click('.formtop [data-example]');
+   assert.equal(await p.locator('.stay-plot').count(),0);
    await go('subtitle-sync','?example=overlap');
    assert.equal(await p.textContent('#headline'),'1 overlap to review');
    assert.equal(await p.locator('#table').evaluate(el=>el.scrollHeight-el.clientHeight),0);

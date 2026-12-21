@@ -151,12 +151,36 @@ if (form) {
       element('small','Zoomed in · '+(until-from)+' ms window. Shared time in orange, from '+stamp(start)+' to '+stamp(end)+'.'));
     table.before(figure);
   }
-  function display({headline,note,rows,cols,text,filename,first,overlaps},focus=true) {
+  function drawStays(stays) {
+    const from=Math.min(...stays.map(s=>s.start)),until=Math.max(...stays.map(s=>s.end));
+    const figure=document.createElement('figure');figure.className='cue-plot stay-plot';
+    figure.append(element('figcaption','One calendar ID, two date ranges'));
+    for (const [index,stay] of stays.entries()) {
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 '+(until-from)+' 1');
+      svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+      const bar=document.createElementNS(svg.namespaceURI,'rect');
+      bar.setAttribute('x',stay.start-from);bar.setAttribute('width',stay.end-stay.start);
+      bar.setAttribute('height',1);bar.setAttribute('fill',index?'#df470b':'#151513');
+      svg.append(bar);
+      figure.append(element('small',stay.label),svg);
+    }
+    table.before(figure);
+  }
+  function display({headline,note,rows,cols,text,filename,first,overlaps,comparison},focus=true) {
     const csv=cols?toCSV([cols,...rows]):null;
     const value=text??csv;
     if(first||overlaps?.first)drawOverlap(first||overlaps.first);
+    if(comparison)drawStays(comparison);
     if (rows?.length) {
       const grid=document.createElement('table');
+      // Keep the CSV's date columns separate. Give the warning room on screen.
+      if(config.id==='booking-overlap' && cols.length===7){
+        grid.className='stay-check';
+        cols=['Stays','Shared nights','Calendar check'];
+        rows=rows.map(([kind,a,b,from,to,nights,warning])=>[a+' + '+b,
+          nights+' · '+kind+(from?'\n'+(from===to?from:from+' to '+to):''),warning||'No matching ID']);
+      }
       const group=grid.createTHead().insertRow();
       for (const label of cols) group.append(element('th',label));
       const body=grid.createTBody();
@@ -197,6 +221,11 @@ if (form) {
   }
   form.onsubmit=e=>{e.preventDefault();run();};
   setValues();
+  if(config.id==='booking-overlap'){
+    const example=focus=>{setValues(config.movedExample);run(true,false,focus);};
+    pick('#try-moved').onclick=()=>example(true);
+    if(new URLSearchParams(location.search).get('example')==='moved')example(false);
+  }
   if(config.id==='subtitle-sync'){
     pick('#check-overlaps').onclick=()=>run(false,true);
     const example=focus=>{

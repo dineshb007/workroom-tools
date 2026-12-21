@@ -3,7 +3,8 @@
   "headerless-csv": ["https://github.com/mholt/PapaParse/issues/1089"],
   "booking-overlap": [
     "https://www.reddit.com/r/AirBnBHosts/comments/1kvcbf9",
-    "https://www.reddit.com/r/AirBnB/comments/1lruy7v"
+    "https://www.reddit.com/r/AirBnB/comments/1lruy7v",
+    "https://www.reddit.com/r/airbnb_hosts/comments/1krbix4/calendar_syncing_between_airbnb_and_vrbo_goes/"
   ],
   "subtitle-sync": [
     "https://github.com/TypesettingTools/Aegisub/issues/448",

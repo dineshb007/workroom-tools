@@ -64,7 +64,7 @@ Date equality can also mean a mirrored event. Check both systems before taking a
 
 | Command | Input | Primary export |
 | --- | --- | --- |
-| `booking-overlap` | Two all-day .ics files for one unit | Overlap and turnover CSV |
+| `booking-overlap` | Two all-day .ics files for one unit | Overlaps, turnovers and date mismatches |
 | `subtitle-sync` | SRT alone or with one or two timing pairs | Overlap report or retimed UTF-8 SRT |
 | `sku-audit` | Comma-delimited product table | CSV of suspect lines |
 | `redirect-map` | A from,to CSV of root-relative paths | CSV with chains, conflicts, loops and endpoints |
@@ -78,6 +78,12 @@ Date equality can also mean a mirrored event. Check both systems before taking a
 | `headerless-csv` | First record through last, plus column names | Named JSON with leading zeros preserved |
 
 The other 102 tools cover web and AI, office work, hospitality, clinic administration, field service, architecture, engineering, design, photography, audio and video. [See the full list](https://dineshb007.github.io/workroom-tools/#directory).
+
+## Did the booking move?
+
+[Try a moved booking](https://dineshb007.github.io/workroom-tools/booking-overlap/?example=moved). One calendar says 2–5 January. The other says 8–11 January. The dates share no nights, but the event ID is identical. Check the original reservation before you make those dates available.
+
+[Hosts report seeing mirrored calendar blocks](https://www.reddit.com/r/airbnb_hosts/comments/1krbix4/calendar_syncing_between_airbnb_and_vrbo_goes/). A channel may assign a new ID, so this check cannot catch every copy. It compares exact [event IDs](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.4.7) on active, all-day stays. For matching IDs the CSV adds a **Calendar check** column with both date ranges and any valid [revision numbers](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.7.4). It leaves out the IDs and guest names, keeps genuine overlaps and never picks a winning calendar. For separate dates the shared period is empty and shared nights are zero.
 
 ## Spot a subtitle overlap
 
