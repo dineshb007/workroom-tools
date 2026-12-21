@@ -164,6 +164,7 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
      await p.fill('[name=subject]','Line in file');await p.fill('[name=detail]','user@example.org');
      await p.fill('[name=expected]','Show line 4 & column 2');
      await p.click('#ask [type=submit]');assert(await p.isHidden('#preview'));
+     assert.match(await p.innerText('#ask-error'),/contact details/);
      await p.fill('[name=detail]','My <script> test file');await p.click('#ask [type=submit]');
      const url=new URL(await p.getAttribute('#send','href'));
      assert.equal(url.origin+url.pathname,'https://github.com/dineshb007/workroom-tools/issues/new');
@@ -171,6 +172,31 @@ const report=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../docs/hotel-te
      await p.selectOption('[name=route]','project');assert(await p.isHidden('#preview'));
      await p.click('#ask [type=submit]');assert.match(await p.getAttribute('#send','href'),/^mailto:/);
      await layout('mail draft');await go('problems','?type=project#share');assert.equal(await p.inputValue('[name=route]'),'project');
+     for(const route of ['project','private','bug','issue']){
+      const privateMail=['project','private'].includes(route);
+      if(route!=='project')await p.selectOption('[name=route]',route);
+      await p.selectOption('[name=field]','Design');
+      await p.fill('[name=subject]','حجم الرسم');
+      await p.fill('[name=detail]','يتغير عرض الرسم عند الإغلاق. '.repeat(16));
+      await p.fill('[name=expected]','Keep the original width & height.');
+      await p.click('#review');
+      const blank=privateMail?'mailto:dineshbabariya007@gmail.com':'https://github.com/dineshb007/workroom-tools/issues/new';
+      assert.equal(await p.getAttribute('#send','href'),blank);
+      assert.match(await p.innerText('#instructions'),/Copy it first/);
+      assert.match(await p.innerText('#draft'),/حجم الرسم/);
+      await p.click('#edit-draft');assert(await p.locator('[name=subject]').evaluate(e=>e===document.activeElement));
+      await p.click('#ask [type=reset]');
+      assert.equal(await p.inputValue('[name=route]'),route);
+      assert.equal(await p.inputValue('[name=field]'),'Design');
+      for(const field of ['subject','detail','expected'])assert.equal(await p.inputValue('[name='+field+']'),'');
+      assert(await p.isHidden('#preview'));assert.equal(await p.getAttribute('#send','href'),null);
+      assert.equal(await p.innerText('#draft'),'');
+      assert.match(await p.innerText('#review'),privateMail?/private email/:/public report/);
+     }
+     await p.fill('[name=subject]','Keep this draft');
+     await p.click('.opening a[href="?type=project#share"]');
+     assert.equal(await p.inputValue('[name=route]'),'project');
+     assert.equal(await p.inputValue('[name=subject]'),'Keep this draft');
      await p.route('https://api.github.com/**',r=>r.fulfill({json:[{title:'<b>Sample</b>',number:2},{pull_request:{},number:1,title:'Ignore'}],headers:{'access-control-allow-origin':'*'}}));
      await p.click('#fetch');await p.waitForSelector('#public-list a');assert.equal(await p.locator('#public-list a').count(),1);
      assert.equal(await p.locator('#public-list b').count(),0);

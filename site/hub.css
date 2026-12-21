@@ -52,6 +52,9 @@ body{overflow-wrap:anywhere}
 .share h2{font-size:clamp(36px,4.5vw,70px);max-width:14ch;margin:.28em 0}
 #share{grid-template-columns:minmax(0,.82fr) minmax(0,1.1fr);gap:6%}
 #share form{margin-bottom:16px}
+#share textarea{font:inherit;line-height:1.45}
+#ask-error:empty,#draft-message:empty{display:none}
+#share #ask-error{color:#902107;font-weight:600}
 #share #where,#load-state{font-size:15px}
 #draft{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:16px 0}
 #preview{background:#e0edbf}
