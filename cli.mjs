@@ -21,10 +21,10 @@ if(!selected) {
     detail=input=>evaluate(match,input);
   }else if(!id||id==='--help') tools.push(...small);
 }
-function read(from) {
+function read(from,preserveBOM=false) {
   const data=readFileSync(from);
   if (data.length>4*1024*1024) throw Error('Use inputs of 4 MiB or less.');
-  const text=new TextDecoder('utf-8',{fatal:true}).decode(data);
+  const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:preserveBOM}).decode(data);
   if (text.includes('\u0000')) throw Error('Provide a UTF-8 text file.');
   return text;
 }
@@ -40,6 +40,14 @@ function params() {
   if (id==='headerless-csv' && args.length===2) return {csv:read(args[0]),names:read(args[1])};
   if (id==='subtitle-sync' && args[0]==='--check' && args.length===2)
     return {srt:read(args[1]),reviewOnly:true};
+  if (id==='subtitle-sync' && args[0]==='--section'){
+    const [,file,first,last,shift]=args;
+    if(args.length!==5 || !/^\d+$/.test(first) || !(last==='end' || /^\d+$/.test(last)) || !/^[+-]?\d+$/.test(shift))
+      throw Error('Use --section input.srt first last|end signed_milliseconds.');
+    const range={first:Number(first),offsetMs:Number(shift)};
+    if(last!=='end')range.last=Number(last);
+    return {srt:read(file,true),range};
+  }
   if (id==='subtitle-sync' && [3,5].includes(args.length)) {
     const [file,from1,to1,from2,to2]=args;
     return {srt:read(file),from1,to1,from2,to2};
@@ -56,6 +64,8 @@ if (!id || id==='--help') {
     'node cli.mjs csv-locator file.csv\nnode cli.mjs headerless-csv file.csv names.txt\n'+
     'node cli.mjs subtitle-sync input.srt old1 new1 [old2 new2]\n'+
     'node cli.mjs subtitle-sync --check input.srt  (overlap CSV only)\n'+
+    'node cli.mjs subtitle-sync --section input.srt 3 4 2000  (move cues 3 and 4 two seconds later)\n'+
+    'node cli.mjs subtitle-sync --section input.srt 3 end -750  (move from cue 3 onwards 750 ms earlier)\n'+
     'node cli.mjs sku-audit products.csv [header]\n'+
     'node cli.mjs redirect-map paths.csv\n'+
     'node cli.mjs json-extract reply.txt  (or - for standard input)');
@@ -69,7 +79,7 @@ if (!id || id==='--help') {
     } else {
       const result=methods[selected.run](params());
       const data=result.text??toCSV([result.cols,...result.rows]);
-      process.stdout.write(data.endsWith('\n')?data:data+'\n');
+      process.stdout.write(result.selection || data.endsWith('\n')?data:data+'\n');
       process.stderr.write(result.headline+'\n');
       if(result.cancellationCount || result.overlaps?.total || id==='subtitle-sync' && !result.text)
         process.stderr.write(result.note+'\n');

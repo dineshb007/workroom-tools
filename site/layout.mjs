@@ -41,6 +41,27 @@ function field(f) {
     ${f.accept?`<label class="file">Choose ${f.accept.replaceAll(',',', ')}<input type="file" aria-label="Choose file for ${esc(f.label)}" data-for="${f.name}" accept="${f.accept}"></label>`:''}</div>`;
 }
 
+function subtitleControls(){
+ return `<div class="wide cue-check"><button type="button" class="outline" id="check-overlaps">Check overlaps</button><span>Check the original file without moving any cues.</span></div>
+ <fieldset class="wide cue-mode">
+   <legend>What should move?</legend>
+   <label><input type="radio" name="cue-mode" value="all" checked> Whole file</label>
+   <label><input type="radio" name="cue-mode" value="range"> Selected cues</label>
+ </fieldset>
+ <fieldset class="wide cue-range" id="cue-range" hidden disabled>
+   <legend class="cue-reader">Shift a section</legend>
+   <p id="count-cues">Count caption blocks from 1 in file order. Or highlight dialogue in the text above.</p>
+   <button type="button" id="mark-cues">Use highlighted text</button>
+   <div class="entry-fields">
+    <div class="field"><label>First cue<input name="cue-first" type="number" min="1" required placeholder="3" aria-describedby="count-cues"></label></div>
+    <div class="field"><label>Last cue (optional)<input name="cue-last" type="number" min="1" placeholder="To the end" aria-describedby="count-cues"></label></div>
+    <div class="field"><label>Move captions<select name="cue-direction"><option value="later">Later</option><option value="earlier">Earlier</option></select></label></div>
+    <div class="field"><label>Seconds<input name="cue-seconds" type="text" inputmode="decimal" maxlength="12" required placeholder="2 or 0.750"></label></div>
+   </div>
+   <p id="cue-preview" role="status" dir="auto"></p>
+ </fieldset>`;
+}
+
 export function toolPage(t,i,links,suffix) {
   const related=tools.filter(x=>x.group===t.group&&x.id!==t.id)[0];
   return `<section class="intro">${stamp(t)}<div><span class="eyebrow">${esc(t.group)} &nbsp;/&nbsp; Tool ${lead(i)}</span><h1>${esc(t.title)}<span>.</span></h1><p>${esc(t.summary)}</p></div></section>
@@ -48,14 +69,13 @@ export function toolPage(t,i,links,suffix) {
   <form id="inputs" data-tool="${t.id}" autocomplete="off" spellcheck="false">
   <div class="formtop"><h2>Inputs</h2><div><button type="button" data-example>Use sample</button><button type="button" id="clear">Clear</button></div></div>
   ${t.id==='shift-handover'?'<p class="help">Leave out guest details. Use one date per sheet.</p>':''}
-  <div class="fields">${t.fields.map(f=>field(f)+(t.id==='subtitle-sync' && f.name==='srt'?
-    '<div class="wide cue-check"><button type="button" class="outline" id="check-overlaps">Check overlaps</button><span>Use the original file. Leave the times below blank.</span></div>':'')).join('')}</div>
+  <div class="fields">${t.fields.map(f=>field(f)+(t.id==='subtitle-sync' && f.name==='srt'?subtitleControls():'')).join('')}</div>
   ${t.id==='meeting-overlap'?'<datalist id="zones"></datalist>':''}
   <div class="submit"><button class="solid">${esc(t.action)} →</button><small>${t.fields.some(f=>f.accept)?'UTF-8 · 2 MiB per file':'Local processing'}</small></div>
   <p id="status" role="status" tabindex="-1"></p></form>
   <section class="out" aria-label="Result">
   <div id="before"><span class="eyebrow">Try it first</span><h2>${esc(t.example)}</h2><button data-example class="outline">Run example →</button>
-  ${t.id==='subtitle-sync'?'<button type="button" class="outline" id="try-overlaps">Try a 3 ms overlap</button>':''}
+  ${t.id==='subtitle-sync'?'<div class="stay-examples"><button type="button" class="outline" id="try-section">Try moving cues 3–4</button><button type="button" class="outline" id="try-overlaps">Try a 3 ms overlap</button></div>':''}
   ${t.id==='booking-overlap'?'<div class="stay-examples"><button type="button" class="outline" id="try-moved">Try a moved booking</button><button type="button" class="outline" id="try-cancelled">Try a cancellation</button></div>':''}
   <p>No uploads or accounts. Refreshing this page clears the workspace.</p></div>
   <div id="after" hidden><span class="eyebrow">Result</span><h2 id="headline" tabindex="-1"></h2><p id="note"></p>

@@ -51,6 +51,7 @@ for(const tool of all){
  const data=encode(input,null,2);
  const fields=local?tool.fields.map(describe):tool.fields.map(f=>'- '+mark(f.name)+' — '+f.label+(f.placeholder?' · '+f.placeholder:''));
  const steps=local?tool.steps:[tool.how];
+ if(tool.sectionExample)steps.push('For a sudden jump, run `node scripts/run.mjs --stdin < assets/section.json` to try the five-cue example. Expect only cues 3 and 4 to move two seconds later. For another section pass `srt` and a `range` object with one-based file positions `first` and inclusive `last`, plus whole milliseconds in `offsetMs`. Positive moves later. Negative moves earlier. Omit last only if the user wants to continue through the end. Confirm the interval if it is unclear. Leave out timing anchors and reviewOnly. The text field holds the full SRT. The rows list only changed cues. If a boundary fails, report the conflict and leave the original alone.');
  if(tool.cancelledExample)steps.push('For cancellations, run `node scripts/run.mjs --stdin < assets/cancellation.json`. The sample has one cancellation to check and no shared nights. If a real report has cancellation checks, lead with them. Name each file and row. Confirm the original booking with the host before changing availability. A missing event alone is inconclusive.');
  let source,answer;
  if(local){
@@ -116,6 +117,7 @@ Look for **${check.headline}**. ${check.answer}
 ${tool.limit}
 `);
  put('assets/example.json',data);
+ if(tool.sectionExample)put('assets/section.json',encode(tool.sectionExample,null,2)+'\n');
  if(tool.reviewExample)put('assets/overlap.json',encode(tool.reviewExample,null,2)+'\n');
  if(tool.cancelledExample)put('assets/cancellation.json',encode(tool.cancelledExample,null,2)+'\n');
  put('scripts/run.mjs','// Workroom by Creative Dinesh · '+home+tool.path+'\n'+source+'\nconst example='+data+';\n'+run);

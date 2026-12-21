@@ -78,6 +78,26 @@ const expected={
      }
      if(id==='subtitle-sync'){
       await p.click('#clear');
+      await p.click('#try-section');
+      assert.equal(await p.textContent('#headline'),'2 cues moved 2 s later');
+      await p.locator('#srt').evaluate(e=>{
+       e.setSelectionRange(e.value.indexOf('Two tickets'),e.value.indexOf('Almost home')+6);
+      });
+      await p.click('#mark-cues');
+      assert.equal(await p.inputValue('[name=cue-first]'),'2');
+      assert.equal(await p.inputValue('[name=cue-last]'),'4');
+      assert.ok(await p.isHidden('#after'));
+      await p.click('.submit button');
+      assert.equal(await p.textContent('#headline'),'3 cues moved 2 s later');
+      await p.fill('[name=cue-last]','');
+      await p.click('.submit button');
+      assert.equal(await p.textContent('#headline'),'4 cues moved 2 s later');
+      await p.fill('[name=cue-last]','4');
+      await p.fill('[name=cue-seconds]','12');
+      await p.click('.submit button');
+      assert.match(await p.textContent('#status'),/Cues 4 and 5/);
+      assert.equal(await p.locator('#actions button').count(),0);
+      await p.click('#clear');
       await p.click('#try-overlaps');
       assert.equal(await p.textContent('#headline'),'1 overlap to review');
       assert.match(await p.textContent('.cue-plot'),/3 ms together/);

@@ -32,6 +32,64 @@ if (form) {
   const status=pick('#status'), empty=pick('#before'), output=pick('#after'), actions=pick('#actions');
   const feedback=pick('#feedback'), table=pick('#table'), raw=pick('#result');
   const limit=2*1024*1024;
+  const section=pick('#cue-range');
+  let loadedSrt=null, cueTimes=null;
+  // Browser selections use UTF-16 offsets in the textarea, including its LF newlines.
+  function findBlocks(){
+    if(cueTimes)return cueTimes;
+    const input=pick('#srt').value;
+    cueTimes=[];
+    if(input.length>limit)return cueTimes;
+    let current;
+    for(let start=0;start<input.length;){
+      const next=input.indexOf('\n',start),end=next===-1?input.length:next;
+      const line=input.slice(start,end).trim();
+      if(!line)current=null;
+      else{
+        if(!current){
+          current={start};
+          cueTimes.push(current);
+        }
+        current.end=end;
+        current.time??=/^(\d{1,3}:\d\d:\d\d(?:[.,]\d{1,3})?)\s+-->/.exec(line)?.[1];
+      }
+      start=end+1;
+    }
+    return cueTimes;
+  }
+  function describeSection(){
+    if(!section || section.disabled)return;
+    const field=name=>form.elements.namedItem('cue-'+name);
+    const prev=pick('#cue-preview');
+    const blocks=findBlocks();
+    const first=field('first').valueAsNumber,last=field('last').value===''?blocks.length:field('last').valueAsNumber;
+    const span=blocks[first-1]?.time && blocks[last-1]?.time && last>=first ?
+      ' Cue '+first+' starts at '+blocks[first-1].time+'.'+(last>first?' Cue '+last+' starts at '+blocks[last-1].time+'.':''):'';
+    prev.textContent=blocks.length?blocks.length+(blocks.length===1?' block found.':' blocks found.')+span:'';
+  }
+  function switchMode(){
+    const active=pick('[name=cue-mode]:checked').value==='range';
+    section.disabled=section.hidden=!active;
+    for(const name of ['from1','to1','from2','to2']){
+      const el=form.elements.namedItem(name);
+      el.disabled=el.closest('.field').hidden=active;
+    }
+    pick('.submit button',form).textContent=active?'Move selected cues →':config.action+' →';
+    describeSection();
+  }
+  function selectedInputs(){
+    const get=name=>form.elements.namedItem('cue-'+name).value.trim();
+    const time=get('seconds').replace(',','.');
+    if(!/^(?:\d{1,7}(?:\.\d{1,3})?|\.\d{1,3})$/.test(time) || !Number(time))
+      throw Error('Enter a positive time in seconds, such as 2 or 0.750. Choose Earlier or Later separately.');
+    const offsetMs=Math.round(Number(time)*1000)*(get('direction')==='earlier'?-1:1);
+    const range={first:Number(get('first')),offsetMs};
+    if(get('last'))range.last=Number(get('last'));
+    const text=pick('#srt').value;
+    if(text.length>limit)throw Error('Use up to 2 million characters in each input.');
+    // Textareas normalise newlines. Use the original upload until the text is edited.
+    return {srt:loadedSrt && loadedSrt.visible===text?loadedSrt.raw:text,range};
+  }
   const zones=pick('#zones');
   if (zones) {
     for (const name of new Set(['UTC','Asia/Dubai','Europe/London','America/New_York','America/Toronto',...(Intl.supportedValuesOf?.('timeZone')||[])])) {
@@ -39,7 +97,7 @@ if (form) {
     }
   }
   function invalidate() {
-    output.querySelector('.cue-plot')?.remove();
+    all('.cue-plot',output).forEach(plot=>plot.remove());
     status.textContent='';feedback.textContent='';
     output.hidden=true;empty.hidden=false;table.replaceChildren();raw.value='';actions.replaceChildren();
     pick('#sheet').textContent='';
@@ -83,6 +141,16 @@ if (form) {
       } else inputField(field,data[field.name],form);
     }
     for (const file of all('input[type=file]')) file.value='';
+    if(section){
+      loadedSrt=cueTimes=null;
+      const range=data.range;
+      form.elements.namedItem('cue-mode').value=range?'range':'all';
+      form.elements.namedItem('cue-first').value=range?.first??'';
+      form.elements.namedItem('cue-last').value=range?.last??'';
+      form.elements.namedItem('cue-direction').value=range?.offsetMs<0?'earlier':'later';
+      form.elements.namedItem('cue-seconds').value=range?Math.abs(range.offsetMs)/1000:'';
+      switchMode();
+    }
   }
   function readInputs() {
     const get=(fields,root)=>Object.fromEntries(fields.map(f=>{
@@ -94,7 +162,14 @@ if (form) {
     return get(config.fields,form);
   }
 
-  form.oninput=e=>{if(e.target.type!=='file'){e.target.token=(e.target.token||0)+1;invalidate();}};
+  form.oninput=e=>{
+    if(e.target.type==='file')return;
+    e.target.token=(e.target.token||0)+1;invalidate();
+    if(!section)return;
+    if(e.target.name==='srt')loadedSrt=cueTimes=null;
+    if(e.target.name==='cue-mode')switchMode();
+    else describeSection();
+  };
   for (const file of all('input[type=file]')) {
     file.onchange=async()=>{
       const selected=file.files[0];
@@ -103,13 +178,15 @@ if (form) {
       const area=pick('#'+file.dataset.for);
       const token=(area.token||0)+1;
       area.token=token;area.value='';
+      if(section){loadedSrt=cueTimes=null;describeSection();}
       file.value='';
       try {
         if (selected.size>limit) throw Error('Choose a UTF-8 file of 2 MiB or less.');
-        const text=new TextDecoder('utf-8',{fatal:true}).decode(await selected.arrayBuffer());
+        const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:!!section}).decode(await selected.arrayBuffer());
         if (text.includes('\u0000')) throw Error('That file does not look like plain text.');
         if (area.token===token) {
-          area.value=text;
+          area.value=section?text.replace(/^\uFEFF/,''):text;
+          if(section){loadedSrt={raw:text,visible:area.value};cueTimes=null;describeSection();}
           invalidate();
           status.textContent='Loaded '+selected.name+'. Check the input and run the tool.';
         }
@@ -182,9 +259,24 @@ if (form) {
     }
     table.before(panel);
   }
-  function display({headline,note,rows,cols,text,filename,first,overlaps,comparison,cancellationCount=0,firstCancellation},focus=true) {
+  function drawSection({first,last,total},rows){
+    const figure=element('figure','');figure.className='cue-plot';
+    const strip=element('div','');strip.className='cue-sections';
+    for(const [left,right,label] of [[1,first-1,'Kept'],[first,last,'Moved'],[last+1,total,'Kept']]){
+      if(right<left)continue;
+      const block=element('span',label);
+      if(label==='Moved')block.className='moved';
+      block.prepend(element('b',left===right?left:left+'–'+right));
+      strip.append(block);
+    }
+    figure.append(element('figcaption','Cues in file order'),strip,
+      element('small','Cue '+first+' now starts at '+rows[0][2]+'. All durations stay the same.'));
+    table.before(figure);
+  }
+  function display({headline,note,rows,cols,text,filename,first,overlaps,comparison,cancellationCount=0,firstCancellation,selection},focus=true) {
     const csv=cols?toCSV([cols,...rows]):null;
     const value=text??csv;
+    if(selection)drawSection(selection,rows);
     if(first||overlaps?.first)drawOverlap(first||overlaps.first);
     if(comparison)drawStays(comparison);
     if (firstCancellation && rows.length===1) {
@@ -231,7 +323,7 @@ if (form) {
     invalidate();
     if (!(reviewOnly?pick('[name=srt]',form):form).reportValidity()) return;
     try {
-      const inputs=readInputs();
+      const inputs=section && !section.disabled && !reviewOnly?selectedInputs():readInputs();
       if(reviewOnly)inputs.reviewOnly=true;
       display(compute(inputs),focus);
       status.textContent=sample?'Sample loaded. Edit any field to try your own data.':'Done. Your results are ready.';
@@ -273,7 +365,33 @@ if (form) {
     }
   }
   if(config.id==='subtitle-sync'){
+    pick('#mark-cues').onclick=()=>{
+      const box=pick('#srt'),blocks=findBlocks();
+      const selected=box.value.slice(box.selectionStart,box.selectionEnd);
+      const start=box.selectionEnd-selected.trimStart().length;
+      const end=box.selectionStart+selected.trimEnd().length;
+      const left=blocks.findIndex(c=>c.end>start && c.start<end);
+      invalidate();
+      if(start>=end || left<0){
+        pick('#cue-preview').textContent='Highlight dialogue in the subtitle file first.';
+        box.focus();return;
+      }
+      let right=left;
+      while(right+1<blocks.length && blocks[right+1].start<end)right++;
+      form.elements.namedItem('cue-first').value=left+1;
+      form.elements.namedItem('cue-last').value=right+1;
+      describeSection();
+    };
     pick('#check-overlaps').onclick=()=>run(false,true);
+    const afterBreak=focus=>{
+      setValues(config.sectionExample);
+      // Put the two affected lines in view in the five-cue sample.
+      const box=pick('#srt');
+      box.scrollTop=(box.scrollHeight-box.clientHeight)*2/3;
+      run(true,false,focus);
+    };
+    pick('#try-section').onclick=()=>afterBreak(true);
+    if(new URLSearchParams(location.search).get('example')==='section')afterBreak(false);
     const example=focus=>{
       setValues(config.reviewExample);
       run(true,true,focus);

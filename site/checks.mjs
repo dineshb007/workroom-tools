@@ -10,8 +10,8 @@ export const checks = {
     input: {"first":"BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Creative Dinesh//Sample stay//EN\r\nBEGIN:VEVENT\r\nUID:garden-a@example.org\r\nDTSTAMP:20261215T120000Z\r\nDTSTART;VALUE=DATE:20270130\r\nDTEND;VALUE=DATE:20270201\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n","second":"BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Creative Dinesh//Sample stay//EN\r\nBEGIN:VEVENT\r\nUID:garden-b@example.org\r\nDTSTAMP:20261215T120000Z\r\nDTSTART;VALUE=DATE:20270201\r\nDTEND;VALUE=DATE:20270204\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}
   },
   'subtitle-sync': {
-    title: "Move SRT subtitles 750 ms earlier",
-    description: "Try a fixed 750 ms correction on two subtitle cues. See both start times, check the durations and repeat the test locally with Node.js.",
+    title: "Shift part of an SRT file or fix subtitle drift",
+    description: "Move just the captions after a cut. Try a five-cue example, check for overlaps and download an SRT. The same test works locally with Node.js.",
     question: "What if the sound comes first?",
     answer: "“Keys, please” appears at 5 seconds. You hear it at 4.25 seconds. Move both cues 750 ms earlier. The second now starts at 19.5 seconds. Each still lasts 1.25 seconds.",
     headline: "2 cues retimed",

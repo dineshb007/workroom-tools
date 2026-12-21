@@ -113,6 +113,13 @@ def check_tool(slot):
         assert check['headline'] in (public/slot/'index.html').read_text(), slot
         assert 'assets/check.json' in (folder/'SKILL.md').read_text(), slot
         assert run([*cli,'--stdin'],fixture), slot
+    if slot=='subtitle-sync':
+        section=(folder/'assets/section.json').read_bytes()
+        result=json.loads(run(['node',script,'--stdin'],section))
+        assert result['text'].encode()==run([*cli,'--stdin'],section)
+        assert [(r[0],r[2]) for r in result['rows']]==[(3,'00:00:24,000'),(4,'00:00:30,000')]
+        assert result['selection']==dict(first=3,last=4,total=5,offsetMs=2000)
+        assert 'assets/section.json' in (folder/'SKILL.md').read_text()
     if slot=='booking-overlap':
         cancel=(folder/'assets/cancellation.json').read_bytes()
         report=run(['node',script,'--stdin'],cancel)

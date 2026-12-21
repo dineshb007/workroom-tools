@@ -23,15 +23,23 @@ export const tools=[
 },
 {
  id:'subtitle-sync',run:'subtitles',title:'SRT subtitle sync',group:'Creative',color:'#cbb7ff',icon:'subtitles',
- summary:'Find overlapping captions or fix a delay that changes as the video plays. Download a timing report or a new SRT.',
+ summary:'Move just one section after an edit, fix drift across the whole video or check overlapping captions. Download a new SRT or timing report.',
  action:'Retime subtitles',example:'Move the first line by one second and the last by three. See the middle line adjust by two.',
  fields:[area('srt','Subtitle file','Paste UTF-8 SRT text or choose a file.','.srt'),
  timing('from1','First subtitle time','00:00:10,000'),timing('to1','First spoken time','00:00:11,000'),
  timing('from2','Later subtitle (optional)','00:10:10,000'),timing('to2','Later speech (optional)','00:10:13,000')],
  reviewExample:{srt:'1\n00:00:01,000 --> 00:00:02,003\nStill raining?\n\n2\n00:00:02,000 --> 00:00:03,000\nOnly a little.',reviewOnly:true},
+ sectionExample:{
+   srt:['1\n00:00:04,000 --> 00:00:06,000\nLast ferry tonight.',
+     '2\n00:00:09,000 --> 00:00:11,000\nTwo tickets, please.',
+     '3\n00:00:22,000 --> 00:00:24,000\nLook at the lights.',
+     '4\n00:00:28,000 --> 00:00:30,000\nAlmost home.',
+     '5\n00:00:41,000 --> 00:00:43,000\nGood night.'].join('\n\n')+'\n',
+   range:{first:3,last:4,offsetMs:2000}
+ },
  sample:{srt,from1:'00:00:10,000',to1:'00:00:11,000',from2:'00:10:10,000',to2:'00:10:13,000'},
- how:'Choose Check overlaps to review the original file. To change the timing, enter a cue time and when you hear it. For drift, add another pair near the end. Check the middle of the video too.',
- limit:'The check compares all cue pairs after rounding to milliseconds. Two speakers can overlap on purpose. Review the flagged times before making changes. A shift cannot repair a cut or recover a missing scene.',
+ how:'If timing jumps after a cut, choose Selected cues. Count from 1 in file order. Enter the first and last cues to move, or leave the last blank to move everything from that point on. For steady drift, use Whole file and enter two pairs of times.',
+ limit:'Use Check overlaps on the original file. Two speakers can overlap on purpose. A section needs cues in time order and a clear gap on the side you move towards. Check the first and last lines by ear. No tool here can recover a missing scene.',
  service:'a media production workflow'
 },
 {

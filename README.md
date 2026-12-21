@@ -12,6 +12,7 @@
 | --- | --- |
 | Why does the same animation feel different at 10 and 30 fps? | [Play Pixel Zeus Universe frame by frame](https://dineshb007.github.io/workroom-tools/pixel-animation/) |
 | Why does an English room number move in Arabic subtitles? | [Compare the same line in three formats](https://dineshb007.github.io/workroom-tools/caption-order/) |
+| My subtitles jump out of sync after a cut. | [Move the affected lines](https://dineshb007.github.io/workroom-tools/subtitle-sync/?example=section#after) |
 | My subtitles start one second early. By the end it’s three. | [Correct gradual drift with two lines](https://dineshb007.github.io/workroom-tools/subtitle-sync/) |
 | I have 14 booklet pages. Where do the blanks go? | [Turn the pages and save a numbered fold test](https://dineshb007.github.io/workroom-tools/library/booklet-page-pairs/) |
 | I want to try a local AI model without code. | [Check a fictional booking reference in your first chat](https://dineshb007.github.io/workroom-tools/first-chat/) |
@@ -82,7 +83,7 @@ Date equality can also mean a mirrored event. Check both systems before taking a
 | Command | Input | Primary export |
 | --- | --- | --- |
 | `booking-overlap` | Two all-day .ics files for one unit | Overlaps, turnovers and date mismatches |
-| `subtitle-sync` | SRT alone or with one or two timing pairs | Overlap report or retimed UTF-8 SRT |
+| `subtitle-sync` | SRT alone, with a cue range or with one or two timing pairs | Overlap report or retimed UTF-8 SRT |
 | `sku-audit` | Comma-delimited product table | CSV of suspect lines |
 | `redirect-map` | A from,to CSV of root-relative paths | CSV with chains, conflicts, loops and endpoints |
 | `json-extract` | One standalone object or array in a reply | JSON preserving original numeric tokens |
@@ -125,6 +126,26 @@ A hotel key is on file line 5 and imported row 2. The [interactive example](http
 Watch the label B-204 and the full stop. The [12-second comparison](https://dineshb007.github.io/workroom-tools/caption-order/) plays the same words as plain text, with a starting direction mark and inside a pair of marks. Use one sample line in your own editor. Keep the original file.
 
 [Download the files and rendered frames](https://dineshb007.github.io/workroom-tools/downloads/caption-order.zip) · [Repeat the test](docs/caption-order/) · [Try the bilingual studio demo](https://pixelzeus.com/branding-and-film/#night-desk)
+
+## Move captions after an edit
+
+[Try the ferry scene](https://dineshb007.github.io/workroom-tools/subtitle-sync/?example=section#after). Two lines come in too early. Move cues 3 and 4 two seconds later. Their starts change from 22 and 28 seconds to 24 and 30. The other three stay put.
+
+1. Load a copy of your SRT. Choose **Selected cues**.
+2. Highlight the affected dialogue and choose **Use highlighted text**. You can also type the first and last positions, counting from 1 in file order. The printed numbers can repeat. Leave the last box blank to move everything from the first position onwards.
+3. Compare a line with the audio. Choose **Earlier** or **Later** and enter the difference in seconds. For half a second, enter `0.5`.
+4. Choose **Move selected cues**. Check both sides of the edit and save the new SRT separately. If a shifted cue runs into a neighbour, the tool stops and names the pair.
+
+For a local script, use signed milliseconds. Always write to a new file.
+
+```sh
+node cli.mjs subtitle-sync --section input.srt 3 4 2000 > later.srt
+node cli.mjs subtitle-sync --section input.srt 3 end -750 > earlier.srt
+```
+
+In the [downloadable skill](https://dineshb007.github.io/workroom-tools/downloads/subtitle-sync.zip), run `node scripts/run.mjs --stdin < assets/section.json` from its folder. The full subtitle file is in `text`. The timing table contains only changed cues.
+
+Inspired by [a viewer asking how to fix just part of a subtitle file](https://www.reddit.com/r/PleX/comments/1nu9270/sync_part_of_the_subtitles_only/). This works on an editable SRT. It does not listen to the video or change playback in Plex.
 
 ## Spot a subtitle overlap
 
